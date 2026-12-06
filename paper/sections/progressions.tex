@@ -1,0 +1,235 @@
+\section{Conductor weights and arithmetic progressions}\label{sec:ap}
+
+\subsection{Exact averages of the omitted factors}
+Let $l\mid q$ and put
+\[
+ A_{q,l}=\prod_{\substack{p\mid q\\p\nmid l}}(1-p^{-1/2})^{-1}.
+\]
+If $\psi\bmod q$ is induced by $\chi\bmod l$, its series for $g=\mu$ is
+$F_\mu(s,\chi)$ times $\prod_{p\mid q,\,p\nmid l}(1-\chi(p)p^{-s})^{-1}$.
+For $g=\lambda$ the multiplier is $\prod_{p\mid q,\,p\nmid l}(1+\chi(p)p^{-s})$.
+Both identities follow first on $\Re s>1$ from the local series, and both
+multipliers have modulus at most $A_{q,l}$ on $\Re s\ge1/2$.
+The corresponding multiplier for $L(s,\psi)^{-r}$ has modulus at most
+$A_{q,l}^r$ for real $r>0$, with the branch obtained from the Euler
+logarithm.
+
+For $p^j\Vert q$, summing the number of primitive characters over the
+possible local conductors gives $\sum_{i=0}^j\varphi^*(p^i)=\varphi(p^j)$.
+The conductor exponent zero has mass one and incurs the entire missing
+Euler factor. Multiplication of the local identities gives, for every
+$r>0$, including $q=1$,
+\begin{equation}\label{eq:euler-mass}
+ \sum_{l\mid q}\frac{\varphi^*(l)}{\varphi(q)}A_{q,l}^r
+ =\prod_{p^j\Vert q}
+ \left(1+\frac{(1-p^{-1/2})^{-r}-1}{\varphi(p^j)}\right)\le C_r.
+\end{equation}
+Each increment is $O_r(p^{-3/2})$ uniformly in $j\ge1$.
+At $r=1,2$ the products are strictly less than $10,149$, respectively.
+Indeed the largest local factors occur at $j=1$. For $p>1000$ their
+increments are at most $(26/25)p^{-3/2}$ and $3p^{-3/2}$, since
+$\sqrt p>31$ and $p/(p-1)\le1000/999$. For the second bound use
+$(1-z)^{-2}-1=(2z-z^2)/(1-z)^2$ at $z=p^{-1/2}$.
+The finite products through $997$ are less than $9.31$ and $120$ by the
+rational calculation in Section~\ref{sec:formal}. The logarithms of
+the remaining products are bounded by summation over integers
+$n>1000$, hence by $52/(25\sqrt{1000})$ and $6/\sqrt{1000}$,
+respectively. Using $e^u\le1/(1-u)$ and $\sqrt{1000}>31$ proves
+both strict bounds.
+
+For later use,
+\begin{equation}\label{eq:small-mass}
+ A_{q,l}\le\exp(C\sqrt{\log(2q)}),\qquad
+ \sum_{\substack{l\mid q\\l<L}}\frac{\varphi^*(l)}{\varphi(q)} A_{q,l}^r
+ \le Lq^{-1+o_r(1)}\qquad(q\longrightarrow\infty).
+\end{equation}
+In the logarithm of the product, sum $p^{-1/2}$ first over all integers
+up to $\log(2q)$, then use $\omega(q)\le\log q/\log2$ for the remaining
+prime divisors. For the sum in \eqref{eq:small-mass}, bound
+$\varphi^*(l)\le l$ and use $\tau(q)=q^{o(1)}$ and
+$q/\varphi(q)=q^{o(1)}$. To see these last bounds, for each
+$\varepsilon>0$ absorb $j+1$ and $(1-1/p)^{-1}$ into $p^{\varepsilon j}$
+at all sufficiently large primes. At the finitely many smaller primes
+the required ratios have bounded suprema over $j$.
+
+\subsection{A Mellin integral for the sharp endpoint}
+Fix a nonnegative smooth density $f$ of integral one, compactly supported
+in $(0,1)$. For $z=\lfloor x\rfloor+1/2$ and $H=4z$, set
+\[
+ w_H(v)=\int_0^1 f(u){\bf1}_{v\le1-u/H}\,du.
+\]
+The transition interval $[z-1/4,z]$ contains no integer. Thus
+$w_H(n/z)={\bf1}_{n\le x}$ at every positive integer. For $\Re s>0$ its
+Mellin transform and bounds are
+\begin{equation}\label{eq:sharp-kernel}
+ W_H(s)=\frac1s\int_0^1 f(u)(1-u/H)^s\,du,\qquad
+ |W_H(v+it)|\ll_j\frac{(1+|t|/H)^{-j}}{1+|t|}
+\end{equation}
+for $1/2\le v\le2$ and each nonnegative integer $j$.
+Integration in $v$ gives the identity. In the variable $\log(1-u/H)$
+the amplitude has $j$th derivative of $L^1$ norm $O_j(H^j)$ and
+vanishes at the endpoints. Integration by parts proves the bound.
+On $\Re s=2$, Mellin inversion follows by Fourier inversion in $\log v$.
+Absolute convergence permits interchange with the series. The resulting
+integral for $M_g(x;\psi)$ is $(2\pi i)^{-1}\int_{(2)}
+z^s W_H(s)F_g(s,\psi)\,ds$. The same argument applies to $L(s,\psi)^{-r}$,
+whose absolute coefficients are bounded by $\tau_{\lceil r\rceil}$.
+
+For fixed positive $\eta$, the horizontal sides vanish when moving to
+$\Re s=1/2+\eta$. Indeed \eqref{eq:pointwise} at fixed bandwidth gives
+polynomial growth in $2+|t|$, uniformly through the strip up to
+$\Re s=3/2$. The rest follows by absolute convergence. The numerator
+$L(2s,\chi^2)$ is bounded by $\zeta(1+2\eta)$.
+The extra pole tests at conductor one are bounded at large heights.
+The implied polynomial degree at this step may depend on the fixed
+parameters. Formula~\eqref{eq:sharp-kernel} allows any fixed degree of
+decay. For nonintegral inverse powers of the principal character the
+contour also has the real slit treated below.
+
+\subsection{Two bounds for the absolute integrals}
+Write $E=\Phi_1(X)$, $\eta_c=(\sqrt X\log X)^{-1}$,
+$a_c=\log(1/\eta_c)$, so $E_{a_c}^{(1)}\asymp E$.
+On $[B,2B]$, $B\ge10$, let $D=\log(lB)$ and let angle brackets denote
+the normalized time and primitive character average. The second part of
+Theorem~\ref{thm:2} gives
+\begin{equation}\label{eq:all-coarse}
+ \big\langle |F_g(1/2+\eta_c+it,\chi)|\big\rangle_{l,B}
+ \ll \exp(CE)
+\end{equation}
+when $D\ge E_{a_c}^{(1)}$. It applies also at conductor one by the
+RH specialization. For smaller $D$, take $h=\log E_{a_c}^{(1)}$ in
+\eqref{eq:pointwise}. The conductor term is
+$O((D+1)(1+a_c)/h)=O(E)$.
+The prime powers contribute $O((1+a_c)\sqrt{E_{a_c}^{(1)}})=o(E)$.
+The additional pole terms for $\zeta$ at $|t|\ge10$ obey the same
+bound. The Liouville numerator contributes $O(1+a_c)$ to the logarithm.
+This proves \eqref{eq:all-coarse} also in this range, and on reflected
+blocks. For $|t|\le20$, $l>1$, the fixed bounded-height version works
+with $D=\log l$ and the same small-$D$ calculation. For $l=1$, on a
+compact set a finite number of local zero factorizations give
+$|1/\zeta(1/2+\eta_c+it)|\ll\eta_c^{-C}$, which suffices. These
+arguments apply to all nonempty conductors $l\le\sqrt x$.
+
+The sum of $B\sup_{B\le |t|\le2B}|W_H|$ over dyadic $B\ge1$ is
+$O(1+X)$ by \eqref{eq:sharp-kernel}. On multiplying by $z^{1/2+\eta_c}$
+and by the missing Euler factors, the average over $\chi$ at conductor
+$l$ of the absolute vertical integral for the induced twists is
+\[
+ \ll A_{q,l}\sqrt x\exp(CE) .
+\]
+For $g=\mu,\lambda$ there is no slit on this line. Thus
+\eqref{eq:euler-mass} and orthogonality give the second term of
+\eqref{eq:apspectrum}. Here orthogonality is the identity
+$\varphi(q)^{-1}\sum_{\psi(q)}\overline{\psi(a)}\psi(n)
+={\bf1}_{n\equiv a\bmod q}$ for unit $a$. For a nonunit $n$ the left
+side vanishes. On the unit group translating by a separating character
+annuls the sum unless $n=a$ in the group, in which case every summand is
+one. A separating character exists by the cyclic decomposition of a
+finite abelian group.
+
+Set $P=\log q$ and first take $q\le\sqrt x$, $P>K E$ with $K$ sufficiently
+large. Below $l=\sqrt q$ the normalized weight
+\eqref{eq:small-mass} is at most $\exp(-P/2+o(P))$, which absorbs
+the coarse bound. Above that cutoff move to $\eta=2/P$.
+Every large-height block has $D\ge P/2$, and the same is true at low
+heights with $D=\log l$. The sharp first moment in Theorem~\ref{thm:2}
+bounds the normalized absolute integral on each block by
+$O(A_{q,l}\sqrt x e^{2X/P}P^{1/4})$ after including the Mellin
+kernel, with summable decay beyond $H$. Their sum is
+$O(A_{q,l}\sqrt x X^{5/4}e^{2X/P})$.
+Using \eqref{eq:euler-mass} proves the third term of
+\eqref{eq:apspectrum}. For $P\le K E$ it follows from the coarse bound
+since $E^2\ll X$. Finally there are at most $1+x/q$ integers in each
+class. This proves the spectrum, including its counting branch and
+the subpower consequence. If $q\ge x^\delta$ the exponential involving
+$X/\log(2q)$ is bounded in terms of $\delta$.
+
+For any class $a$ put $b=(a,q)$. Complete multiplicativity gives
+\[
+ S_\lambda(x;q,a)=\lambda(b)S_\lambda(x/b;q/b,a/b).
+\]
+If $b>x$ the sum is empty. For $q>\sqrt x$ counting suffices. Otherwise
+if $b<x^{\delta/2}$ then $q/b\ge(x/b)^{\delta/2}$ and the unit-class
+estimate applies at $x/b$. If $b\ge x^{\delta/2}$, use the coarse bound
+at $x/b$, or counting when $q/b>\sqrt{x/b}$. The factor $b^{-1/2}$
+supplies at least $x^{-\delta/4}$, which absorbs $\exp(CE)$.
+Bounded values of $x/b$ are covered by counting.
+
+\subsection{Nonintegral powers and unrestricted moduli}
+Put $G(s)=(s-1)\zeta(s)$, with the removable value $G(1)=1$, and write
+\begin{align}
+ B_{q,r}(s)&=G(s)^{-r}\prod_{p\mid q}(1-p^{-s})^{-r},\notag\\
+ \mathcal H_r(x;q)&=-\frac{\sin(\pi r)}{\pi\varphi(q)}
+   \int_{1/2}^1 x^s(1-s)^r B_{q,r}(s)\,\frac{ds}{s}.\label{eq:aphankel}
+\end{align}
+The logarithm of $G$ vanishes at $1$, and the local logarithms are
+continued from the right. The disk estimate of Section~\ref{sec:contour}
+makes $G^{-r}$ bounded on the full segment. For positive integral $r$
+the main term is zero.
+
+Suppose $x^\delta\le q\le x$, so $\delta\le1$. Split at
+$l_0=x^{\delta/2}$. For $l\ge l_0$ use
+\[
+ \eta=\begin{cases}2/(\delta X),&0<r\le1,\\
+ C_{r,\delta}X^{-1/r}/\log X,&r>1.\end{cases}
+\]
+The conductors are nonprincipal. On every dyadic block, and at a bounded
+height, $D\ge\delta X/2$. Thus for $r\le1$ one has $\eta D\ge1$, and for
+$r>1$ one has $\eta\ge K_rD^{-1/r}/\log D$ on choosing $C_{r,\delta}$
+large enough. Theorem~\ref{thm:2} with $\theta=1$ and
+\eqref{eq:sharp-kernel} bound the absolute integral, averaged over the
+primitive inducing characters, by
+\[
+ \ll_r A_{q,l}^r\sqrt x e^{X\eta}(1+X)\eta^{-r^2/4}.
+\]
+Here the absolute value in the residue-class sum requires the raw
+$r$th inverse moment. The weight sum \eqref{eq:euler-mass} gives
+$\sqrt x X^{1+r^2/4}$ for the first choice of line. For the second,
+any fixed power of $X$ is absorbed by increasing the constant in
+$\exp(C_{r,\delta}X^{1-1/r}/\log X)$.
+
+For $l<l_0$ use $d=1/2+1/\log X$, $h=\log X$. Formula~\eqref{eq:pointwise}
+gives on the vertical line
+\[
+ |L(d+it,\chi)|^{-r}
+ \ll_r \exp(C_rX/\log X)(2+|t|)^{C_r/\log X}.
+\]
+Indeed $\mathcal L((d-1/2)h)=\mathcal L(1)$ and the prime powers
+contribute $O(\sqrt X)$. For $l=1$ and $|t|\ge10$ the two pole tests
+cost $O(1+\sqrt X)$ in the logarithm, and on the remaining compact
+interval the zero factorization suffices. On integrating with
+\eqref{eq:sharp-kernel}, the portion below $H$ costs at most
+$O((1+X)H^{C_r/\log X})$, and above $H$ the geometric tail has the same
+budget. Including $z^d$, the normalized low-conductor contribution to
+the absolute vertical integrals is at most
+\[
+ \sqrt x\exp(C'_r X/\log X)
+ \sum_{\substack{l\mid q\\l<l_0}}\varphi^*(l)A_{q,l}^r/\varphi(q)
+ \ll \sqrt x\, x^{-\delta/2+o_{r,\delta}(1)}.
+\]
+For the principal character the integrand contains
+$(s-1)^r B_{q,r}(s)$ in place of the inverse power of $L$. Its jump on
+$[d,1]$ is $2i\sin(\pi r)(1-s)^rB_{q,r}(s)$. The positive orientation
+around the slit domain traverses the upper lip to the right. Transposing
+the lips gives the minus sign in \eqref{eq:aphankel}. The circle at $1$
+costs $O_{x,q,r}(\varepsilon^{r+1})$ at radius $\varepsilon$.
+Extending the slit from $d$ to $1/2$ costs
+$O_r(\sqrt x e^{X/\log X} A_{q,1}^r/\varphi(q))$. On the slit,
+\[
+ z^s sW_H(s)=\int f(u)[z(1-u/H)]^s\,du=x^s+O(1)
+ \quad(1/2\le s\le1),
+\]
+because the two bases differ by $O(1)$. Replacing the smooth kernel
+costs $O_r(A_{q,1}^r/\varphi(q))$. Both costs are included in the
+low-conductor estimate. Character orthogonality now proves the assertion
+through $q=x$.
+
+If $q>x$ a class contains at most one contributing integer.
+For $m=\lceil r\rceil$ the coefficient satisfies
+$|\mu_r(n)|\le\tau_m(n)\ll_r n^{1/4}$.
+Indeed $\tau_m(p^j)\le m^j$, so for $p^{1/4}\ge m$ the bound is local
+with constant one. At each of the remaining primes the polynomial
+$\binom{m+j-1}{j}$ times $p^{-j/4}$ is bounded in $j$.
+Also $|\mathcal H_r(x;q)|\ll_r x A_{q,1}^r/\varphi(q)
+\ll_r x q^{-3/4}\le x^{1/4}$ by \eqref{eq:small-mass} and its proof.
+This completes the proof of Theorem~\ref{thm:5}.

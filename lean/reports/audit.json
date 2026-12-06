@@ -1,0 +1,1133 @@
+{
+  "status": "PASS",
+  "theorem_count": 213,
+  "lean_file_count": 49,
+  "maximum_file_lines": 272,
+  "errors": 0,
+  "warnings": 0,
+  "forbidden_source_patterns": "none",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axioms_by_theorem": {
+    "hankelMain_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "hankelMain_nat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "generalizedMobius_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "generalizedMobius_at_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liouville_pole_margin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "successful_bandwidth_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "badScaleV_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_bad_scale_threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "kappa_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "concave_log_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "logarithmic_block_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "floor_block_inequality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "high_tail_convergence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "z_one_add_log_inv_le_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "middle_parameters_eventually": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "middle_scale_controls": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "scale_log_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "middle_band_deficit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "last_qBlock_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "last_block_envelope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "bad_scale_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "contourScale_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "contourScale_eq_exp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "contour_balance_first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "optimalA_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "contour_balance_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "contour_balance_optimal_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "contour_balance_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "top_edge_exponent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "top_edge_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "zero_free_disk_geometry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "euler_maclaurin_numeric": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "euler_maclaurin_disk_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "euler_maclaurin_zero_free": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "disk_G_ne_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "euler_maclaurin_model": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "hankel_exponent_lt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "hankel_sign": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_blockCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leastJ_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leastJ_min": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leastJ_eq_four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "dynamic_previous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "dynamic_H_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "dynamic_bandwidth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "eventually_linear_log": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "bandwidth_log_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_bandwidth_threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "bandwidthConstant_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_dynamic_log_threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_uniform_slope_threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "primitiveCount_seven": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "primitiveGram_model": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "divisor_budget_model": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "squarefreeMass_seven": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "conductor_length_model": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "normalizedGram_model": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "normalizedGram_model_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extension_energy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "normalized_primitive_gram_norm_le_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "normalized_primitive_gram_log_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "gram_diagonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "gram_symmetric": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "gram_abs_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "residue_filter_subset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "gram_offdiag_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "divisorMass_le_squarefreeMass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "gram_row_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exp_neg_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "H_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "H_strictAnti": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exp_neg_H": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "H_involutive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "H_le_exp_div": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exp_neg_lt_H": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "H_four_lt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "four_sub_H_four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "hankel_pointwise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "hankel_majorant_littleO": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "highKernel_integrable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "highKernel_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "highTailMass_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "layered_integral_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "absorb_layered_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "perronExponent_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "z11_generalized_mobius_rh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "contourScale_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "z11_classical_mertens_rh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "z11_liouville_rh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_log_sqrt_threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "good_moment_eventually": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "goodThreshold_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "good_parameter_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "middleD_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "block_tail_controls": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "negativeMoment_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "weightedProbability_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "singleLine_inputs_inhabited": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "perron_inputs_inhabited": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "model_parameters_nonempty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "perron_reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "perron_balanced_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leftResidues_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rightResidues_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "offResidues_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "U_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E_eq_U_div": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "U_eq_exp_div_rpow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E_eq_exp_div_rpow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "log_E": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "log_U": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "E_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "gram_full_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "schur_gram_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "single_conductor_density_free": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "logarithmic_length_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "shorteningMargin_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "conductor_overhead_from_log_estimates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "log_two_lt_four_fifths": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "schur_quadratic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "schur_quadratic_on": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "squarefree_divisor_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "floor_row_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "momentConstant_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "z11_single_line_negative_moment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_perron_start": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fejerEnvelope_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fejer_envelope_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "high_fejer_envelope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "zero_apCoarsePerronInputs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ap_all_polylog_of_weight_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ap_all_polylog": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "z13_ap_liouville_all_classes_polylog": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "apSum_card_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "abs_apSum_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "zero_apCharacterPerronInputs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ap_unit_polylog_of_weight_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ap_unit_polylog": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "z13_ap_mobius_polylog": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "apSum_divisor_reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "apSum_gcd_reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liouville_apSum_gcd_reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "apTransition_inputs_inhabited": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ap_transition_analytic_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ap_transition_min": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ap_transition_all_moduli": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ap_transition_unified_min": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "polylog_conductor_exponential_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "z13_ap_subpolynomial_transition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "commonRareSet_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "commonRareSet_subset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "commonRareSet_volume": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "commonRareSet_volume_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_common_rare_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "curved_model_pointwise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Y_model_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "curved_model_lintegral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "curved_model_integral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "blockCriterion_log_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "curved_envelope_arithmetic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rareA_tendsto_atTop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rareW_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "log_rareW": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exp_twice_rareA": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rareF_ge_twenty_D": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "eventually_curved_envelope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_curved_envelope_threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "primitiveAF_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "primitiveCount_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "primitiveCount_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "primitiveCount_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "eulerBase_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A_ql_eq_div": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "euler_divisor_weight_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "euler_divisor_weight_le_prime_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "euler_divisor_weight_lt_ten": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "small_euler_product_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "euler_increment_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "prime_euler_product_lt_ten": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "primitiveCount_prime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "primitiveCount_prime_pow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "primitiveCount_factorization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "primitiveCount_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "omega_factorial_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "primitive_density_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "squarefreeMass_eq_primeFactors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "omega_lt_explicit_threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "density_log_lt_explicit_threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "hybrid_density_explicit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fejer_support_distance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fejer_kernel_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "hybrid_fejer_density_free": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "hybridFejer_identity_inputs_inhabited": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "hybridFejer_singleton_energy_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "hybridFejer_positive_singleton_model": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fejer_support_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "hybrid_single_conductor_exact_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "hybrid_normal_length_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "hybrid_single_conductor_density_free": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "hybridGram_inputs_inhabited": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "hybrid_threshold_positive_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "window_residues_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "gram_window_offdiag_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rightEdgeFactor_tendsto_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "right_edge_exp_integral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "right_edge_profile_integral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rightEdgeScalarCost_ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rightEdgeScalarCost_sqrt_isLittleO": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rightEdgeScalarCost_sqrt_log_sq_isLittleO": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "right_edge_chord": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "right_edge_decay": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "right_edge_budget_eventually": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "line_counts": {
+    "MertensRH/APAllClasses.lean": 188,
+    "MertensRH/APArithmetic.lean": 53,
+    "MertensRH/APMainTheorems.lean": 119,
+    "MertensRH/APReduction.lean": 78,
+    "MertensRH/APTransition.lean": 272,
+    "MertensRH/ArithmeticCoefficients.lean": 88,
+    "MertensRH/BadScaleWitness.lean": 124,
+    "MertensRH/BlockDeficit.lean": 229,
+    "MertensRH/BlockEnvelopeOptimality.lean": 54,
+    "MertensRH/ContourBalance.lean": 102,
+    "MertensRH/ContourGeometry.lean": 121,
+    "MertensRH/CurveNonvacuity.lean": 43,
+    "MertensRH/CurvedContourCeiling.lean": 87,
+    "MertensRH/CurvedEnvelope.lean": 168,
+    "MertensRH/CurvedEnvelopeParameters.lean": 107,
+    "MertensRH/DynamicBlocks.lean": 231,
+    "MertensRH/EulerConductorAlgebra.lean": 162,
+    "MertensRH/EulerDivisorWeight.lean": 47,
+    "MertensRH/EulerSmallPrimes.lean": 92,
+    "MertensRH/EulerTail.lean": 122,
+    "MertensRH/FiniteModels.lean": 79,
+    "MertensRH/GramOperator.lean": 56,
+    "MertensRH/GramRows.lean": 100,
+    "MertensRH/HFunction.lean": 73,
+    "MertensRH/HankelTruncation.lean": 53,
+    "MertensRH/HybridDensityArithmetic.lean": 219,
+    "MertensRH/HybridDensityThreshold.lean": 166,
+    "MertensRH/HybridFejerKernel.lean": 168,
+    "MertensRH/HybridFejerSchur.lean": 68,
+    "MertensRH/HybridFejerThreshold.lean": 75,
+    "MertensRH/HybridThresholdWitness.lean": 51,
+    "MertensRH/HybridWindowRows.lean": 127,
+    "MertensRH/LayeredIntegration.lean": 109,
+    "MertensRH/MainTheorems.lean": 84,
+    "MertensRH/MomentParameters.lean": 86,
+    "MertensRH/MomentPointwise.lean": 95,
+    "MertensRH/Nonvacuity.lean": 107,
+    "MertensRH/PerronAssembly.lean": 100,
+    "MertensRH/ResidueRows.lean": 80,
+    "MertensRH/RightEdgeAsymptotics.lean": 132,
+    "MertensRH/RightEdgeChord.lean": 74,
+    "MertensRH/Scales.lean": 55,
+    "MertensRH/SchurGramDensityFree.lean": 118,
+    "MertensRH/SchurHelpers.lean": 88,
+    "MertensRH/SingleLine.lean": 100,
+    "MertensRH/StartingPoint.lean": 45,
+    "MertensRH/TailBounds.lean": 76,
+    "MertensRH.lean": 33,
+    "AxiomsAudit.lean": 265
+  },
+  "issues": []
+}

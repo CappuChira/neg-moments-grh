@@ -1,0 +1,390 @@
+\section{Mertens, Liouville, and real powers of the Euler product}
+\label{sec:contour}
+
+Throughout this section we assume RH. Fix $r>0$ and write
+\[
+ p_r=\frac r{r+1},\qquad \Phi_r(X)=\frac{X^{p_r}}{\log X},\qquad
+ \alpha=\frac{X^{-1/(r+1)}}{\log X},\qquad a=\log(1/\alpha).
+\]
+Here and below a bound involving $\Phi_r(\log u)$ at bounded $u\ge1$
+uses a positive bounded extension of $\Phi_r$.
+For $d=1/2+\alpha$, $c=1+1/X$, and $E=e^{ra}/a^{r+1}$, one has
+\begin{equation}\label{eq:contour-balance}
+ a=\frac{\log X}{r+1}+\log\log X,\qquad
+ X\alpha=\Phi_r(X),\qquad E\sim (r+1)^{r+1}\Phi_r(X).
+\end{equation}
+The advantage of a moment estimate uniform in height enters at the first
+block above $\exp E$.
+
+\subsection{The sharp cutoff}
+At a prime $p$, the coefficients of $(1-z)^r$ are
+$(-1)^j\binom rj$. Their absolute values are bounded by the coefficients
+$\tau_r(p^j)=r(r+1)\cdots(r+j-1)/j!$ of $(1-z)^{-r}$. Consequently
+\[
+ \sum_{n\ge1}|\mu_r(n)|n^{-c}\le\zeta(c)^r\ll_r X^r,\qquad
+ |\mu_r(n)|\le\tau_{\lceil r\rceil}(n)\ll_{r,\epsilon}n^\epsilon.
+\]
+Indeed, for $m=\lceil r\rceil$, $\binom{m+j-1}{j}\le m^j$. At the
+finitely many primes with $p^\epsilon<m$ the supremum of
+$\binom{m+j-1}{j}p^{-j\epsilon}$ is finite.
+
+For any $H\in[x,2x]$ and every sufficiently large real $x$,
+\begin{equation}\label{eq:perron-real}
+ \sum_{n\le x}\mu_r(n)=\frac1{2\pi i}
+ \int_{c-iH}^{c+iH}\zeta(s)^{-r}\frac{x^s}{s}\,ds+O_r(x^{1/4}).
+\end{equation}
+To see the uniformity at integers, put $z=x/n$ and $v=\log z$.
+The infinite symmetric inversion integral of $z^s/s$ on $\Re s=c$
+equals $1$ for $z>1$ and $0$ for $z<1$, by closing on the left
+or on the right, respectively. Integration by parts on each of the two
+tails gives an error $\ll z^c/(H|v|)$ for $H|v|>1$. If $H|v|\le1$,
+the integral truncated at $H$ is
+\[
+ \frac{z^c}{\pi}\int_0^H
+ \frac{c\cos(tv)+t\sin(tv)}{c^2+t^2}\,dt=O(z^c)
+\]
+by $|\sin(tv)|\le t|v|$. This also permits full weight at $n=x$.
+Outside $[x/2,2x]$ the total error is $O_r(x^c X^r/H)$.
+Inside this interval $|\log(x/n)|\gg |x-n|/x$. There are at most two
+integers with $|x-n|<1$, and $O(1)$
+at each subsequent unit distance. Their total contribution is
+$O_{r,\epsilon}(x^\epsilon(1+X))$. Taking $\epsilon=1/8$ proves
+\eqref{eq:perron-real}.
+
+\subsection{The vertical line and the two horizontal segments}
+Lemma~\ref{lem:singleline} with conductor $1$, full dyadic window and
+budget $1$ gives, under RH alone,
+\begin{equation}\label{eq:zeta-high}
+ \frac1T\int_T^{2T}|\zeta(d+it)|^{-r}\,dt\le e^{C_rE}
+ \qquad (\log T\ge E).
+\end{equation}
+For $|t|\le\exp E$ we require a pointwise estimate. On a fixed compact
+height interval the reciprocal modulus is $\ll\alpha^{-C}$, by factoring
+the finitely many zeros in a compact neighbourhood of the segment on the
+critical line. RH places all those zeros at horizontal distance at least
+$\alpha$ from $d+it$. For larger heights set $b=\log |t|$ and use
+\eqref{eq:pointwise} with $h=\log b$. Then $\mathcal L(\alpha h)\ll1+a$,
+and the absolute contribution of the prime powers is
+$O((1+a)\sum_{n\le b}n^{-1/2})=O((1+a)\sqrt b)$.
+The error from the completion, including the two pole terms, is
+$O(1+a)$. Thus, for $e\le b\le E$,
+\[
+ \log^+|\zeta(d+it)|^{-1}\ll(1+a)b/\log b\ll_r E .
+\]
+Here $b/\log b$ is increasing and $\log E\sim ra$. The mass of
+$dt/|d+it|$ up to $\exp E$ is $O(1+E)$. Above that height each
+dyadic interval contributes $O_r(e^{C_rE})$ by \eqref{eq:zeta-high}.
+The last interval may be enlarged and the negative heights follow by
+conjugation. There are $O(1+X)$ intervals. For any $H\in[x,2x]$ we get
+\begin{equation}\label{eq:mertens-vertical}
+ x^d\int_{-H}^{H}\frac{|\zeta(d+it)|^{-r}}{|d+it|}\,dt
+ \ll_r \sqrt{x}\exp\{X\alpha+C_rE+O_r(\log X)\}.
+\end{equation}
+
+We choose both horizontal edges using the unweighted first moment of
+$\zeta$ itself. For $1/2\le v\le2$ and $t=x,2x$, Euler summation with
+$N=\lfloor x\rfloor$ gives
+\[
+ \zeta(s)=\sum_{n\le N}n^{-s}+\frac{N^{1-s}}{s-1}
+        +O\big(N^{-v}(1+|s|/v)\big)\ll\sqrt{x},
+ \qquad s=v+it .
+\]
+The error follows by integrating the bounded difference between the
+counting function of the integers and the identity function against
+$s u^{-s-1}$. Move the integral of $\zeta$ over $[d+ix,d+2ix]$ to
+the line $2+it$. The two connecting edges cost $O(\sqrt{x})$.
+On the right the term $n=1$ has integral $x$ with respect to $dt$, and
+the sum of the other integrals is $O(\sum_{n\ge2}n^{-2}/\log n)=O(1)$.
+Consequently
+\[
+ x^{-1}\int_x^{2x}\zeta(d+it)\,dt=1+O(x^{-1/2}).
+\]
+There is an $H\in[x,2x]$ with $|\zeta(d+iH)|\ge1/2$. The same
+$H$ works on the lower edge.
+
+Set $v_1=1/2+1/\log X$. For $d\le v\le v_1$ the horizontal
+monotonicity of $|s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)|$ from
+Section~\ref{sec:analytic}, followed by Stirling's formula, gives
+\[
+ |\zeta(v+iH)|^{-r}\ll_r
+ x^{r(v-d)/2}|\zeta(d+iH)|^{-r}.
+\]
+In particular the integral of $x^v|\zeta(v+iH)|^{-r}/H$ over this
+segment is $O_r(x^{-1/2+(1+r/2)/\log X})$. On $[v_1,3/4]$ take
+$h=\log X$ in \eqref{eq:pointwise}. The kernel has
+$\mathcal L((v-1/2)h)\le\mathcal L(1)$, the prime powers contribute
+$O(\sqrt X)$, and the pole terms are bounded. Since $x^v/H\le x^{-1/4}$, this
+piece contributes $O_r(x^{-1/4}\exp(C_rX/\log X))$.
+
+We record the stronger bound near the right edge, also useful at smaller
+truncation heights. For $3/4\le v\le c$ put $u=(1-v)_+$ and
+$h=2\log X$. With $\eta'=v-1/2$, the integral for $b_h(z)$ in
+\eqref{eq:coef} gives
+\[
+ b_h(z)\le (1-e^{-\eta'h})^{-2}e^{-\eta'z},\qquad
+ \mathcal L(\eta'h)\ll e^{-\eta'h}.
+\]
+Indeed one may majorize the numerator $1-e^{-2(1-z/h)t}$ in that
+integral by $1$ and extend its upper limit to infinity. Since
+$\eta'h\ge(\log X)/2$, the conductor contribution is $\ll X^{2u}/h$.
+The absolute prime-power sum is
+\[
+ \ll \sum_{p^j\le X^2}\frac{p^{-jv}}{j}
+ \le e X^{2u}\log\zeta(1+1/h)
+ \ll X^{2u}\log(2+\log X).
+\]
+Use $p^{j/h}\le e$ in the first inequality after the sum.
+The pole and gamma errors are bounded. Convexity on $0\le u\le1/4$
+gives $X^{2u}\le1+4u(\sqrt X-1)$. Since
+$C_r\sqrt X\log(2+\log X)=o(X)$ and $x^c=e x$, we obtain
+\begin{equation}\label{eq:zeta-chord}
+ x^v |\zeta(v+iH)|^{-r}
+ \ll_r x(2+\log X)^{C_r}e^{-uX/2}.
+\end{equation}
+The part up to $v=1$ has effective length $O(1/X)$, and $c-1=1/X$.
+This horizontal contribution is
+$O_r(x(2+\log X)^{C_r}/(HX))$. The estimates on all three pieces
+hold on the conjugate edge as well.
+
+\subsection{The real cut and its Taylor expansion}
+Let $G(s)=(s-1)\zeta(s)$ with $G(1)=1$. We first justify a disc of
+analyticity for the Taylor expansion without any hypothesis on zeros.
+For $\Re s>-1$, Euler--Maclaurin summation gives
+\[
+ \zeta(s)-\frac1{s-1}
+ =\frac12+\frac{s}{12}
+ -\frac{s(s+1)}2\int_1^\infty B_2(\{t\})t^{-s-2}\,dt ,
+ \qquad B_2(y)=y^2-y+\tfrac16.
+\]
+This identity follows by integrating on each $[n,n+1]$ twice, first
+against $\{t\}-1/2$, then against its periodic primitive
+$B_2(\{t\})/2$. The remainder integral converges locally uniformly in
+the stated half-plane. For $|s-1|\le3/4$ it follows from
+$|B_2|\le1/6$, $|s|\le7/4$, $|s+1|\le11/4$ and $\Re s+1\ge5/4$
+that
+\[
+ \left|\zeta(s)-\frac1{s-1}\right|
+ \le\frac12+\frac7{48}+\frac{77}{240}=\frac{29}{30}<1,
+ \qquad |G(s)-1|\le\frac{29}{40}.
+\]
+The first expression at $1$ means its removable value. Thus $G$ has
+no zeros on the closed disc or in some neighbourhood of it. Under RH
+$G$ is also zero-free on the simply connected half-plane $\Re s>1/2$.
+On both regions choose $\log G(1)=0$. The two logarithms agree on their
+overlap. In particular
+\[
+ Z_{-r}(s)=s^{-1}\exp(-r\log G(s))
+   =\sum_{j\ge0}\gamma_{-r,j}(s-1)^j
+\]
+is holomorphic on a neighbourhood of the closed disc, is real and
+positive on $[1/2,1]$, and $|\gamma_{-r,j}|\ll_r(4/3)^j$.
+
+With the principal argument for $s-1$, the integrand of
+\eqref{eq:perron-real} is $x^s(s-1)^r Z_{-r}(s)$. In shifting from
+$c$ to $d$, cut the rectangle along $[d,1]$. Traversing the right
+vertical upwards gives the positive orientation of the outer boundary.
+The upper lip of the removed slit is traversed to the right. Its value
+minus the lower-lip value is
+$2i\sin(\pi r)x^s(1-s)^r Z_{-r}(s)$. The circle of radius
+$\epsilon$ about $1$ contributes $O_{x,r}(\epsilon^{r+1})$.
+The one-sided values at $d$ are bounded for fixed $x,r$, so the
+connecting arcs there also disappear. Cauchy's theorem moves the
+sum of the lip integrals to the other side with a minus sign.
+Extending the resulting integral from $1-d$ to $1/2$ costs
+$O_r(\alpha\sqrt{x}\,e^{X\alpha})$. Hence the main term is
+\begin{equation}\label{eq:hankel}
+ \mathcal H_r(x)=-\frac{\sin(\pi r)}{\pi}\,x
+ \int_0^{1/2} e^{-Xu}u^r Z_{-r}(1-u)\,du .
+\end{equation}
+For positive integral $r$ the upper and lower values coincide and
+$\mathcal H_r=0$. Equations \eqref{eq:contour-balance},
+\eqref{eq:perron-real}, and \eqref{eq:mertens-vertical}, with the
+horizontal estimates, now give
+\[
+ \sum_{n\le x}\mu_r(n)=\mathcal H_r(x)
+ +O_r\big(\sqrt x\,\exp(C_r\Phi_r(X))\big).
+\]
+
+To truncate \eqref{eq:hankel}, set $N=\lfloor X/2\rfloor$ and write
+\[
+ P_N(u)=\sum_{j=0}^N(-1)^j\gamma_{-r,j}u^j .
+\]
+On $0\le u\le1/2$
+the tail is $O_r((4u/3)^{N+1})$. After multiplication by $x$ and
+integration against $e^{-Xu}u^r$, its absolute contribution is at most
+a constant times
+\[
+ x(4/3)^{N+1}\frac{\Gamma(N+r+2)}{X^{N+r+2}}
+ =\exp\!\left(\left(\tfrac12+\tfrac12\log(2/3)\right)X
+                   +O_r(\log X)\right)=o(\sqrt x),
+\]
+by Stirling's formula. To extend the integral of $P_N$ to infinity,
+use $|P_N|\ll_r1$ on $[1/2,5/8]$ and $|P_N|\ll_r N+1$ on
+$[5/8,3/4]$. The respective errors are
+$O_r(\sqrt x/X)$ and $O_r((N+1)x^{3/8})$. For $u\ge3/4$,
+$|P_N|\ll_r(N+1)(4u/3)^N$ and the logarithmic derivative of
+$e^{-Xu}u^{N+r}$ is at most $-X/4$ for large $X$.
+This last interval costs $O_r((N+1)x^{1/4}/X)$. Integrating the
+polynomial term by term therefore gives
+\begin{equation}\label{eq:hankel-fin}
+ \mathcal H_r(x)=-\frac{\sin(\pi r)}{\pi}\frac{x}{X^{r+1}}
+ \sum_{j=0}^{\lfloor X/2\rfloor}
+   \frac{(-1)^j\gamma_{-r,j}\Gamma(r+j+1)}{X^j}
+ +O_r(\sqrt x).
+\end{equation}
+
+\subsection{Liouville factors and reciprocal weights}
+For any fixed $k>0$, absolute convergence for $\Re s>1$ gives
+\[
+ f_{r,k}(n)=\sum_{m^2\mid n}\tau_k(m)\mu_r(n/m^2).
+\]
+For $k=r$ the local series is $(1+z)^{-r}$, hence
+$f_{r,r}(n)=(-1)^{\Omega(n)}\tau_r(n)$. With the main term
+\begin{equation}\label{eq:liouville-main}
+ \mathcal H_{r,k}^{(\lambda)}(x)
+      =\sum_{m\le\sqrt x}\tau_k(m)\mathcal H_r(x/m^2),
+\end{equation}
+the error on summing the convolution is
+$O_{r,k}(\sqrt{x}\exp(C_{r,k}\Phi_r(X)))$. Indeed $\Phi_r$ is
+eventually increasing and
+\[
+ \sum_{m\le\sqrt x}\tau_k(m)/m
+       \le e^{1/2}\zeta(1+1/X)^k\ll_k X^k .
+\]
+This finite convolution also defines the main term for $k\ge1$ when
+a direct slit calculation for $\zeta(2s)^k\zeta(s)^{-r}$ would
+introduce a singularity of order $k$ at the lower endpoint $s=1/2$.
+In particular $r=1$ gives the asserted Mertens bound, and $r=k=1$
+gives the Liouville bound.
+
+Write $S(u)=\sum_{n\le u}g(n)$ for $g=\mu$ or $\lambda$. The bound
+just proved gives $S(u)/u\to0$ and
+$\int_1^\infty|S(u)|u^{-2}\,du<\infty$. Partial summation gives
+$\sum_{n\ge1}g(n)n^{-\sigma}=\sigma\int_1^\infty S(u)u^{-1-\sigma}\,du$
+for $\sigma>1$. As $\sigma\downarrow1$, the left side tends to zero
+by its Euler product $1/\zeta(\sigma)$ or
+$\zeta(2\sigma)/\zeta(\sigma)$, and dominated convergence applies on
+the right. Thus
+\[
+ \sum_{n\le x}g(n)/n=S(x)/x-\int_x^\infty S(u)u^{-2}\,du .
+\]
+After $v=\log u$, the integral is
+$\ll\int_X^\infty\exp(-v/2+C\Phi_1(v))\,dv
+\ll\exp(-X/2+C\Phi_1(X))$, since eventually $C\Phi_1'(v)\le1/4$.
+This completes the proof of Theorem~\ref{thm:3}.
+
+\section{A ceiling for the scalar block estimates}
+\label{sec:ceiling}
+
+We specify the information on which Theorem~\ref{thm:4} bears.
+In the unweighted, conductor-one argument for the first absolute
+inverse moment, let $y=\log B$ on a block $[B,2B]$, $\eta=e^{-a}$,
+and let $J$ be the least integer $j\ge4$ with
+$j-\mathcal L(e^{-a}jy/V)\ge2$. For sufficiently large $a$, above the integration threshold
+$E=e^a/a^2$, the event $Y_a>V$ is contained in the union of the
+prime-block exceptional events. For $1\le j<J$ their individual
+probabilities are bounded by
+\begin{equation}\label{eq:scalar-envelopes}
+ B_0\left(\frac{C(J-j)^6}{V}\right)^{m_j},\qquad
+ m_j=\left\lfloor(1-1/\log V)\frac V{j+1}\right\rfloor ,
+ \quad B_0\ge1,\ C\ge e .
+\end{equation}
+The first block has the stronger estimate $O(e^{-3V})$.
+These are the estimates of Section~\ref{sec:moments} with $r=1$;
+they apply at large $V$ under their length conditions. The other
+scalar data are the initial bound $Y_a\le C_0y$ when $y\ge E$
+and the low-height bound obtained by taking absolute values with
+$h=\log y$ when $y<E$. Each exceptional event may depend on $a,V$
+and the dyadic block. We retain only the individual probabilities and
+the covering of $\{Y_a>V\}$. The construction below is unconditional.
+
+Set
+\[
+ A=\tfrac12\log X+\log\log X,\qquad
+ F=Xe^{-A}=\frac{\sqrt X}{\log X},\qquad c_0=e^{-16},\qquad b=8 .
+\]
+Define $W_0=c_0e^A/A$, $D_*=W_0/A$, $y_*=bW_0$, and
+$T_*=e^{y_*}$. Then $y_*\asymp\sqrt X$ and
+$D_*/F=c_0(\log X/A)^2\to4c_0$. In particular $F\ge20D_*$
+for large $X$. Choose an interval $S\subset[T_*,2T_*]$ of length
+$T_*e^{-W_0}/4$. On the positive axis, for all $a\ge0$, put
+\begin{equation}\label{eq:common-set}
+ Y_a(t)=\boldsymbol 1_S(t)\,[W_0+D_*-Fe^{A-a}]_+ ,
+ \qquad [z]_+=\max(z,0).
+\end{equation}
+Every dyadic interval which meets $S$ has $y=y_*+O(1)$, and under its
+normalized length measure $\mathbb P(S)\le e^{-W_0}/2$. On such an
+interval we assign $\{Y_a>V\}$ to the last block and take every other
+exceptional event empty. On all other intervals we take all events
+empty.
+
+It suffices to show that for $V>e$ with
+$V\le W_0+D_*-Fe^{A-a}$ one has
+\begin{equation}\label{eq:scalar-key}
+ V\log V/J\le W_0.
+\end{equation}
+Indeed $m_{J-1}\le V/J$, so the last upper bound in
+\eqref{eq:scalar-envelopes} is at least $e^{-W_0}$, also when
+$C/V\ge1$. The argument gives \eqref{eq:scalar-key} wherever such a
+tail could be nonempty, before imposing the length or middle-layer
+restrictions.
+
+To prove it, put $u=(A-a)_+$ and $s_0=\log W_0=A-\log A-16$.
+Positivity of the threshold implies $u=O(\log A)$, since
+$(W_0+D_*)/F\asymp A$. The success condition for $J$, the involution
+$\mathcal L(\mathcal L(z))=z$, and $\mathcal L(J-2)\ge e^{2-J}$ give
+\begin{equation}\label{eq:scalar-bandwidth}
+ J+\log J\ge a+\log(V/y)+2.
+\end{equation}
+For $V\le W_0/A$, one has $\log V\le A$ and \eqref{eq:scalar-key}
+follows. On $W_0/A\le V\le W_0/2$, the right side of
+\eqref{eq:scalar-bandwidth} is at least $A-O(\log A)$.
+Thus $J\ge A-O(\log A)$ (separate $J\ge A$), and
+$V\log V/J\le (W_0/2)(1+o(1))$.
+
+It remains to take $W_0/2\le V\le W_0+D_*$. We have $y\le2bW_0$.
+At $m=s_0+8-u$, which lies in $(0,A]$ for large $X$,
+\[
+ m+\log m\le A-8-u\le A-u-\log(4b)+2
+              \le a+\log(V/y)+2 .
+\]
+Consequently $J\ge s_0+8-u$. If $a\ge A$, then $u=0$ and
+$(1+1/A)\log(W_0+D_*)\le s_0+2$, proving \eqref{eq:scalar-key}.
+If $a<A$, then $J\ge A/2$, $\log V\le s_0+1/A$ and
+$V\le W_0(1+1/A)$. Therefore
+\[
+ \frac{V\log V}{J}
+ \le V+3D_*(u+1)
+ \le W_0+D_*-Fe^u+3D_*(u+1)\le W_0,
+\]
+using $F\ge20D_*$ and $e^u\ge1+u$. This verifies every scalar
+tail constraint at every shift simultaneously.
+
+For the initial bound, $Y_a\le W_0+D_*<y$ on each intersecting
+interval for all sufficiently large $X$. The direct treatment of
+$V<E$ imposes no further tail condition. If $y<E$ and the model
+is positive, $a\ge A-O(\log A)$ and $\log y\sim A$, giving
+\[
+ \frac{y\mathcal L(e^{-a}\log y)}{\log y}
+ \ge (1-o(1))y > W_0+D_* .
+\]
+Here $\mathcal L(z)\ge-\log z$. Thus even the positive main term
+of the low-height pointwise majorant accommodates \eqref{eq:common-set}.
+
+For every measurable choice $a(t)\ge0$,
+$Xe^{-a(t)}=Fe^{A-a(t)}$ and hence on $S$ one has
+$Xe^{-a(t)}+Y_{a(t)}(t)\ge W_0+D_*$. It follows that
+\begin{equation}\label{eq:ceiling-int}
+ \frac1{T_*}\int_{T_*}^{2T_*}\exp\{Xe^{-a(t)}+Y_{a(t)}(t)\}\,dt
+ \ge \frac14 e^{D_*}.
+\end{equation}
+The integral is taken with respect to normalized Lebesgue measure.
+For a rectifiable graph $s=1/2+e^{-a(t)}+it$, its arc-length measure
+dominates $dt$, and $|s|\asymp T_*$ on this interval. The corresponding
+absolute Perron integral in the model is therefore
+$\gg\sqrt{x}\exp(D_*)$. Conversely the constant-line estimate for
+these scalar data has exponent $O(F)$, by the $r=1$ layer integration
+of Section~\ref{sec:moments} and \eqref{eq:contour-balance}.
+This proves Theorem~\ref{thm:4}. Additional joint restrictions from
+the Euler product or cancellation within the integral lie outside the
+hypotheses of this scalar assertion.

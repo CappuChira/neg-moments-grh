@@ -1,0 +1,91 @@
+\section{Formal verification and reproducible finite checks}\label{sec:formal}
+
+\subsection{Scope of the formal statements}
+The companion development uses Lean~4 v4.36.0 and Mathlib revision
+\texttt{fc4f59e5}. The audit for the companion development records
+49 Lean files and 213 exported theorems, with zero errors,
+zero warnings and no \texttt{sorry}. The per-theorem axiom lists use
+only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The checked arithmetic includes the involution $\mathcal L$, least
+successful integer bandwidths, the loss from the floor in
+\eqref{eq:floor-lower}, and the comparison of the middle range with
+$E_a^{(\rho)}$ in the scalar argument. It includes finite Euler
+coefficients, the disk constants $29/30$ and $29/40$, the signs and
+bounds in the scalar Hankel truncation, and the balance in
+\eqref{eq:contour-balance}. For primitive characters it includes
+the finite Schur argument, the arithmetic of the explicit threshold
+in Lemma~\ref{lem:schur}, and the Euler divisor weight $<10$ in
+\eqref{eq:euler-mass}. The curved-contour files give the common-set
+construction and the lower bound for measurable choices in the
+nonnegative integral. Their real-valued Bochner-integral version
+includes the required integrability hypothesis.
+
+The analytic inputs in the formal development are explicit hypotheses
+of typed theorems. For example, \texttt{SingleLineMomentInputs}
+identifies the tail with an actual probability and supplies the required
+Fej\'er tail bounds and integrability.
+\texttt{PerronMertensInputs} specifies the cutoff, the vertical
+and horizontal estimates, and the Hankel contribution.
+The primitive Gram interfaces identify the mean square with its
+character kernel. The grouped Perron interface takes absolute conductor
+integrals as inputs. Sections~\ref{sec:analytic}--\ref{sec:exponential}
+give the classical arguments from the Dirichlet explicit formula,
+Fej\'er integration, character orthogonality and contour deformation,
+with the relevant identities derived there. Instantiating all these
+interfaces for the classical functions is a further formalization
+step. In particular, the squared weight, the uncentered variance and
+the short-interval exponential sum have classical proofs here. The
+reported 213-theorem audit covers the stated companion development.
+
+\subsection{Finite arithmetic}
+Here are short independent calculations that can be repeated with the
+accompanying file \texttt{checks.py}. On the unit indices in $[1,N]$
+form
+\[
+ G_{nm}=\sum_{d\mid(q,n-m)}\mu(q/d)\varphi(d).
+\]
+Enumerating the entries by divisors gives the following unnormalized
+values. The full-length example illustrates why the proof of the
+constant bound uses the lengths of the actual products.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$q$ & $N$ & $G_{nn}$ & $\max_n\sum_{m\ne n}|G_{nm}|$\\
+\midrule
+105 &16 &15 &14\\
+1155&48 &135&63\\
+256 &128&64 &0\\
+35  &35 &15 &45\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the small-prime parts of the Euler products use the integer
+$M=10^6$ and $v_p=\lfloor\sqrt{M^2p}\rfloor/M$. Since
+$v\mapsto v/(v-1)$ is decreasing for $v>1$, replacing $\sqrt p$
+by $v_p$ gives an upper bound at each prime. The following pseudocode
+uses exact integer square roots and rational arithmetic.
+\begin{verbatim}
+for r in (1, 2):
+    P = 1
+    for prime p from 2 through 997:
+        v = isqrt(10^12 * p) / 10^6
+        P = P * (1 + ((v/(v-1))^r - 1)/(p-1))
+    compare P with 931/100 if r = 1, and with 120 if r = 2
+\end{verbatim}
+Both comparisons are strict upper bounds for $P$.
+Inserting the integer tails of Section~\ref{sec:ap} gives the final
+rational upper bounds $28861/2892<10$ and $744/5<149$. Neither
+calculation samples character values or zeros of $L$-functions.
+The finite comparisons enter the proof only at these explicit
+numerical constants.
+
+The underlying finite audits also checked 6,759 Gauss identities in
+integer cyclotomic rings, including 2,064 for which reversing the
+conjugations changes the answer, and 1,856 complete common-divisor
+decompositions. The short-window audit certified 53,640 moment orders
+in the sharp range and 16,899 in the middle range by outward bounds
+before taking floors. The parameter grids are finite. Uniformity in the
+real threshold and in all moduli comes from the inequalities in
+Sections~\ref{sec:analytic}--\ref{sec:exponential}.

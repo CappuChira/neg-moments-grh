@@ -1,0 +1,636 @@
+\section{Sharp truncation and the uncentered variance}\label{sec:variance}
+
+\subsection{A boundary interval}
+Throughout this section \(g=\mu\) or \(\lambda\). For \(R\ge1\) put
+\[
+ \nu_R f=\frac1{R^2}\sum_{R/2<l\le R}\frac l{\varphi(l)}
+                      \sum_{\chi\bmod l}^{*} f(\chi).
+\]
+This positive measure has bounded mass, since
+\(\varphi^*(l)\le\varphi(l)\). For large \(R\) an upper bound on
+\(\nu_R f\), \(f\ge0\), also bounds the uniform primitive average up to an
+absolute factor, by the count of \(\mathcal F(R)\) in
+Section~\ref{sec:analytic}. The ordinary large sieve on an interval of
+\(N\) consecutive integers gives
+\[
+ \nu_R\left|\sum a_n\chi(n)\right|^2
+            \ll(1+N/R^2)\sum|a_n|^2.
+\]
+Its translated hybrid version \eqref{eq:hybrid-sieve} gives the
+factor \(1+N/(R^2 b)\) for a polynomial supported on \(n\le N\)
+after normalized integration on any interval of length \(b\ge1\).
+
+Fix a nonnegative smooth density \(f\) supported compactly in \((0,1)\)
+and put \(w_H(v)=\int_{-\infty}^{H(1-v)}f(u)\,du\) for \(v\ge0\),
+\(H\ge2\). Its Mellin transform is
+\[
+ W_H(s)=-\frac1s\int_{1-1/H}^1w_H'(v)v^s\,dv,\qquad
+ |W_H(\sigma+it)|\ll_j(1+|t|)^{-1}(1+|t|/H)^{-j}.
+\]
+Indeed \(v^\sigma w_H(v)\to0\) at zero for \(\sigma>0\), and the
+\(j\)th derivative of the transformed density in the coordinate
+\(\log v\) has \(L^1\) norm \(O_j(H^j)\), uniformly for \(\sigma\)
+in a compact subinterval of \((0,\infty)\).
+
+Write \(R=x^\Delta\), \(0<\Delta<1/2\), and \(H=\sqrt{x}/R\).
+The difference between the sharp sum and the sum with weight
+\(w_H(n/x)\) has coefficients of modulus at most one and is supported
+on \(x-y<n\le x\), \(y=x/H\). An additional restriction
+\((n,m)=1\) for a fixed integer \(m\) preserves these properties.
+The large sieve gives for this difference the squared norm
+\begin{equation}\label{eq:boundary-variance}
+ \ll y+1+(y+1)^2/R^2\ll x.
+\end{equation}
+This includes the end term when \(x\) is an integer. All its
+\(L^p(\nu_R)\) norms for \(1\le p\le2\) are \(O(\sqrt x)\).
+
+\subsection{Translated time windows}
+Put \(\vartheta=1+2\Delta\). For each positive dyadic \(B\ge1\)
+partition or cover \([B,2B]\) by windows of length \(b=\min(B,H)\).
+For \(B>H\) at most \(\lceil B/H\rceil\) windows are needed and the sum
+of their lengths is at most \(2B\). The reflected intervals give the
+same bounds. With \(D=\log(Rb)\) we have
+\[
+ \frac{\log(R^2b)}{D}=1+\frac{\log R}{\log R+\log b}
+   \ge 1+2\Delta ,
+ \qquad \Delta X\le D\le X/2.
+\]
+On each window the logarithm of the analytic conductor is at most
+\(D+u+O(1)\), where \(u=\log^+(B/H)\) and
+\(\log^+v=\max(\log v,0)\).
+Here the same \(D=X/2\) serves every window above \(H\).
+Lemma~\ref{lem:budgetmoment}, applied with
+\(\log|F_g|-K u\), consequently gives
+\begin{equation}\label{eq:translated-tail}
+ \left(\frac1b\int_I\nu_R|F_g(1/2+\eta+it,\chi)|^r\,dt\right)^{1/r}
+       \ll_{\Delta,r}\eta^{-r/4} e^{K u}
+\end{equation}
+for \(1\le r\le\vartheta\), \(\eta D\ge1\), or \(r=2\),
+\(\eta\ge K_\Delta D^{-\vartheta/2}/\log D\), always with
+\(\eta\le1/4\) and \(x\) large. In fact \(u\) occurs in
+\eqref{eq:pointwise} multiplied by \(\mathcal L(\eta h)/h\), bounded
+at the initial and all stopping bandwidths. The coefficient lengths in
+Lemma~\ref{lem:budgetmoment} are at most \(e^{\vartheta D}\le R^2b\).
+These facts allow the use of one \(K\) at each center. At
+\(|t|\le1\) we use the fixed-height version with \(D=\log R\), \(u=O(1)\).
+In the second regime the constants are uniform for \(\Delta\) in
+any fixed compact subinterval of \((0,1/2)\), since
+\(2/(1+2\Delta)\) stays in a compact subinterval of \((1,2)\) in the
+bandwidth inequalities.
+
+On \(\Re s>1\) Mellin inversion expresses the smooth sum as
+\((2\pi i)^{-1}\int x^s W_H(s) F_g(s,\chi)\,ds\).
+For fixed \(x,l,\eta>0\) the integral can be shifted to
+\(\Re s=1/2+\eta\). On the intervening strip the reciprocal is of
+polynomial growth in \(|t|\), by \eqref{eq:pointwise} at fixed
+bandwidth and absolute convergence on the right, and
+\(|L(2s,\chi^2)|\le\zeta(1+2\eta)\). GRH gives analyticity there.
+The bound for \(W_H\) at arbitrary order makes the two horizontal
+integrals tend to zero. The same argument allows the bounded finite
+Euler factors used below.
+
+For \(r=p\le\vartheta\) take \(\eta=1/\log R\). On a time block \(I\)
+of length \(b\), Jensen's inequality gives the \(L^p(\nu_R)\) norm of
+the integral of \(|F_g|\) at most \(b\) times the left side of
+\eqref{eq:translated-tail}. Multiply this by
+\(x^{1/2+\eta}\sup_I|W_H|\) and sum by the triangle inequality. There
+are \(O(1+X)\) dyadic blocks up to \(H\), each of normalized kernel
+mass \(O(1)\). Above \(H\) this mass is \(O_j((B/H)^{-j})\) per
+dyadic block, including all its translated windows. Taking
+\(j>K+2\) gives an absolutely convergent series. Together with
+\eqref{eq:boundary-variance}, this proves, at \(\Delta=\delta\),
+\[
+ \|M_g(x;\cdot)\|_{L^p(\mathcal F(Q))}
+       \ll_{\delta,p}\sqrt{x}\,X^{1+p/4},
+       \qquad 1\le p\le1+2\delta.
+\]
+The endpoint uses the first regime of \eqref{eq:translated-tail}
+at equality.
+
+For the square norm take
+\(\eta=C_\Delta X^{-(1+2\Delta)/2}/\log X\), with \(C_\Delta\)
+large enough for the second regime on every window. The same summation
+and \eqref{eq:boundary-variance} give
+\begin{align}
+ \nu_R|M_g(x;\cdot)|^2
+ &\ll_\Delta x+x e^{2X\eta}\eta^{-1}(1+X)^2 \notag\\
+ &\ll_\Delta x\exp\!\left(C'_\Delta X^{1/2-\Delta}/\log X\right).
+ \label{eq:primitive-variance}
+\end{align}
+The last inequality uses fixed \(\Delta<1/2\).
+
+\subsection{Induction from the conductor}
+Orthogonality with the full group of characters gives the identity
+\begin{equation}\label{eq:variance-orth}
+ V_g(x;Q)=\sum_{Q/2<q\le Q}\frac1{\varphi(q)}
+                          \sum_{\psi\bmod q}|M_g(x;\psi)|^2.
+\end{equation}
+If \(\chi\) of conductor \(l\) induces \(\psi\),
+then the extra factors in \(F_\mu(s,\psi)\) and \(F_\lambda(s,\psi)\)
+are, respectively,
+\[
+ \prod_{\substack{p\mid q\\p\nmid l}}(1-\chi(p)p^{-s})^{-1},
+ \qquad \prod_{\substack{p\mid q\\p\nmid l}}(1+\chi(p)p^{-s}).
+\]
+Both have modulus at most \(A_{q,l}=\prod_{p\mid q,\,p\nmid l}
+(1-p^{-1/2})^{-1}\) for \(\Re s\ge1/2\). In particular the squared
+version of \eqref{eq:euler-mass} is
+\begin{equation}\label{eq:euler-square}
+ \sum_{l\mid q}\frac{\varphi^*(l)}{\varphi(q)}A_{q,l}^2
+ =\prod_{p^a\Vert q}
+ \left(1+\frac{2\sqrt p-1}{\varphi(p^a)(\sqrt p-1)^2}\right)<149 .
+\end{equation}
+Indeed the local mass at conductor exponent zero is \(1/\varphi(p^a)\).
+The remaining mass has local factor one. Replacing \(\varphi(p^a)\)
+by \(p-1\) increases the product. Up to \(997\) it is \(<120\) by
+the rational calculation in Section~\ref{sec:formal}. Beyond \(997\)
+the local increment is at most \(3p^{-3/2}\), since
+\((1-p^{-1/2})^{-2}(1-p^{-1})^{-1}<3/2\). The entire product is
+therefore at most \(120\exp(6/\sqrt{997})<149\).
+
+To preserve the average across conductors in
+\eqref{eq:primitive-variance}, group \eqref{eq:variance-orth} by
+\(m=q/l\). Put \(R=Q/m\) and
+\(A(m)=\prod_{p\mid m}(1-p^{-1/2})^{-1}\).
+Write \(\psi_{\chi,m}\) for the character modulo \(lm\) induced by
+\(\chi\). Since \(\varphi(lm)\ge\varphi(l)\varphi(m)\) and
+\(lm>Q/2\), the \(m\)-contribution to \eqref{eq:variance-orth} is at most
+\begin{equation}\label{eq:variance-m}
+ \frac{2Q}{m^2}\frac m{\varphi(m)}\,
+                  \nu_R |M_g(x;\psi_{\chi,m})|^2.
+\end{equation}
+On the boundary interval one restricts the common coefficients by
+\((n,m)=1\) before using \eqref{eq:boundary-variance}. For the smooth
+piece the extra factor inside the absolute Mellin integral is at most
+\(A(m)\). Thus \eqref{eq:primitive-variance}, multiplied by \(O(A(m)^2)\),
+holds for the square norm in \eqref{eq:variance-m} whenever
+\(\Delta=\log R/X\) belongs to the indicated compact subinterval.
+The convergent sum
+\[
+ \sum_{m\ge1}\frac{A(m)^2}{m^2}\frac m{\varphi(m)}\ll1
+\]
+follows by multiplying local series, whose positive-exponent terms
+total \(O(p^{-2})\).
+
+Choose \(M_0=\exp(K_\delta X/\log X)\).
+For \(m\le M_0\) we have \(\delta/2\le\Delta\le\delta\) for large \(x\)
+and \(X^{1/2-\Delta}\le e^{K_\delta}X^{1/2-\delta}\).
+By the convergent series above, these layers contribute at most
+\[
+  O_\delta\bigl(Qx\exp(C_\delta X^{1/2-\delta}/\log X)\bigr).
+\]
+
+For the complementary sum we record the individual estimate, for
+every fixed \(D_1>0\),
+\begin{equation}\label{eq:variance-individual}
+ |M_g(x;\psi)|\ll_{D_1}\sqrt{x}\exp(C_{D_1}X/\log X)
+        \qquad(q\le x^{D_1},\ \psi\bmod q).
+\end{equation}
+Use Perron at \(z=\lfloor x\rfloor+1/2\), \(c=1+1/X\) and height
+\(x\). The error is \(O(X)\). For \(z/2<n<2z\) the summands are
+\(O(1/|z-n|)\), and the complementary sum is
+\(O((z^c/x)\zeta(c))\). Move to \(d=1/2+1/\log X\).
+At \(d\le\sigma\le c\), \(|t|\le x\), use \eqref{eq:pointwise}
+with \(h=\log X\). The conductor term is \(O_{D_1}(X/\log X)\)
+since \(\mathcal L((\sigma-1/2)h)\le\mathcal L(1)\). The prime
+powers cost \(O(\sqrt X)\). For conductor one the pole-test terms
+are \(O(1+\sqrt X)\) at \(|t|\ge10\). On the remaining compact
+interval local factorization at the finitely many zeros bounds
+\(|1/\zeta|\) by \(O((\log X)^C)\). The numerator for \(\lambda\)
+is bounded by \(\zeta(1+2/\log X)\).
+To bound \(\log A(q)\ll\sqrt{\log(2q)}\), split at
+\(p=\log(2q)\), sum \(O(p^{-1/2})\) over all smaller integers, and
+bound the number of larger prime factors by \(O(\log(2q))\).
+The two horizontal integrals have the Perron factor \(O(1/x)\)
+and the vertical one has mass \(O(X)\), proving
+\eqref{eq:variance-individual}.
+
+The identity \(m/\varphi(m)=\sum_{h\mid m}\mu^2(h)/\varphi(h)\)
+gives \(\sum_{m\le t}m/\varphi(m)\ll t\), since
+\(\prod_p(1+1/(p(p-1)))\) converges. Dyadic summation now gives
+\(\sum_{m>M}(m/\varphi(m))m^{-2}\ll1/M\).
+With \(K_\delta>2C_\delta\) for the constant in
+\eqref{eq:variance-individual}, the terms \(m>M_0\) in
+\eqref{eq:variance-m} contribute \(O_\delta(Qx)\).
+This counts all multiples of every small conductor, including \(1\).
+It proves the sharp-cutoff variance bound.
+
+For the smooth variance let \(w\in C_c^\infty(0,\infty)\) be fixed,
+\(Q=x^\delta\), with any fixed \(\delta>0\).
+Use \eqref{eq:variance-orth} and \eqref{eq:variance-m} for the
+weighted sums. When \(m\le\sqrt Q\), take \(R=Q/m\),
+\(\eta=1/\log R\). At every fixed \(t\) the ordinary large-sieve
+budget \(2\log R\) admits \(r=\vartheta=2\) in
+Lemma~\ref{lem:budgetmoment} with \(u=\log(2+|t|)\).
+The \(L^2(\nu_R)\) norm of \(F_g\) is consequently
+\(O((\log R)^{1/2}(2+|t|)^K)\).
+The Mellin transform of \(w\) decreases faster than every inverse
+power by integration by parts in \(\log v\).
+Minkowski, \(x^\eta\le e^{2/\delta}\), and the bound \(A(m)\)
+inside the integral give the square norm
+\(O_{\delta,w}(A(m)^2 x\log R)\).
+For \(m>\sqrt Q\), partial summation gives
+\(-\int w'(u)M_g(xu;\psi)\,du\). On the compact support of \(w'\),
+\eqref{eq:variance-individual} applies uniformly since
+\(q\le(xu)^{2\delta+1}\) for large \(x\).
+The tail weight \(O(Q^{-1/2})\) absorbs
+\(\exp(C_{\delta,w}X/\log X)\). Summing \eqref{eq:variance-m}
+gives \(V_{g,w}(x;Q)\ll_{\delta,w}Qx\log x\), which completes the
+proof of Theorem~\ref{thm:6}.
+
+\section{Oscillatory Mellin integrals and all real frequencies}
+\label{sec:exponential}
+
+\subsection{Additive characters on every divisor layer}
+Write \(\alpha=a/q+\beta\), with \((a,q)=1\).
+On putting \(d=(n,q)\), \(h=q/d\) and \(n=dm\) we have \((m,h)=1\).
+Put \(c_g(d)=g(d)\), \(h_{\mu,d}(m)=\mu(m){\bf1}_{(m,d)=1}\) and
+\(h_{\lambda,d}(m)=\lambda(m)\), so that \(g(dm)=c_g(d)h_{g,d}(m)\) for either choice.
+For any finitely supported weight \(w_0\) on the positive integers,
+orthogonality on the unit group gives
+\begin{align}
+ \sum_n g(n)e(an/q)w_0(n)
+ &=\sum_{d\mid q}\frac{c_g(d)}{\varphi(h)}
+       \sum_{\psi\bmod h}G_h(a,\overline\psi)
+       \sum_m h_{g,d}(m)\psi(m)w_0(dm),
+ \label{eq:gauss-layers}\\
+ G_h(a,\overline\psi)&=
+       \sum_{\substack{b\bmod h\\(b,h)=1}}e(ab/h)\overline{\psi(b)} .
+ \notag
+\end{align}
+In particular the \(d>1\) terms enter before any absolute values.
+
+Let \(\chi\bmod l\) induce \(\psi\) and put \(k=h/l\). Write
+\(\tau(\overline\chi)=\sum_{v\bmod l}\overline{\chi(v)}e(v/l)\).
+With this choice of conjugation we have
+\begin{equation}\label{eq:conjugated-gauss}
+ G_h(a,\overline\psi)
+   =\mu(k)\overline{\chi(k)}\chi(a)\tau(\overline\chi),
+ \qquad |\tau(\overline\chi)|=\sqrt l .
+\end{equation}
+To see the phase, insert \(\sum_{j\mid(b,h)}\mu(j)\) in the sum
+with \(\overline\chi(b)\). Only \((j,l)=1\) contributes.
+Substitute \(b=jv\), then group \(v\bmod h/j\) into classes modulo
+\(l\). The geometric sum on each fiber vanishes unless \(h/j=l\),
+since \(a\) is a unit. The remaining change of variable
+\(v\mapsto av\bmod l\) gives \(\chi(a)\), and \(j=k\) supplies
+\(\overline{\chi(k)}\). A nonunit Fourier frequency has a nontrivial
+common divisor \(b\) with \(l\). Multiplication by a unit
+\(u\equiv1\bmod l/b\) leaves its additive character invariant.
+Primitivity supplies such a \(u\) with \(\chi(u)\ne1\), so this
+Fourier coefficient vanishes. The coefficients at the units all have
+the same modulus. Finite Parseval gives
+\(\varphi(l)|\tau(\overline\chi)|^2=l\varphi(l)\).
+At \(l=1\) the sum has the single value \(1\).
+
+For \(g=\mu\) the inner Dirichlet series in
+\eqref{eq:gauss-layers} omits every \(p\mid q\), and for \(g=\lambda\)
+it omits every \(p\mid h\). Relative to \(F_g(s,\chi)\) its additional
+factors are respectively the inverses of \(1-\chi(p)p^{-s}\) and the
+factors \(1+\chi(p)p^{-s}\) at the omitted primes not dividing \(l\).
+In particular their product is of modulus at most \(A_{q,l}\) in
+\(\Re s\ge1/2\). Write
+\[
+ v_{d,l}=d^{-1/2}\frac{\varphi^*(l)}{\varphi(h)}A_{q,l}
+       {\bf1}_{\,h/l\ {\rm squarefree},\, (h/l,l)=1}
+       \quad(d\mid q,\ h=q/d,\ l\mid h).
+\]
+Empty primitive families have zero weight. If \(w_0(n)=
+w(n/z)e(\beta n)\), let \(K(s)\) be the Mellin transform of
+\(w(v)\exp(i\omega v)\), \(\omega=2\pi\beta z\). Each inner sum has
+Mellin factor \((z/d)^s K(s)\). The oscillation uses the same
+\(\omega\) for every \(d\) because its argument is \(dm/z\).
+For all the smooth weights used below, Mellin inversion on \(\Re s>1\)
+and the same polynomial-growth argument as in Section~\ref{sec:variance}
+permit shifting to \(\sigma_l=1/2+\eta_l\) separately for each
+conductor. Thus the absolute contribution is bounded by
+\begin{equation}\label{eq:gauss-mellin}
+ \frac{\sqrt z}{2\pi}\sum_{d,l} z^{\eta_l}v_{d,l}\sqrt l
+   \int_{\mathbb R}|K(\sigma_l+it)|\,\mathbb E_l^*
+            |F_g(\sigma_l+it,\chi)|\,dt ,
+\end{equation}
+where \(\mathbb E_l^*\) denotes primitive character average. We used
+\(d^{-\eta_l}\le1\).
+
+\subsection{Two divisor sums}
+Let \(1/2\le\tau<1\) be fixed. The first bound below holds for all
+\(q\), and the second assumes \(q\le x\).
+\begin{equation}\label{eq:twisted-weights}
+ \sum_{d,l} v_{d,l}\sqrt{l/q}\ll1,\qquad
+ \sum_{d,l}v_{d,l}(l/q)^{\tau-1/2}
+         \le \exp(C_\tau X^{1-\tau}/\log X).
+\end{equation}
+For a prime power \(p^a\Vert q\) let \(e=v_p(d)\),
+\(b_j=\varphi^*(p^j)/\varphi(p^j)\) and \(A_p=(1-p^{-1/2})^{-1}\).
+When \(p\mid l\), the Gauss condition requires \(v_p(l)=a-e\ge1\).
+When \(p\nmid l\), it allows only \(e=a,a-1\).
+The local factor of the first sum is therefore exactly
+\[
+ \sum_{e=0}^{a-1}p^{-e}b_{a-e}
+     +p^{-a}A_p\!\left(1+\frac{\sqrt p}{p-1}\right)
+ =1+p^{-a}\frac{\sqrt p(2\sqrt p-1)}{(\sqrt p-1)(p-1)} .
+\]
+The equality follows on substituting \(b_1=1-1/(p-1)\),
+\(b_{j\ge2}=1-1/p\) and summing the geometric series. The increment
+is \(O(p^{-3/2})\). Writing \(a_0=\tau-1/2\), the local factor of the
+second sum is
+\[
+ \sum_{e=0}^{a-1}p^{-\tau e}b_{a-e}
+     +A_p p^{-a\tau}
+     +\frac{A_p p^{-(a-1)\tau-a_0}}{p-1}
+ \le 1+C p^{-\tau}.
+\]
+For \(p\mid q,\ p\le X\), Chebyshev's bound and partial summation give
+\(\sum p^{-\tau}\ll_\tau X^{1-\tau}/\log X\). For \(p>X\) the number
+of factors is at most \(X/\log X\). Multiplication proves
+\eqref{eq:twisted-weights}. In particular \(\sum v_{d,l}=x^{o(1)}\)
+in this range, by taking \(\tau=1/2\).
+
+\subsection{Reduced rational frequencies}
+First suppose \(q\le\sqrt x\), \(\beta=0\).
+Take \(z=\lfloor x\rfloor+1/2,\ H_*=4z\),
+\(w=w_{H_*}\). Its transition interval \([z-1/4,z]\) contains no
+integer. Thus \(w(n/z)={\bf1}_{n\le x}\) even at an integral end
+point. For \(K=W_{H_*}\), equation~\eqref{eq:sharp-kernel} gives
+\[
+ \sup_{|t|\le1}|K|+\sum_{B=1,2,4,\ldots} B\sup_{B\le|t|\le2B}|K|
+ \ll 1+X .
+\]
+Set \(E=\sqrt X/\log X\). On the line
+\(\eta_c=1/(\sqrt X\log X)\), \eqref{eq:all-coarse} gives
+average \(O(e^{CE})\) for \(|F_g|\) on each such signed block
+and on the bounded part, including \(l=1\). In
+\eqref{eq:gauss-mellin}, \(z^{\eta_c}\ll e^{CE}\).
+The first bound of \eqref{eq:twisted-weights} now gives
+\(T_g(x,a/q)\ll\sqrt{qx}\exp(CE)\).
+
+For a finer estimate suppose \(\log q\ge K E\), \(K\) a sufficiently
+large absolute constant. For \(l\ge\sqrt q\), the line
+\(\eta_l=2/\log q\) has \(\eta_l\log(lB)\ge1\).
+The first absolute moment of Theorem~\ref{thm:2} is then
+\(O(X^{1/4})\) on every signed dyadic block and at fixed bounded
+height. These conductors give
+\(O(\sqrt{qx}\,X^{5/4}e^{2X/\log q})\).
+For the other conductors the total normalized weight
+\(\sum_{l<\sqrt q,d}v_{d,l}\sqrt{l/q}\) is \(O(q^{-1/8+o(1)})\).
+Indeed its summands contain
+\(d^{-1}\sqrt{l/h}\,\varphi^*(l)A_{q,l}/\varphi(h)\).
+For \(d\ge q^{1/4}\) the first factor is at most \(q^{-1/4}\),
+while for \(d<q^{1/4}\) we have \(\sqrt{l/h}\le q^{-1/8}\).
+Now use \(A_{q,l}\le\exp(C\sqrt{\log(2q)})\),
+\(\sum_{l\mid h}\varphi^*(l)=\varphi(h)\) and the divisor bound
+\(\sum_{d\mid q}1=q^{o(1)}\). At \(\eta_c\) this saving absorbs
+\(\exp(CE)\), on increasing \(K\). If \(\log q<KE\), the coarse
+bound suffices since \(E\ll X/\log(2q)\).
+Together these give the asserted minimum in the rational estimate
+for \(1\le q\le\sqrt x\).
+
+\subsection{The prefix with an arbitrary frequency}
+Set \(J=\lfloor\sqrt x/X\rfloor\). Among the \(J+1\) fractional
+parts of \(j\alpha\), \(0\le j\le J\), two lie in the same one of
+the \(J\) equal subintervals of \([0,1)\). After reducing the
+resulting fraction we have
+\[
+ 1\le q\le J,\qquad \alpha=a/q+\beta,\qquad
+ |\beta|\le 1/(qJ),\qquad q|\omega|\ll x/J .
+\]
+Use the preceding sharp weight at \(z\), and replace \(W_{H_*}\) by
+\[
+ K_\omega(\sigma+it)=\int_0^1 w_{H_*}(v)v^{\sigma-1}
+                        \exp(i\omega v+it\log v)\,dv .
+\]
+For \(1/2\le\sigma\le3/4\), \(|K_\omega|\ll1\) on \(|t|\le1\) and
+\begin{equation}\label{eq:prefix-osc}
+ \sum_{B=1,2,4,\ldots}B\sup_{B\le|t|\le2B}|K_\omega(\sigma+it)|
+           \ll \sqrt{1+|\omega|}+X .
+\end{equation}
+On \(U/2<v\le U\), \(U=2^{-j}\), the amplitude has supremum
+and total variation \(O(U^{\sigma-1})\), by monotonicity of the
+cutoff. The phase satisfies \(|(\omega v+t\log v)''|\ge B/U^2\).
+The part where its first derivative has modulus at most
+\(\sqrt B/U\) has length \(O(U/\sqrt B)\). On the two complementary
+intervals integration by parts with the monotone first derivative
+gives the same bound for the integral of the phase. Partial
+summation in the amplitude gives \(O(U^\sigma/\sqrt B)\).
+Summing in \(U\), and then over \(B\le2(1+|\omega|)\), costs
+\(O(\sqrt{1+|\omega|})\) in \eqref{eq:prefix-osc}.
+For \(B>2(1+|\omega|)\), the phase derivative in \(\log v\) has
+modulus \(\ge B/2\) and is monotone. The transformed amplitude has
+bounded variation. The bound \(O(1/B)\) costs \(O(X)\) up to
+\(B=z^3\). Above that height, absorb \(e^{i\omega v}\) into the
+amplitude and integrate twice in \(\log v\). The second derivative
+has \(L^1\) norm \(O((1+H_*+|\omega|)^2)\), since the cutoff
+transition has width \(O(1/H_*)\) at \(v\asymp1\) and the amplitude
+decays like \(v^\sigma\) at zero. The remaining dyadic sum is
+\(O(x^2/z^3)\). This proves \eqref{eq:prefix-osc}.
+
+Take \(\eta_l=100/X\) for every conductor in \eqref{eq:gauss-mellin}.
+On blocks with \(lB\ge x^{1/100}\), Theorem~\ref{thm:2} with
+full time window gives the joint mean \(O(X^{1/4})\).
+For \(l=1\) use the conductor-one form of
+Lemma~\ref{lem:budgetmoment}, and at bounded heights use the
+fixed-height form for large \(l\).
+Equations \eqref{eq:twisted-weights} and \eqref{eq:prefix-osc}
+give a total on these blocks of
+\begin{equation}\label{eq:prefix-big}
+ \ll\sqrt{qx}\,X^{1/4}\bigl(\sqrt{1+|\omega|}+X\bigr).
+\end{equation}
+On \(lB<x^{1/100}\) (including bounded heights with \(B=1\)),
+choose \(h_0=\log X\) in \eqref{eq:pointwise}. Here
+\(\mathcal L(\eta_l h_0)\le\log X+O(1)\).
+The conductor term is at most \((1+o(1))X/100+O(1)\).
+The prime powers cost \(O(\sqrt X\log X)=o(X)\) by \eqref{eq:coef}.
+The extra log numerator for \(\lambda\) is \(O(\log X)\).
+For \(l=1\) the pole terms at \(|t|\ge10\) are \(O(1+\sqrt X\log X)\), while
+at smaller heights use compact local factorization as above.
+Thus \(|F_g|\le x^{1/50}\) on these blocks for all large \(x\).
+Their total length for each \(l\) is \(O(x^{1/100})\),
+\(\sqrt l\ll x^{1/200}\) and \(|K_\omega|\ll1\).
+Since \(\sum v_{d,l}=x^{o(1)}\), their contribution is
+\(O(x^{1/2+1/50+1/200+1/100+o(1)})=o(x^{3/4})\).
+
+Together with \eqref{eq:prefix-big}, this is the asserted bound for
+\(a/q+\beta\), since \(|\omega|=2\pi z|\beta|\).
+Both \(\sqrt q\,X\) and \(\sqrt{q(1+|\omega|)}\) are
+\(O(x^{1/4}X^{1/2})\) by the choice of \(J\).
+Substitution in \eqref{eq:prefix-big} proves
+\[
+     \sup_{\alpha\in\mathbb R}|T_g(x,\alpha)|\ll x^{3/4}X^{3/4}.
+\]
+This also proves the rational bound for \(q>\sqrt x\), since
+\(\sqrt{qx}\ge x^{3/4}\) and both factors in the asserted minimum
+are at least \(X^{3/4}\) for large \(x\).
+
+\subsection{The short-interval kernel}
+Let \(\sqrt x\le y\le x\), \(\Delta_y=y/x\), \(R_y=1/\Delta_y\).
+Put \(z_1=\lfloor x\rfloor+1/2\) and \(z_2=\lfloor x+y\rfloor+1/2\).
+The sharp interval weight is
+\[
+ V(v)=w_H(v)-w_H(v/v_0),\qquad H=4z_2,\qquad v_0=z_1/z_2 .
+\]
+Each of the intervals \([z_i-z_i/H,z_i]\) contains no integer.
+Hence \(V(n/z_2)={\bf1}_{x<n\le x+y}\), including both integer
+endpoint conventions. The support of \(V\) is contained in
+\([v_0(1-1/H),1]\), an interval of length \(O(\Delta_y)\) with
+\(v\gg1\). Also \(0\le V\le1\),
+\(\int|V'|\le2\), and \(\int|V''|\ll H\), by differentiating the
+two scaled densities. Put \(J=\max(1,\lfloor y/\sqrt x\rfloor)\).
+As before take a reduced approximation \(a/q\) with \(q\le J\),
+\(|\beta|\le1/(qJ)\), and now put
+\(\omega=2\pi\beta z_2,\ \Omega=|\omega|\). Then \(q\Omega\ll x/J\).
+Use \eqref{eq:gauss-mellin} with \(z=z_2\) and the kernel
+\[
+ K(\sigma+it)=\int V(v)v^{\sigma-1}
+                      \exp\bigl(i\omega v+it\log v\bigr)\,dv .
+\]
+Let \(I_0\) have endpoints \(-\omega,-\omega v_0\), ordered
+increasingly. Its length \(b_0=\Omega(1-v_0)\) is
+\(O(\Omega\Delta_y)\). For \(1/2\le\sigma\le3/4\),
+\begin{align}
+ |K(\sigma+it)|&\ll \min\biggl\{\Delta_y,\ (1+\Omega)^{-1/2},
+                  \frac1{1+\operatorname{dist}(t,I_0)},
+                  \frac{(1+H+\Omega)^2}{1+t^2}\biggr\}.
+ \label{eq:interval-kernel}
+\end{align}
+The support proves the first estimate. In \(u=\log v\) the
+amplitude \(V(e^u)e^{\sigma u}\) has bounded supremum and variation,
+and the phase derivative is \(t+\omega e^u\). The true stationary
+range extends \(I_0\) by at most \(O(\Omega/H)=O(1)\). Off this
+extended range, monotonicity of the derivative and integration by
+parts give the inverse distance estimate whenever the distance is
+larger than a sufficiently large constant. If \(\Omega\ge1\), the
+segment where \(|t+\omega e^u|\le\sqrt\Omega\) has length
+\(O(\Omega^{-1/2})\) because \(|\omega e^u|\asymp\Omega\) there
+and on the support. The remaining pieces admit the monotone
+derivative bound \(O(\Omega^{-1/2})\). For \(\Omega<1\) the first
+estimate suffices. Finally the twice differentiated amplitude in
+\(u\), including \(e^{i\omega e^u}\), has \(L^1\) norm
+\(O(1+H+\Omega+\Omega^2\Delta_y)\).
+Two integrations against \(e^{itu}\) prove the last term of
+\eqref{eq:interval-kernel}. Arbitrarily many integrations are
+available for each fixed \(x,y,\beta\) when shifting the contour.
+
+\subsection{Adaptive windows at the stationary height}
+For \(y=x^\phi\), \(1/2<\phi<1\), take \(\tau=1/(3-2\phi)\).
+For the estimate uniform on \(\sqrt x\le y\le x\), take \(\tau=1/2\)
+independently of \(y\). Use for every conductor the line
+\[
+ \eta=K_\tau X^{-\tau}/\log X,\qquad \kappa=1/200 .
+\]
+For \(\log(lB)\ge\kappa X\), \(B\ge1\), the normalized first
+absolute moment is \(O(\eta^{-1/4})\) on a signed dyadic block of
+height \(B\), by Theorem~\ref{thm:2} and its conductor-one version,
+since \(\eta\log(lB)\ge1\) for large \(x\).
+At bounded heights the fixed-height form suffices for large \(l\).
+There is also a translated version at heights comparable to
+\(B\gg1\). When the initial absolute height \(T\) is between \(B/5\)
+and \(3B\), and \(1\le b\le B/10\) satisfies
+\(\log(lb)\ge\tau\log(10lB)\), Theorem~\ref{thm:2} applies with
+the fixed budget \(\tau\). Indeed \(\log(lb)\ge\tau\log(lT)\)
+and
+\(\eta\ge K_{1,\tau}(\log(lT))^{-\tau}/\log\log(lT)\)
+by taking \(K_\tau\) sufficiently large in terms of \(\kappa,\tau\).
+This gives the same first moment on the translated window, including
+when the ratio \(\log(lb)/\log(lT)\) is close to one.
+
+First consider blocks in which the conductor times the height scale
+is \(<x^\kappa\). In the range \(|t|\asymp\Omega\) we use
+\(B=\Omega\) for this classification. Then
+\(l\max(1,|t|)\ll x^\kappa\).
+As in the low-conductor part of the prefix proof,
+\eqref{eq:pointwise} with \(h_0=\log X\) bounds
+\(\log |F_g|\) by \((\kappa+o(1))X\).
+Here \(\mathcal L(\eta h_0)\le\log X+O_\tau(1)\),
+the prime powers and the zeta pole terms still cost \(o(X)\),
+and the low compact range for conductor one is handled by local
+factorization. In particular \(|F_g|\le x^{2\kappa}\).
+In this range each conductor has total time \(O(x^\kappa)\) and
+\(\sqrt l\ll x^{\kappa/2}\). Retaining the support-length bound
+in \eqref{eq:interval-kernel}, and using \(\sum v_{d,l}=x^{o(1)}\),
+gives a contribution to \eqref{eq:gauss-mellin} of
+\[
+ \ll\sqrt x\,\Delta_y x^{7\kappa/2+o(1)}
+       =o(\sqrt y\,x^{1/4})
+\]
+uniformly, since \(\sqrt y\le\sqrt x\) and \(z_2^\eta=x^{o(1)}\).
+
+For the remaining conductors and heights, first integrate on the
+half-axis opposite the stationary range and on the parts with
+\(|t|\notin[\Omega/4,2\Omega]\). There the distance term in
+\eqref{eq:interval-kernel} is \(O((1+|t|)^{-1})\), since
+\(v_0\ge1/2-O(1/x)\). Enlarge each partial dyadic block when
+integrating the nonnegative \(\mathbb E_l^*|F_g|\).
+Up to \(z_2^3\) this gives \(O((1+X)\eta^{-1/4})\) per conductor.
+Above \(z_2^3\) the last term of \eqref{eq:interval-kernel} and
+\(\Omega\ll x\) give a convergent tail
+\(O(\eta^{-1/4}x^2/z_2^3)\).
+Bounded heights cost \(O(\eta^{-1/4})\), including the entire
+remaining stationary range if \(\Omega=O(1)\).
+
+It remains to integrate on the stationary half-axis with
+\(\Omega/4\le|t|\le2\Omega\), \(B=\Omega\gg1\) and
+\(\log(lB)\ge\kappa X\). Set
+\begin{equation}\label{eq:adaptive-width}
+ U=(10lB)^\tau/l,\qquad b_{\min}=\max(1,U),\qquad
+ W_0=\max(1,b_0,U).
+\end{equation}
+Since \(U/B=10^\tau(lB)^{\tau-1}=o_\tau(1)\), windows of length
+\(b_{\min}\le B/100\) are available (enlarge the fixed threshold
+for bounded \(B\) if needed). Cover the part at distance \(\le W_0\)
+from \(I_0\) by consecutive grid intervals of length \(b_{\min}\),
+allowing one extra interval at each end. Their total length is
+\(O(W_0)\), since \(b_0,b_{\min}\le W_0\). Endpoints stay
+at absolute heights between \(B/5\) and \(3B\). Each admits the
+translated moment bound, and the stationary estimate gives
+\[
+ \int_{\operatorname{dist}(t,I_0)\le W_0}
+   |K(\sigma+it)|\,\mathbb E_l^*|F_g(\sigma+it,\chi)|\,dt
+       \ll\eta^{-1/4}\frac{W_0}{\sqrt B}
+\]
+on this part of the shell. The complementary sidebands on either
+side are partitioned according to
+\(2^jW_0<\operatorname{dist}(t,I_0)\le2^{j+1}W_0\),
+\(j\ge0\). Each intersects at most two segments of total length
+\(O(2^j W_0)\), and its covering by the same grid has this total
+length bound as well. On the original segments
+\(|K|\ll(2^jW_0)^{-1}\). The cost is \(O(\eta^{-1/4})\)
+per shell. There are \(O(1+X)\) nonempty shells since \(B\ll x\).
+In particular the estimate does not require a moment on a shorter
+interval than \eqref{eq:adaptive-width} permits.
+
+After removal of the common factor
+\(O(\sqrt x\,e^{X\eta}\eta^{-1/4})\), the remaining contribution
+to \eqref{eq:gauss-mellin} is bounded by a constant times
+\begin{equation}\label{eq:adaptive-costs}
+ \sum_{d,l}v_{d,l}
+ \left(\sqrt l(1+X)+\frac{\sqrt{lB}}{R_y}
+                         +C_\tau(lB)^{\tau-1/2}\right)
+\end{equation}
+when a stationary shell of unbounded height occurs, and by its
+first term otherwise. Indeed \(b_0\ll B/R_y\) and
+\(\sqrt l\,U/\sqrt B=10^\tau(lB)^{\tau-1/2}\).
+By \eqref{eq:twisted-weights} the first two terms sum to
+\(O((1+X)\sqrt q+\sqrt{qB}/R_y)\). As \(q\le J\asymp y/\sqrt x\)
+and \(qB\ll x/J\), these are
+\(O((1+X)\sqrt{y/\sqrt x})\).
+For the last term use the second estimate in
+\eqref{eq:twisted-weights}. When \(y=x^\phi\),
+\[
+ (qB)^{\tau-1/2}
+ \ll_\phi x^{(3/2-\phi)(\tau-1/2)}
+ =x^{(\phi-1/2)/2}=\sqrt{y/\sqrt x}.
+\]
+When \(\tau=1/2\), this factor is one, also at most
+\(\sqrt{y/\sqrt x}\). Finally all fixed powers of \(X\),
+including \(\eta^{-1/4}\), are absorbed by
+\(\exp(C_\tau X^{1-\tau}/\log X)\), and \(X\eta\) has this
+exponent scale. Restoring the common factor proves the two
+short-interval estimates. In the uniform one, division by \(y\)
+gives
+\[
+ \left(y/\sqrt x\right)^{-1/2}
+       \exp(C\sqrt X/\log X)
+\]
+times an absolute constant, tending uniformly to zero when
+\(y\ge\sqrt x\exp(A\sqrt X/\log X)\) with any fixed \(A>2C\).
+This completes the proof of Theorem~\ref{thm:7}.

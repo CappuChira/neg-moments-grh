@@ -1,0 +1,49 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\setlength{\emergencystretch}{1em}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{5.95in}
+\calclayout
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks[2]
+\raggedbottom
+\hypersetup{pdfauthor={Anon.},pdftitle={Critical-Endpoint Negative Moments of L-Functions, the Mertens Function, and Möbius Sums in Arithmetic Progressions and Exponential Sums}}
+\title[Negative moments and M\"obius sums]{Critical-Endpoint Negative Moments of $L$-Functions, the Mertens Function, and M\"obius Sums in Arithmetic Progressions and Exponential Sums}
+\author{Anon.}
+\date{}
+\begin{document}
+\begin{abstract}
+Assuming RH, we prove that the dyadic mean of
+$|\zeta(1/2+\eta+it)|^{-1}$ is of order $\eta^{-1/4}$ down to
+$\eta=c/\log T$. On intervals of length $T^\theta$ the sharp upper bound
+extends to inverse powers $r\le\theta$ at this shift. Under Dirichlet
+GRH the corresponding threshold is $r=2$ over conductors of size $Q$,
+and single-modulus hybrid bounds hold without a primitive-density factor.
+Writing $X=\log x$, we obtain $M(x),L(x)\ll\sqrt x\exp(C\sqrt X/\log X)$
+and an error with exponent $C_rX^{r/(r+1)}/\log X$ for generalized
+M\"obius sums. A common exceptional set gives a matching obstruction
+for curved contours using the scalar block bounds. In unit classes
+modulo $q\ge x^\delta$ the error for M\"obius and Liouville is
+$O_\delta(\sqrt x X^{5/4})$. For $Q=x^\delta$, $0<\delta<1/2$, we obtain
+sharp-cutoff $L^p$ bounds $\ll\sqrt x X^{1+p/4}$ through $p=1+2\delta$ and an uncentered variance
+bound $Qx\exp(C_\delta X^{1/2-\delta}/\log X)$. The uniform exponential
+sum is $O(x^{3/4}X^{3/4})$, with cancellation on every interval of length
+$y\ge\sqrt x\exp(A\sqrt X/\log X)$ up to $x$, for sufficiently large $A$.
+\end{abstract}
+\maketitle
+\input{sections/introduction}
+\input{sections/moments}
+\input{sections/contour}
+\input{sections/progressions}
+\input{sections/applications}
+\input{sections/formal}
+\input{sections/references}
+\end{document}

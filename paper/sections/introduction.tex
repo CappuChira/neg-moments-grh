@@ -1,0 +1,329 @@
+\section{Introduction and main results}\label{sec:intro}
+
+A small value of $L(1/2+\eta+it,\chi)$ contributes to an inverse moment
+even when the set of heights or characters on which it occurs has very
+small measure. At the critical moment order the conductor term in the
+explicit formula competes with the full exponential decay available from
+a mean square. We retain the exponential weight of the shortest prime
+polynomial and estimate the distribution of the remainder. For applications
+to summatory functions one needs a different estimate on the same
+distribution. A deficit in the exponential decay can then be integrated
+across a range of thresholds. Its size determines the shift of the
+Perron line.
+
+Our standing hypothesis is the generalized Riemann hypothesis for
+Dirichlet $L$-functions. Thus every nontrivial zero of every primitive
+Dirichlet $L$-function has real part $1/2$. An imprimitive character
+is treated by its inducing character and the omitted Euler factors.
+Conductor $1$ gives the Riemann hypothesis for $\zeta$. The hypotheses
+in the theorem headings specify precisely which case is used.
+
+\subsection*{Notation}
+All logarithms are natural. We write $X=\log x$, $e(v)=\exp(2\pi i v)$,
+and $\mathcal L(b)=-\log(1-e^{-b})$ for $b>0$.
+The sums with $n\le x$ give full weight to an integral endpoint.
+Put $\mu_r(p^j)=(-1)^j\binom rj$ and extend multiplicatively, so that
+$\mu_1=\mu$ and $\sum_n\mu_r(n)n^{-s}=\zeta(s)^{-r}$ for $\Re s>1$.
+Write $\lambda(n)=(-1)^{\Omega(n)}$ and $g\in\{\mu,\lambda\}$ unless
+otherwise specified. The twisted sums and their generating functions are
+\[
+ M_g(x;\chi)=\sum_{n\le x}g(n)\chi(n),\qquad
+ F_\mu(s,\chi)=\frac1{L(s,\chi)},\qquad
+ F_\lambda(s,\chi)=\frac{L(2s,\chi^2)}{L(s,\chi)}.
+\]
+For conductor $1$ the two summatory functions are denoted by $M(x)$ and
+$L(x)$. The symbol $\varphi^*(q)$ counts primitive characters, including
+the trivial character at $q=1$. The measure on
+$\mathcal F(Q)=\{\chi\bmod q\text{ primitive}: Q/2<q\le Q\}$ gives
+equal mass to each character. At a single modulus we write
+$\mathbb E_q^*$ for the uniform average on its primitive characters,
+when this set is nonempty. We use
+\begin{align*}
+ S_g(x;q,a)&=\sum_{\substack{n\le x\\n\equiv a\pmod q}}g(n),
+ & T_g(x,\alpha)&=\sum_{n\le x}g(n)e(n\alpha),\\
+ V_g(x;Q)&=\sum_{Q/2<q\le Q}\ \sum_{a\bmod q}^{*}|S_g(x;q,a)|^2,
+ & I_{-k}(\eta,T)&=\frac1T\int_T^{2T}|\zeta(1/2+\eta+it)|^{-2k}\,dt .
+\end{align*}
+The star on a residue sum restricts it to units. In $V_{g,w}$ the
+indicator of $n\le x$ is replaced by $w(n/x)$. A critical-line moment is
+an extended nonnegative integral. Asymptotic assertions are for
+sufficiently large $x,T$ or $Q$ as applicable. Parameters in subscripts
+are fixed and may affect both implied constants and starting points.
+
+\begin{theorem}[RH only, negative moments of $\zeta$]\label{thm:1}
+Put $D=\log T$ and fix $c>0$.
+\begin{enumerate}
+\item For $c/D\le\eta\le1/4$ one has
+$I_{-1/2}(\eta,T)\asymp_c\eta^{-1/4}$.
+\item Fix $0<\theta\le1$ and $k>0$, and put $H=T^\theta$.
+Then
+\[
+ H^{-1}\int_T^{T+H}|\zeta(1/2+\eta+it)|^{-2k}\,dt
+ \ll_{k,\theta,c}\eta^{-k^2}
+\]
+if $0<k\le\theta/2$ and $c/D\le\eta\le1/4$. For $k>\theta/2$ the
+same upper bound holds on
+$K_{k,\theta}D^{-\theta/(2k)}/\log D\le\eta\le1/4$, with a sufficiently
+large constant $K_{k,\theta}$ and an implied constant independent of $c$.
+\item For $0<k<1/2$ put $\beta=2k$, $p=\beta/(1-\beta)$, $A=\eta D$
+and $R=(A\log(e/A))^{-p}$. Uniformly for
+$D^{-1/p}/\log D\le A\le1$,
+\[
+ I_{-k}(\eta,T)\ll_k D^{k^2}\exp\{C_k R/\log(eR)\}.
+\]
+For every fixed $k>0$, $I_{-k}(\eta,T)\gg_k D^{k^2}$ on $0\le\eta\le1/D$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Dirichlet GRH, conductor and time averages]\label{thm:2}
+Write $s_\eta=1/2+\eta+it$.
+\begin{enumerate}
+\item For $D_0=\log Q$, $0<k\le1$ and $c>0$,
+\[
+ \mathbb E_{\mathcal F(Q)} |L(s_\eta,\chi)|^{-2k}
+       \ll_{k,c}\eta^{-k^2}
+ \qquad(c/D_0\le\eta\le1/4,\quad |t|\le100D_0).
+\]
+In particular the critical second moment at $\eta=c/D_0$ is $O_c(D_0)$.
+At $\eta=1/D_0$ and every real $t$ it is $O(D_0(2+|t|)^{2K})$ for an
+absolute $K$. At each prescribed point of the first range the number of
+nonempty conductors in $(Q/2,Q]$ for which the individual primitive
+average exceeds $b C_{k,c}\eta^{-k^2}$ is $O(Q/\sqrt b)$ for $b\ge1$.
+\item Let $q\ge3$ with $\varphi^*(q)>0$. For $T\ge10$, $1\le b\le T$
+write $D=\log(qT)$, $D_b=\log(qb)$ and
+$\mathcal E f=b^{-1}\int_T^{T+b}\mathbb E_q^* f\,dt$.
+Fix $0<\theta\le1$ with $D_b\ge\theta D$. For both choices of $g$,
+\[
+ \mathcal E |F_g(s_\eta,\chi)|^r\ll_{r,\theta,c}\eta^{-r^2/4}
+ \quad\begin{cases}
+ c/D\le\eta\le1/4, &0<r\le\theta,\\
+ K_{r,\theta}D^{-\theta/r}/\log D\le\eta\le1/4, &r>\theta .
+ \end{cases}
+\]
+In the second range the constants depend only on $r,\theta$.
+For $r>0$, $a>0$, $\rho=r/\theta$ put
+$E_a^{(\rho)}=e^{\rho a}/a^{\rho+1}$. If $D\ge E_a^{(\rho)}$, then
+\[
+ \mathcal E |F_g(s_{e^{-a}},\chi)|^r\le \exp(C_{r,\theta} E_a^{(\rho)}).
+\]
+These estimates also hold on the reflected intervals and at a fixed height $|t|\le20$ for the character average with $D_b=D=\log q$.
+For $F_\mu$ the fixed-height sharp bound at $\theta=1$, $0<r\le1$ holds
+throughout $|t|\le100\log q$. In the time averages one may also take
+$q=1$ under RH alone.
+\end{enumerate}
+\end{theorem}
+
+The notation $\mathcal H_r(x)$ in the next theorem denotes the real
+integral in \eqref{eq:hankel}. The sign and the choice of branch matter
+for every nonintegral order. Write $\Phi_r(X)=X^{r/(1+r)}/\log X$,
+with a bounded positive continuation for small nonnegative $X$.
+
+\begin{theorem}[RH only, summatory functions]\label{thm:3}
+For $g=\mu,\lambda$,
+\[
+ \Big|\sum_{n\le x}g(n)\Big|\ll\sqrt x\,e^{C\Phi_1(X)},\qquad
+ \Big|\sum_{n\le x}g(n)/n\Big|\ll x^{-1/2}e^{C\Phi_1(X)}.
+\]
+For each fixed $r>0$,
+$\sum_{n\le x}\mu_r(n)=\mathcal H_r(x)+O_r(\sqrt x\exp(C_r\Phi_r(X)))$.
+The finite sum \eqref{eq:hankel-fin} through $N=\lfloor X/2\rfloor$
+replaces $\mathcal H_r(x)$ with error $O_r(\sqrt x)$.
+For fixed $r,k>0$ let $f_{r,k}$ have series $\zeta(2s)^k\zeta(s)^{-r}$
+and let $\tau_k$ have series $\zeta(s)^k$. Then
+\[
+ \sum_{n\le x} f_{r,k}(n)
+ =\sum_{m\le\sqrt x}\tau_k(m)\mathcal H_r(x/m^2)
+   +O_{r,k}(\sqrt x\exp(C_{r,k}\Phi_r(X))).
+\]
+All these main terms vanish at positive integral $r$.
+\end{theorem}
+
+\begin{theorem}[Unconditional, scalar tail bounds for curved contours]\label{thm:4}
+Let $A=\tfrac12\log X+\log\log X$, $F=Xe^{-A}$,
+$W_0=e^{-16}e^A/A$, $D_*=W_0/A$ and $T_*=\exp(8W_0)$.
+There is a set $S\subset[T_*,2T_*]$ of length $T_* e^{-W_0}/4$ such that
+\[
+ Y_a(t)={\bf1}_S(t)[W_0+D_*-Fe^{A-a}]_+,\qquad a\ge0,
+\]
+admits simultaneously all the scalar block tail bounds specified in
+Section~\ref{sec:ceiling}. For every measurable choice $a(t)\ge0$,
+\[
+ T_*^{-1}\int_{T_*}^{2T_*}\exp\{Xe^{-a(t)}+Y_{a(t)}(t)\}\,dt
+ \ge\tfrac14 e^{D_*},\qquad D_*\asymp\sqrt X/\log X.
+\]
+\end{theorem}
+The obstruction concerns the use of the scalar upper bounds for
+individual prime blocks. An estimate exploiting correlations between
+shifts or cancellation in a complex contour integral has different inputs.
+
+\begin{theorem}[Dirichlet GRH, arithmetic progressions]\label{thm:5}
+For $g=\mu,\lambda$, every $q\ge1$ and every unit class $a\bmod q$, one has
+\begin{align}
+ |S_g(x;q,a)|&\ll\min\{1+x/q,\ \sqrt x\,e^{C\Phi_1(X)},\
+       \sqrt x X^{5/4}e^{CX/\log(2q)}\}, &&q\le\sqrt x,\label{eq:apspectrum}\\
+ |S_g(x;q,a)|&\le 1+x/q, &&q>\sqrt x.\notag
+\end{align}
+In particular the bound for $q\ge x^\delta$ is $O_\delta(\sqrt x X^{5/4})$
+for every fixed $\delta>0$, also for every residue class for $\lambda$.
+For $\log q\asymp X^\gamma$, $1/2<\gamma<1$, the bound is
+$\sqrt x\exp(CX^{1-\gamma})$, with constants allowed to depend on
+$\gamma$ and the comparison constants. For fixed $r,\delta>0$ and
+all $q\ge x^\delta$, uniformly on the unit classes,
+\[
+ |S_{\mu_r}(x;q,a)-\mathcal H_r(x;q)|\ll_{r,\delta}\sqrt x
+ \begin{cases}
+ X^{1+r^2/4}, &0<r\le1,\\
+ \exp(C_{r,\delta} X^{1-1/r}/\log X),&r>1 .
+ \end{cases}
+\]
+The main term is given by \eqref{eq:aphankel}, including the normalization
+$1/\varphi(q)$.
+\end{theorem}
+
+\begin{theorem}[Dirichlet GRH, sharp moments and uncentered variance]\label{thm:6}
+Let $Q=x^\delta$, $0<\delta<1/2$. For both $g=\mu,\lambda$,
+\begin{align*}
+ \|M_g(x;\cdot)\|_{L^p(\mathcal F(Q))}
+   &\ll_{\delta,p}\sqrt x X^{1+p/4} &&(1\le p\le1+2\delta),\\
+ V_g(x;Q)&\ll_\delta Qx\exp(C_\delta X^{1/2-\delta}/\log X).
+\end{align*}
+For every fixed $\delta>0$ and $w\in C_c^\infty(0,\infty)$ one has
+$V_{g,w}(x;x^\delta)\ll_{w,\delta}x^{1+\delta}\log x$.
+\end{theorem}
+
+\begin{theorem}[Dirichlet GRH, exponential sums]\label{thm:7}
+For either weight $g=\mu,\lambda$,
+\[
+ \sup_{\alpha\in\mathbb R}|T_g(x,\alpha)|\ll x^{3/4}X^{3/4}.
+\]
+For a reduced fraction $a/q$, $q\ge1$,
+\[
+ |T_g(x,a/q)|\ll\sqrt{qx}\min\{e^{C\Phi_1(X)},\ X^{5/4}e^{CX/\log(2q)}\}.
+\]
+More precisely, put $J=\lfloor\sqrt x/X\rfloor$. For $q\le J$ and
+$|\beta|\le1/(qJ)$ the arc estimate is
+\[
+ |T_g(x,a/q+\beta)|\ll \sqrt{qx}X^{1/4}
+     \big(\sqrt{1+x|\beta|}+X\big)+x^{1/2+7/200+o(1)} .
+\]
+For each fixed $1/2<\phi<1$, $y=x^\phi$, one has
+\[
+ \sup_{\alpha\in\mathbb R}|T_g(x+y,\alpha)-T_g(x,\alpha)|
+ \ll_\phi \sqrt y\,x^{1/4}
+ \exp\!\left(C_\phi\frac{X^{(2-2\phi)/(3-2\phi)}}{\log X}\right).
+\]
+Uniformly for $\sqrt x\le y\le x$, the last bound holds with exponential
+factor $\exp(C\Phi_1(X))$ and absolute constants. In particular the
+supremum is $o(y)$ uniformly for $\sqrt x\exp(A\Phi_1(X))\le y\le x$
+for any fixed $A>2C$.
+\end{theorem}
+
+\subsection*{Earlier work}
+Gonek studied continuous shifted negative moments with the height
+integrated from $1$ to $T$ \cite{Gonek}. The lower bound needed here is
+on a prescribed dyadic interval. We prove it there by pairing
+$\zeta^{-k}$ with a short Dirichlet polynomial. Bui and Florea
+\cite[Theorem 1.4]{BF} obtained an asymptotic at larger shifts. At
+$k=1/2$ their sufficient condition includes the term
+$(\log\log T)^{8+\varepsilon}/\log T$.
+For $0<k<1/2$, Bui, Florea and Heycock
+\cite[Theorem 1.1]{BFH} reached the predicted upper bound at fixed
+$\eta\log T$ in their stated range. Their Theorem 1.2 gives two upper
+bounds at $k=1/2$. The first part of Theorem~\ref{thm:1} gives the order
+of magnitude throughout $c/\log T\le\eta\le1/4$, including the
+endpoint order itself. For $k>1/2$ their Theorem 1.3 already gives the
+supercritical shift scale on $[T,2T]$. Their Theorem 1.9 treats much
+shorter intervals around almost all centres.
+
+For the third part of Theorem~\ref{thm:1}, write $\ell=\log D$.
+For fixed $c_1>0$ and $c_1(\ell\log\ell)^{-1/p}\le A\le1$ the upper
+and lower bounds give $\log I_{-k}=k^2\ell+o(\ell)$ uniformly. At the lower endpoint we have
+$R/\log(eR)\ll_{c_1,k}\ell/(\log\ell)^p$ and this cost decreases as $A$ increases. This specifies the leading
+logarithm in the overlapping range of \cite[Theorem 1.1, (1.2)]{BFH}.
+The short exponential polynomials used below have precedents in
+Harper's treatment of positive moments \cite{Harpermom} and the
+large-deviation analysis of \cite[Section 7]{BFH}. Gallagher's
+hybrid large sieve supplies the conductor and height length in
+Section~\ref{sec:analytic} \cite{Gallagher}.
+
+The history of RH bounds for $M(x)$ begins with Littlewood (1912),
+Landau (1924) and Titchmarsh (1927). We follow the historical account
+and bibliography in \cite{MM}. Starting from $O_\varepsilon(x^{1/2+\varepsilon})$,
+the exponent beyond $\sqrt x$ was reduced to $O(X\log\log X/\log X)$
+and then to $O(X/\log X)$. Maier and Montgomery \cite{MM}
+obtained $O(X^{39/61})$. Soundararajan \cite{Sound} obtained
+$O(\sqrt X(\log X)^{14})$, and Balazard and de Roton \cite{BdR}
+replaced $14$ by $5/2+\varepsilon$. Humphries
+\cite[Corollary 2.5]{Humphries} used square convolution to transfer
+this estimate to the ordinary Liouville sum. Bui and Florea
+\cite[Theorem 1.5]{BF} treated generalized M\"obius coefficients.
+For integral $r>0$, \cite[Theorem 1.4]{BFH} gives an exponent
+$O_r((X/\log X)^{r/(r+1)})$. Theorem~\ref{thm:3} saves a factor
+$(\log X)^{1/(r+1)}$ in this exponent, in particular $\sqrt{\log X}$
+at $r=1$. At nonintegral $r$ the comparison is with the contour
+error in \cite[Theorem 8.1]{BFH}, whose statement also contains a
+Taylor error. Formula~\eqref{eq:hankel-fin} controls the truncation
+at the precision of our total remainder.
+
+For unit residue classes Halupczok and Suger \cite[Theorem 1]{HS}
+gave a GRH bound with exponent $X^{3/5}(\log X)^{16/5+\varepsilon}$
+for $q\le\exp((\log2)\lfloor X^{3/5}(\log X)^{11/5}\rfloor/2)$.
+Ye \cite[Theorem 1.1]{Ye} already treated arbitrary moduli. With $h=(a,q)$ and $z=x/h$ his bound for large $z$ has the form
+$\sqrt z\exp((\log z)^{1/2}(\log\log z)^{3+\varepsilon})$.
+The gain in Theorem~\ref{thm:5} concerns the error as a function of
+the modulus. For $q\gtrsim\sqrt x/X^{5/4}$ the stated polylogarithmic
+bound for bounded coefficients already follows by counting.
+Harper \cite[Theorem 3]{Harper} treats low moments of character sums
+over a prime modulus with $x\le q$, unconditionally. For prime $q$ and
+$x\le q^A$, Wang and Xu \cite[Theorem 1.2]{WX} obtained a first absolute
+moment $\ll_A\sqrt x/(\log\log x)^{1/4}$ for Liouville twists, assuming
+both GRH and a shifted ratios conjecture.
+
+For the uniform linear exponential sum Hajela and Smith \cite{Hajela}
+obtained the exponent $5/6+\varepsilon$ under GRH.
+Baker and Harman \cite{BH} obtained $3/4+\varepsilon$ by means of
+a rational approximation estimate with factor
+$\sqrt q(1+x|\alpha-a/q|)^{1/2}$.
+Zhang \cite[Theorem 1.1 and Lemma 2.2]{Zhang} gives improvements for
+other zero-free half-planes and the same $3/4+\varepsilon$ at the GRH
+endpoint. Theorem~\ref{thm:7} retains the power $3/4$ and replaces
+$x^\varepsilon$ by $(\log x)^{3/4}$. Pandey and Radziwi\l\l{}
+\cite[(3)]{PR} record the Liouville counterpart of the earlier GRH
+bound. Their main result is an unconditional lower bound for the
+frequency $L^1$ norm.
+
+There are several distinct short-interval comparisons. Zhan
+\cite{Zhan1,Zhan2} obtained unconditional cancellation at every
+frequency and every origin with arbitrary logarithmic saving, first at
+length $x^{2/3+\varepsilon}$ and then at $x^{5/8+\varepsilon}$.
+For the second result we use the formulation in
+\cite[(1.14)]{MSTT}. Matom\"aki and Ter\"av\"ainen
+\cite[Theorem 1.5]{MT} obtained saving $(\log x)^{1/3-\varepsilon}$
+at length $x^{3/5+\varepsilon}$. Matom\"aki, Pandey, Pliego, Ter\"av\"ainen
+and Wang \cite[Corollary 1.3]{MPPTW} give arbitrary logarithmic saving
+in the range $x^{3/5+\varepsilon}\le y\le x^{1-\varepsilon}$.
+Pliego and Wang \cite[Theorem 1.1]{PW} obtain the saving
+$(\log x)^{1/3-\varepsilon}$ for M\"obius at $y\ge x^{0.58+\varepsilon}$.
+The individual-origin condition differs from the unconditional
+average over origins of Matom\"aki, Radziwi\l\l{} and Tao \cite{MRT},
+which allows $y\ge x^\varepsilon$ and takes the supremum over
+frequencies inside the integral. At frequency zero, Maier and
+Montgomery \cite[Corollary 2]{MM} give cancellation under RH at
+lengths $\sqrt x(\log x)^{A_0+1}$ with an absolute $A_0$, in their
+range $y\le x^{1-\delta}$. These comparisons concern the statements
+and versions examined through 6 December 2026.
+
+\begin{remark}[Formal verification]
+The Lean~4 companion (v4.36.0, Mathlib \texttt{fc4f59e5}) checks the
+algebraic and combinatorial core, including integer rounding, the Schur
+bounds, the conductor Euler weight and the curved-contour construction.
+Its 213 exported theorems contain no \texttt{sorry} and use only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The classical explicit formula, Fej\'er identity, character orthogonality
+and Perron and Mellin shifts are derived in
+Sections~\ref{sec:analytic}--\ref{sec:exponential}. Section~\ref{sec:formal}
+describes the typed analytic inputs in the companion.
+In a setting that supplies Dirichlet GRH from a verified library such as
+\texttt{grh-lean}, the conditional statements transfer by specialization
+once the analytic interfaces are instantiated for the actual $L$-functions.
+\end{remark}

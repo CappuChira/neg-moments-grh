@@ -1,0 +1,15 @@
+lean/.lake/
+paper/*.aux
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz
+paper/.layout/
+paper/*.tmp
+.DS_Store
+__pycache__/
+*.pyc

@@ -1,0 +1,14 @@
+neg-moments-grh
+Copyright 2026 Anon.
+
+Licensed under the Apache License, Version 2.0 (the "License").
+
+Third-Party Community Contributions (Apache License 2.0):
+Files under `lean/Conjectures/NegMoments/` (all 24 tasks of the `neg-moments`
+research desk, PR #8307) and their transitive large-sieve dependency modules under
+`lean/Conjectures/Goldbach/` originate from the Open Conjecture Platform repository
+`CGandGameEngineLearner/goldbach-proofs`, licensed under the Apache License 2.0,
+with full per-module contributor attribution (`caciniep`, `haor`, `huige233`,
+`laoshucike`, `maris205`, `taco2815`; plus `SaladDay`, `subfish-zhou`, and
+`Yuanhang Chang` for the imported multiplicative large sieve) and exact upstream
+commit SHAs recorded in `lean/Conjectures/NegMoments/ATTRIBUTION.md`.

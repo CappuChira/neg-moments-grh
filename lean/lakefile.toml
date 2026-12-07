@@ -6,8 +6,6 @@ allowNonModules = true
 
 [leanOptions]
 pp.unicode.fun = true
-autoImplicit = false
-relaxedAutoImplicit = false
 maxSynthPendingDepth = 3
 maxHeartbeats = 4000000
 
@@ -17,7 +15,16 @@ scope = "leanprover-community"
 rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
+name = "Conjectures"
+
+[[lean_lib]]
 name = "MertensRH"
+[lean_lib.leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
 
 [[lean_lib]]
 name = "AxiomsAudit"
+[lean_lib.leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false

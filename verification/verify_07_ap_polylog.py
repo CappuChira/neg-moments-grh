@@ -299,7 +299,7 @@ def moment(v, width):
 
 def stopping():
     states = floors = high = end_shift = 0
-    # For k=1/2 a Taylor cutoff ceil(12L) suffices: in Z8 (17) K<32.
+    # For k=1/2 a Taylor cutoff ceil(12L) suffices: in Section 3 K<32.
     k_len = 32
     assert Q(2 * 13 * 8, 7) < k_len
     for d in (2**24, 2**48, 2**96):

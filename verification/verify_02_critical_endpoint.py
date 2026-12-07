@@ -345,7 +345,7 @@ def check3_sec7_involution_and_exact_floor_criterion() -> None:
 
 
 def check4_stdlib_zeta_and_dyadic_replay() -> None:
-    print("=== CHECK 4: Pure-Stdlib Exact Zeta (T=1000) & Dyadic q=256 Replay vs RTX 5090 ===")
+    print("=== CHECK 4: Pure-Stdlib Exact Zeta (T=1000) & Dyadic q=256 Reference Replay ===")
     # Verify exact Euler-Maclaurin zeta(1/2 + 0.5/log(1000) + i*t) on 16 points vs self-consistency N=1200 vs 2000
     def zeta_em(sigma: float, t: float, N: int) -> complex:
         s = complex(sigma, t)
@@ -377,7 +377,7 @@ def check4_stdlib_zeta_and_dyadic_replay() -> None:
     assert max_z_diff < 1e-11
     print(f"  Pure-stdlib zeta(0.5+0.5/log1000+it) self-check (N=1200 vs 1800): max_diff={max_z_diff:.3e}")
 
-    # Pure-stdlib exact dyadic q=256 replay vs RTX 5090 log (E|L|^-1 = 1.3594 at c=0.5, 1.1904 at c=1.0)
+    # Pure-stdlib exact dyadic q=256 replay reference check (E|L|^-1 = 1.3594 at c=0.5, 1.1904 at c=1.0)
     def hurwitz_zeta(s: complex, x: float) -> complex:
         M = 12
         tot = sum((x + n) ** (-s) for n in range(M))
@@ -400,7 +400,7 @@ def check4_stdlib_zeta_and_dyadic_replay() -> None:
         hz = {a: hurwitz_zeta(s, a / q) * q_ns for a in range(1, q, 2)}
         e_inv = sum(1.0 / abs(sum(ch[a] * hz[a] for a in range(1, q, 2))) for ch in chars) / len(chars)
         diff = abs(e_inv - ref_val)
-        print(f"  Dyadic q=256 (phi*=64), c={c_val}: pure-stdlib E|L|^-1 = {e_inv:.4f} (RTX5090={ref_val:.4f}, diff={diff:.1e})")
+        print(f"  Dyadic q=256 (phi*=64), c={c_val}: pure-stdlib E|L|^-1 = {e_inv:.4f} (ref={ref_val:.4f}, diff={diff:.1e})")
         assert diff < 1e-4
     print("  CHECK 4 PASS\n")
 
@@ -411,4 +411,4 @@ if __name__ == "__main__":
     check2_sec6_dyadic_lower_bound()
     check3_sec7_involution_and_exact_floor_criterion()
     check4_stdlib_zeta_and_dyadic_replay()
-    print(f"ALL 4/4 TRACK Z8 VERIFICATION CHECKS PASSED (0 errors) in {time.time() - t0:.2f}s.")
+    print(f"ALL 4/4 CRITICAL-ENDPOINT VERIFICATION CHECKS PASSED (0 errors) in {time.time() - t0:.2f}s.")

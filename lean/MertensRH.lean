@@ -25,9 +25,13 @@ import MertensRH.HybridThresholdWitness
 import MertensRH.HybridWindowRows
 import MertensRH.RightEdgeAsymptotics
 import MertensRH.RightEdgeChord
+import MertensRH.UnconditionalDischarges
+import MertensRH.EndToEndClosures
+import MertensRH.APDischarges
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 set_option Elab.async false
 
-/-! Author: Anon. Local root re-export for Tracks Z12-B and Z13-Lean. -/
+/-! Author: Anon. Root re-export for the `MertensRH` formalization and its
+end-to-end closures under RH and Dirichlet GRH. -/

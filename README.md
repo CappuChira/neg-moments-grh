@@ -1,7 +1,7 @@
 # `neg-moments-grh`
 
-> **One engine — critical-endpoint and density-free negative moments of $L$-functions under RH/GRH — driving three headline bounds on Möbius and Liouville sums.**  
-> Author: `Anon.` · License: **Apache License 2.0** (`LICENSE`)
+> **One engine — critical-endpoint and density-free negative moments of $L$-functions under RH/GRH — driving three headline bounds on Möbius and Liouville sums, with end-to-end Lean 4 formal verification.**  
+> Author: `Anon.` · License: **Apache License 2.0** (`LICENSE`, `NOTICE`)
 
 ---
 
@@ -13,7 +13,7 @@ Small values of $L(1/2 + \eta + it, \chi)$ dominate negative moments even on set
 2. **Density-Free Single-Modulus Mean Square** *(Theorem 1.2)*: A Fejér-window Schur–Gram estimate eliminates the $\varphi(q)/\varphi^*(q)$ density factor for every single modulus $q \ge 3$ ($\varphi^*(q) > 0$) with an explicit unconditional threshold $\log\log(qb) \ge 100$.
 3. **Convergent Conductor Euler Weight** *(Section 6)*: Exact conductor regrouping satisfies
    $$\sum_{l \mid q}\frac{\varphi^*(l)}{\varphi(q)}\prod_{\substack{p \mid q \\ p \nmid l}}\left(1 + \frac{1}{\sqrt{p}-1}\right) = \prod_{p^m \| q}\left(1 + \frac{1}{\varphi(p^m)(\sqrt{p}-1)}\right) < 10 \qquad (\forall\, q \ge 1),$$
-   removing all $\log\log x$ losses across arbitrary composite moduli, including primorials.
+   removing all $\log\log x$ losses across arbitrary composite moduli, including primorials (with the squared weight strictly $< 149$).
 
 ---
 
@@ -37,38 +37,39 @@ $$\sup_{\alpha \in \mathbb{R}}\left|\sum_{n \le x} g(n)e(n\alpha)\right| \ll x^{
 
 ---
 
-<details>
-<summary><strong>Further Consequences &amp; Technical Theorems in the Paper (Theorems 1.1–1.7)</strong></summary>
+## End-to-End Lean 4 Formalization (`lean/`)
 
-| Theorem | Hypothesis | Statement Summary |
-|---|---|---|
-| **Thm 1.1** | RH | Two-sided dyadic endpoint $I_{-1/2}(\eta,T) \asymp_c \eta^{-1/4}$ ($c/\log T \le \eta \le 1/4$); short windows $[T, T+T^\theta]$ sharp up to $k \le \theta/2$; supercritical shifts; subcritical left-of-micro-line strengthening $D^{k^2}\exp(C_k R/\log(eR))$; self-contained dyadic lower bound $I_{-k}(\eta,T) \gg_k D^{k^2}$. |
-| **Thm 1.2** | Dirichlet GRH | All-conductor sharp negative moments on $\mathcal{F}(Q)$ up to $k = 1$ ($O_c(\log Q)$ at $\eta = c/\log Q$) with $O(Q/\sqrt{b})$ exception count; density-free single-modulus hybrid negative moments for all $q \ge 3$ ($\varphi^*(q) > 0$) and time windows $[T, T+b]$. |
-| **Thm 1.3** | RH | Generalized Möbius $\sum_{n \le x}\mu_r(n) = \mathcal{H}_r(x) + O_r(\sqrt{x}\exp(C_r X^{r/(r+1)}/\log X))$ for all $r > 0$ (saving $(\log\log x)^{1/(r+1)}$ inside the exponent over `arXiv:2610.27591v1`, Thm 8.1), finite $N = \lfloor X/2 \rfloor$ Hankel truncation, unconditional zero-free disk $|s-1| \le 3/4$, reciprocal sums $\sum g(n)/n$, and unified $\zeta(2s)^k\zeta(s)^{-r}$ sums. |
-| **Thm 1.5** | Dirichlet GRH | Full modulus transition $\sqrt{x}\exp(C X^{1-\gamma})$ for $\log q \asymp X^\gamma$ ($1/2 < \gamma < 1$), and all-$r$ generalized $\mu_r$ in APs ($q \ge x^\delta$) dropping the error exponent from $r/(r+1)$ to $1 - 1/r$ for every $r > 1$. |
-| **Thm 1.6** | Dirichlet GRH | Sharp-cutoff $L^p$ twisted Mertens $\|M_g(x;\cdot)\|_{L^p(\mathcal{F}(x^\delta))} \ll_{\delta,p} \sqrt{x}X^{1+p/4}$ ($1 \le p \le 1 + 2\delta$, $0 < \delta < 1/2$); uncentered BDH variance $V_g(x; x^\delta) \ll_\delta x^{1+\delta}\exp(C_\delta X^{1/2-\delta}/\log X)$; smoothed variance $V_{g,w}(x; x^\delta) \ll_{w,\delta} x^{1+\delta}\log x$ ($\forall\,\delta > 0$). |
-| **Thm 1.7** | Dirichlet GRH | Explicit rational-arc estimate $T_g(x, a/q + \beta)$ and fixed-exponent short-interval bound $\sup_\alpha |T_g(x+y,\alpha) - T_g(x,\alpha)| \ll_\phi \sqrt{y}\,x^{1/4}\exp(C_\phi X^{(2-2\phi)/(3-2\phi)}/\log X)$ for $y = x^\phi$ ($1/2 < \phi < 1$). |
+All **24 / 24** analytic proof modules (`Conjectures.NegMoments.*`) together with the core `MertensRH` library and transitive multiplicative large-sieve support (`Conjectures.Goldbach.*`) are compiled and verified in one unified Lean 4 (`v4.36.0`, Mathlib `fc4f59e5`) environment: **79 Lean files**, **263 kernel-audited exported theorems** (`239` in `MertensRH`, `24` in `Conjectures.NegMoments`), **0 `sorry`**, **0 custom axioms**, **0 errors**, **0 warnings in `MertensRH`/`AxiomsAudit`**, and standard axioms `[propext, Classical.choice, Quot.sound]` only.
 
-</details>
+| Paper Result | Hypothesis | Interface-Free Lean 4 Declaration (`MertensRH.*`) | Verified End-to-End Scope |
+|---|---|---|---|
+| **Thm 1.1(1)** | RH | `thm1_1_critical_endpoint_zeta_rh` | $I_{-1/2}(\eta,T) \asymp_c \eta^{-1/4}$, $c/\log T \le \eta \le 1/4$ |
+| **Lem 3.2** | RH | `lemma3_2_zeta_single_line_rh` | Dyadic $\zeta^{-r}$ moment $\le \exp(C E_a^{(r)})$, $\forall\, r > 0$ |
+| **Thm 1.2(1)** | Dirichlet GRH | `thm1_2_critical_endpoint_dirichlet_grh` | $\mathbb{E}_{\mathcal{F}(Q)}|L(1/2+\eta+it,\chi)|^{-2k} \ll_{k,c} \eta^{-k^2}$, $0 < k \le 1$ |
+| **Thm 1.2(2)** | Dirichlet GRH | `thm1_2_single_modulus_hybrid_grh` | Density-free single-modulus hybrid moment for $F_\mu, F_\lambda$ ($0 < r \le \theta \le 1$) |
+| **Thm 1.3** | RH | `thm1_3_mertens_liouville_rh` | $|M(x)|, |L(x)| \ll \sqrt{x}\exp(C\sqrt{X}/\log X)$ |
+| **Thm 1.4** | Unconditional | `curved_model_lintegral` | Common-set ceiling $\ge \frac{1}{4}e^{D_*}$ for all measurable $a(t) \ge 0$ |
+| **Thm 1.5** | Dirichlet GRH | `thm1_5_ap_all_moduli_grh` | Full three-branch spectrum for $S_\mu, S_\lambda$ ($1 \le q \le \sqrt{x}$) |
+| **Thm 1.5** | Dirichlet GRH | `thm1_5_liouville_all_classes_polylog_grh` | $S_\lambda(x;q,a) \ll_\delta \sqrt{x}X^{5/4}$ for **every** residue class $a$ and $q \ge x^\delta$ |
+| **Thm 1.5** | Dirichlet GRH | `thm1_5_subpolynomial_transition_grh` | $S_\mu, S_\lambda \ll \sqrt{x}\exp(C X^{1-\gamma})$ for $\log(2q) \ge c X^\gamma$, $\frac{1}{2} < \gamma < 1$ |
+| **Thm 1.6** | Dirichlet GRH | `thm1_6_bdh_uncentered_variance_grh` | Sharp uncentered variance $V_g(x; x^\delta) \ll_\delta Q x \exp(C_\delta X^{1/2-\delta}/\log X)$ |
+| **Thm 1.7** | Dirichlet GRH | `thm1_7_expsum_uniform_grh` | $\sup_{\alpha \in \mathbb{R}}|T_g(x,\alpha)| \ll x^{3/4}X^{3/4}$ for $g = \mu, \lambda$ |
+
+- **Discharged Interfaces**: All four unconditional analytic interfaces (`EulerMaclaurinInputs`, `PrimitiveGramInputs`, `NormalizedGramOperatorInputs`, `HybridFejerIdentityInputs`) are discharged in [`lean/MertensRH/UnconditionalDischarges.lean`](lean/MertensRH/UnconditionalDischarges.lean), and all three conditional AP interfaces (`APCharacterPerronInputs`, `APCoarsePerronInputs`, `APTransitionInputs`) are discharged for both `moebius` and `liouville` from `DirichletGRH` in [`lean/MertensRH/APDischarges.lean`](lean/MertensRH/APDischarges.lean).
+- **Honest Formalization Boundary**: Auxiliary extensions of Theorems 1.1–1.7 — short-window ($0 < \theta < 1$) and left-of-micro-line variants of Theorem 1.1; arbitrary-$t$, exceptional-modulus count, and supercritical/single-line variants of Theorem 1.2; reciprocal-weighted sums and non-integral $\mu_r$ / $f_{r,k}$ Hankel-slit expansions in Theorems 1.3 and 1.5; sharp $L^p$ character norms and smooth-cutoff variance $V_{g,w}$ in Theorem 1.6; and rational-arc / short-interval exponential sums in Theorem 1.7 — are proved classically in `paper/main.pdf` (Sections 2–8), with many of their analytic building blocks already formally verified under `Conjectures.NegMoments.*`.
 
 ---
 
-## Repository Structure & Verification
+## Repository Structure & Reproducing Locally
 
 | Directory | Contents | Verification Status |
 |---|---|---|
-| [`paper/`](paper/) | 37-page self-contained AMS manuscript (`main.tex`, `sections/`, `main.pdf`) + `checks.py` | 0 LaTeX errors, 0 warnings, 0 overfull boxes; `checks.py` PASS |
-| [`lean/`](lean/) | Lean 4 (`v4.36.0`, Mathlib `fc4f59e5`) formalization of the algebraic, combinatorial, integer-floor, Schur–Gram, Euler-weight, and curved-contour core | **49 files** (max 272 lines), **213 exported theorems**, 0 `sorry`, 0 warnings, standard axioms `[propext, Classical.choice, Quot.sound]` only |
+| [`paper/`](paper/) | 39-page preprint-ready AMS manuscript (`main.tex`, `sections/`, `main.pdf`, MSC 2020, complete 23-entry bibliography) + `checks.py` | 0 LaTeX errors, 0 warnings, 0 overfull/underfull boxes; `checks.py` PASS |
+| [`lean/`](lean/) | Unified Lean 4 (`v4.36.0`, Mathlib `fc4f59e5`) library: 52 core `MertensRH`/`AxiomsAudit` files (max 338 lines) + 27 harvested `Conjectures` files (78,261 lines) | **79 files**, **263 audited theorems**, 0 `sorry`, 0 errors, standard axioms `[propext, Classical.choice, Quot.sound]` only |
 | [`verification/`](verification/) | 9 zero-dependency Python 3 standard-library verification scripts (`> 650,000` finite checks) | `./run_all.sh` **9/9 PASS** |
 
-### Honest Formalization Boundary (`lean/`)
-- **Unconditional Pure-Mathlib Proofs**: Exact involution `H(H(b)) = b`, dynamic block schedules & integer-floor deficit inequalities, contour balance, Hankel truncation signs/bounds, block-envelope optimality, exact conductor Euler weight `< 10` for all $q \ge 1$, explicit density-free hybrid budget ($\log\log(qB) \ge 100$), right-edge chord estimates, curved-contour common-set ceiling (`lintegral` and integrable Bochner versions), and Liouville gcd reduction.
-- **Typed Analytic Inputs**: Classical analytic ingredients not yet in Mathlib `fc4f59e5` (Guinand–Weil explicit inequality, Fejér Fourier identity, Euler–Maclaurin $B_2$ remainder, Perron/Mellin contour shifts, character orthogonality) are proved classically in `paper/main.pdf` (Sections 2–8) and exposed transparently as typed `structure` hypotheses in Lean rather than custom axioms.
-
-### Reproducing Locally
-
 ```sh
-# 1. Lean 4 audit (requires elan / Lean v4.36.0)
+# 1. Lean 4 full build & TCB/axiom audit (requires elan / Lean v4.36.0)
 cd lean && lake exe cache get && ./scripts/verify.sh
 
 # 2. Python 3.10+ zero-dependency finite checks
@@ -76,11 +77,13 @@ cd verification && ./run_all.sh
 cd ../paper && python3 -B checks.py
 
 # 3. Rebuild manuscript PDF
-cd paper && latexmk -pdf -interaction=nonstopmode main.tex
+cd paper && pdflatex main.tex && pdflatex main.tex && pdflatex main.tex
 ```
 
 ---
 
-## License
+## Provenance, Acknowledgments & License
 
-Licensed under the **Apache License, Version 2.0**. See [LICENSE](LICENSE).
+Licensed under the **Apache License, Version 2.0**. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+The 24 community proof modules under `lean/Conjectures/NegMoments/` and 3 large-sieve support modules under `lean/Conjectures/Goldbach/` originate from [`CGandGameEngineLearner/goldbach-proofs`](https://github.com/CGandGameEngineLearner/goldbach-proofs) (Apache License 2.0). Full per-module contributor attribution (`caciniep`, `haor`, `huige233`, `laoshucike`, `maris205`, `taco2815`; plus `SaladDay`, `subfish-zhou`, and Yuanhang Chang) and exact upstream commit SHAs are documented in [`lean/Conjectures/NegMoments/ATTRIBUTION.md`](lean/Conjectures/NegMoments/ATTRIBUTION.md).

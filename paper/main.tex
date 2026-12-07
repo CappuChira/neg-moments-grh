@@ -15,9 +15,11 @@
 \newtheorem*{remark}{Remark}
 \allowdisplaybreaks[2]
 \raggedbottom
-\hypersetup{pdfauthor={Anon.},pdftitle={Critical-Endpoint Negative Moments of L-Functions, the Mertens Function, and Möbius Sums in Arithmetic Progressions and Exponential Sums}}
+\hypersetup{pdfauthor={Anon.},pdftitle={Critical-Endpoint Negative Moments of L-Functions, the Mertens Function, and Möbius Sums in Arithmetic Progressions and Exponential Sums},pdfkeywords={Negative moments, Riemann zeta-function, Dirichlet L-functions, Riemann hypothesis, generalized Riemann hypothesis, Mertens function, Liouville function, arithmetic progressions, exponential sums, Lean 4}}
 \title[Negative moments and M\"obius sums]{Critical-Endpoint Negative Moments of $L$-Functions, the Mertens Function, and M\"obius Sums in Arithmetic Progressions and Exponential Sums}
 \author{Anon.}
+\subjclass[2020]{Primary 11M26, 11N37; Secondary 11M06, 11L40, 68V20}
+\keywords{Negative moments, Riemann zeta-function, Dirichlet $L$-functions, Riemann hypothesis, generalized Riemann hypothesis, Mertens function, Liouville function, arithmetic progressions, exponential sums, formal verification}
 \date{}
 \begin{document}
 \begin{abstract}
@@ -37,6 +39,9 @@ sharp-cutoff $L^p$ bounds $\ll\sqrt x X^{1+p/4}$ through $p=1+2\delta$ and an un
 bound $Qx\exp(C_\delta X^{1/2-\delta}/\log X)$. The uniform exponential
 sum is $O(x^{3/4}X^{3/4})$, with cancellation on every interval of length
 $y\ge\sqrt x\exp(A\sqrt X/\log X)$ up to $x$, for sufficiently large $A$.
+A companion Lean~4 formalization independently verifies the core end-to-end
+instances of Theorems~1.1--1.7 directly from the Riemann hypothesis and
+Dirichlet GRH with standard axioms only.
 \end{abstract}
 \maketitle
 \input{sections/introduction}

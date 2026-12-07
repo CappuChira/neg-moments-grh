@@ -155,4 +155,4 @@ if __name__ == "__main__":
     t0 = time.time()
     check_sec1_kernel()
     check_sec6_disk_and_hankel()
-    print(f"ALL Z11 EXTRA IDENTITY CHECKS PASSED in {time.time() - t0:.2f}s.")
+    print(f"ALL MERTENS EXTRA IDENTITY CHECKS PASSED in {time.time() - t0:.2f}s.")

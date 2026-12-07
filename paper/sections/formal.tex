@@ -1,42 +1,127 @@
 \section{Formal verification and reproducible finite checks}\label{sec:formal}
 
-\subsection{Scope of the formal statements}
-The companion development uses Lean~4 v4.36.0 and Mathlib revision
-\texttt{fc4f59e5}. The audit for the companion development records
-49 Lean files and 213 exported theorems, with zero errors,
-zero warnings and no \texttt{sorry}. The per-theorem axiom lists use
-only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\subsection{Scope of the formal verification}
+The companion Lean~4 development uses Lean~4 v4.36.0 and Mathlib revision
+\texttt{fc4f59e5}. The reproducible build and kernel-dependency audit
+(\nolinkurl{lean/scripts/verify.sh}) compiles 79~Lean files in one unified
+environment: 52~core modules under \texttt{MertensRH} and
+\texttt{AxiomsAudit} (maximum file length 338~lines, zero errors, zero
+warnings, 239~exported theorems) together with 24~end-to-end analytic
+proof modules under \nolinkurl{Conjectures.NegMoments} and 3~transitive
+multiplicative large-sieve support modules under
+\nolinkurl{Conjectures.Goldbach} (78,261~lines total). Every single one of
+the 263~audited declarations (all 239~theorems of \texttt{MertensRH} and
+all 24~target theorems of \nolinkurl{Conjectures.NegMoments}) contains
+zero \texttt{sorry}, \texttt{admit}, \nolinkurl{native_decide}, or custom
+axioms, and depends strictly on the three standard Lean axioms
+\texttt{propext}, \nolinkurl{Classical.choice}, and \nolinkurl{Quot.sound}.
 
-The checked arithmetic includes the involution $\mathcal L$, least
-successful integer bandwidths, the loss from the floor in
-\eqref{eq:floor-lower}, and the comparison of the middle range with
-$E_a^{(\rho)}$ in the scalar argument. It includes finite Euler
-coefficients, the disk constants $29/30$ and $29/40$, the signs and
-bounds in the scalar Hankel truncation, and the balance in
-\eqref{eq:contour-balance}. For primitive characters it includes
-the finite Schur argument, the arithmetic of the explicit threshold
-in Lemma~\ref{lem:schur}, and the Euler divisor weight $<10$ in
-\eqref{eq:euler-mass}. The curved-contour files give the common-set
-construction and the lower bound for measurable choices in the
-nonnegative integral. Their real-valued Bochner-integral version
-includes the required integrability hypothesis.
+All four unconditional analytic interfaces of the core algebraic layer
+(\texttt{Euler\-Maclaurin\-Inputs}, \texttt{Primitive\-Gram\-Inputs},
+\texttt{Normalized\-Gram\-Operator\-Inputs}, and
+\texttt{Hybrid\-Fejer\-Identity\-Inputs}) are discharged unconditionally in \texttt{Unconditional\-Discharges}, yielding interface-free
+proofs of the zero-free disk $|s-1|\le 3/4$ for $(s-1)\zeta(s)$, the
+single-conductor density-free Schur--Gram bound and operator norm
+$\|G\|\le 2$, and the hybrid Fej\'er--Schur mean-square estimate of
+Lemma~\ref{lem:schur}. Likewise, the three conditional progression
+interfaces (\texttt{AP\-Character\-Perron\-Inputs},
+\texttt{AP\-Coarse\-Perron\-Inputs}, and
+\texttt{AP\-Transition\-Inputs}) are discharged for both
+\nolinkurl{ArithmeticFunction.moebius} and
+\nolinkurl{ArithmeticFunction.liouville} directly from
+\texttt{DirichletGRH} in \texttt{AP\-Discharges}.
 
-The analytic inputs in the formal development are explicit hypotheses
-of typed theorems. For example, \texttt{SingleLineMomentInputs}
-identifies the tail with an actual probability and supplies the required
-Fej\'er tail bounds and integrability.
-\texttt{PerronMertensInputs} specifies the cutoff, the vertical
-and horizontal estimates, and the Hankel contribution.
-The primitive Gram interfaces identify the mean square with its
-character kernel. The grouped Perron interface takes absolute conductor
-integrals as inputs. Sections~\ref{sec:analytic}--\ref{sec:exponential}
-give the classical arguments from the Dirichlet explicit formula,
-Fej\'er integration, character orthogonality and contour deformation,
-with the relevant identities derived there. Instantiating all these
-interfaces for the classical functions is a further formalization
-step. In particular, the squared weight, the uncentered variance and
-the short-interval exponential sum have classical proofs here. The
-reported 213-theorem audit covers the stated companion development.
+Table~\ref{tab:formal} maps the main theorems of the paper to their
+interface-free end-to-end declarations in \texttt{MertensRH} (re-exported
+from \texttt{EndToEndClosures}, \texttt{APDischarges}, and
+\texttt{CurvedContourCeiling}), where \texttt{DirichletGRH} asserts that
+every nontrivial zero in $0<\Re s<1$ of
+\nolinkurl{DirichletCharacter.LFunction} lies on $\Re s=1/2$, and
+\texttt{RH} denotes Mathlib's \texttt{RiemannHypothesis}.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{End-to-end Lean~4 declarations verified under standard axioms only.}
+\label{tab:formal}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Result & Hyp. & Declaration in \texttt{MertensRH} & Formalized end-to-end scope \\
+\midrule
+Thm~\ref{thm:1}(1) & RH & \texttt{thm1\_1\_critical\_endpoint\_zeta\_rh} &
+  $I_{-1/2}(\eta,T)\asymp_c\eta^{-1/4}$, $c/\log T\le\eta\le\tfrac14$ \\
+Lem~\ref{lem:singleline} & RH & \texttt{lemma3\_2\_zeta\_single\_line\_rh} &
+  Dyadic $\zeta^{-r}$ moment $\le\exp(C E_a^{(r)})$, $r>0$ \\
+Thm~\ref{thm:2}(1) & GRH & \texttt{thm1\_2\_critical\_endpoint\_dirichlet\_grh} &
+  $\mathbb E_{\mathcal F(Q)}|L|^{-2k}\ll_{k,c}\eta^{-k^2}$, $0<k\le 1$ \\
+Thm~\ref{thm:2}(2) & GRH & \texttt{thm1\_2\_single\_modulus\_hybrid\_grh} &
+  Single-modulus hybrid, $0<r\le\theta\le 1$ \\
+Thm~\ref{thm:3} & RH & \texttt{thm1\_3\_mertens\_liouville\_rh} &
+  $|M(x)|,|L(x)|\ll\sqrt x\exp(C\sqrt X/\log X)$ \\
+Thm~\ref{thm:4} & Unc. & \texttt{curved\_model\_lintegral} &
+  Common-set ceiling $\ge\tfrac14 e^{D_*}$, all $a(t)\ge 0$ \\
+Thm~\ref{thm:5} & GRH & \texttt{thm1\_5\_ap\_all\_moduli\_grh} &
+  Three-branch spectrum for $S_\mu,S_\lambda$, $q\le\sqrt x$ \\
+Thm~\ref{thm:5} & GRH & \texttt{thm1\_5\_liouville\_all\_classes\_polylog\_grh} &
+  $S_\lambda(x;q,a)\ll_\delta\sqrt x X^{5/4}$, all $a$, $q\ge x^\delta$ \\
+Thm~\ref{thm:5} & GRH & \texttt{thm1\_5\_subpolynomial\_transition\_grh} &
+  $S_\mu,S_\lambda\ll\sqrt x\exp(CX^{1-\gamma})$, $\tfrac12<\gamma<1$ \\
+Thm~\ref{thm:6} & GRH & \texttt{thm1\_6\_bdh\_uncentered\_variance\_grh} &
+  Sharp variance $V_g(x;x^\delta)$, $0<\delta<\tfrac12$ \\
+Thm~\ref{thm:7} & GRH & \texttt{thm1\_7\_expsum\_uniform\_grh} &
+  $\sup_{\alpha\in\mathbb R}|T_g(x,\alpha)|\ll x^{3/4}X^{3/4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In addition to the headline closures in Table~\ref{tab:formal}, the
+verified library includes the horizontal Hadamard log-derivative and
+zero-sum identity for $\xi(s)$ (\texttt{Zeta\-Hadamard\-Vertical\-Deriv}),
+the entire Beurling--Selberg majorant and kernel bounds
+(\texttt{Beurling\-Selberg\-Majorant}), the explicit Guinand--Weil bounds
+of Lemma~\ref{lem:explicit} for $\zeta$ and primitive Dirichlet
+$L$-functions (\texttt{Zeta\-Guinand\-Weil\-Inequality},
+\texttt{Dirichlet\-Guinand\-Weil\-Inequality}), the halving-tree tilted
+Hoeffding torus moments (\texttt{Halving\-Tree\-Tilted\-Hoeffding}), the
+exact Euler divisor weight bounds $<10$, $<149$, and $\le C_r$
+(\nolinkurl{euler_divisor_weight_lt_ten},
+\nolinkurl{euler_divisor_weight_sq_and_r}), the truncated Perron formula
+for $\mu_r$ (\texttt{Truncated\-Perron\-MobiusR}), the unweighted good
+horizontal height for $\zeta$ (\texttt{Zeta\-Unweighted\-Good\-Height}),
+short-window stopping algebra (\texttt{Short\-Window\-Stopping\-Algebra}),
+BDH regrouping (\texttt{Bdh\-Smooth\-Short\-Regrouping}), conjugated
+imprimitive Gauss sums and GCD stratification
+(\texttt{Imprimitive\-Gauss\-Gcd\-Split}), rational-arc twisted weights
+(\texttt{Rational\-Arc\-Twisted\-Weight}), and the oscillatory Mellin
+kernel decay sum (\texttt{Oscillatory\-Mellin\-Kernel\-Decay}).
+
+To state the boundary of machine verification cleanly, the following
+auxiliary extensions of Theorems~\ref{thm:1}--\ref{thm:7} remain proved
+classically in Sections~\ref{sec:analytic}--\ref{sec:exponential} and are
+not yet wired to top-level Lean closures: the short-window ($0<\theta<1$)
+and left-of-micro-line ($0<k<1/2$, $\eta\le 1/\log T$) clauses of
+Theorem~\ref{thm:1}; the arbitrary-$t$ polynomial bound, the $O(Q/\sqrt b)$
+exceptional-modulus count, and the supercritical ($r>\theta$) or
+single-line exponential clauses of Theorem~\ref{thm:2}; the
+reciprocal-weighted sums $\sum_{n\le x}g(n)/n$ and nonintegral $\mu_r$ /
+$f_{r,k}$ Hankel-slit expansions of Theorems~\ref{thm:3} and~\ref{thm:5};
+the sharp $L^p(\mathcal F(Q))$ character norm and smooth-cutoff variance
+$V_{g,w}$ of Theorem~\ref{thm:6}; and the rational-arc and short-interval
+exponential-sum bounds of Theorem~\ref{thm:7}.
+
+\subsection{Provenance and acknowledgments}
+The 24~modules in \nolinkurl{Conjectures.NegMoments} and their 3~large-sieve
+support modules in \nolinkurl{Conjectures.Goldbach} were contributed under
+the Apache License~2.0 through the Open Conjecture Platform
+(\nolinkurl{CGandGameEngineLearner/goldbach-proofs}). We gratefully
+acknowledge the community contributors \texttt{caciniep}, \texttt{haor},
+\texttt{huige233}, \texttt{laoshucike}, \texttt{maris205}, and
+\texttt{taco2815} for the \texttt{NegMoments} formalizations, as well as
+\texttt{SaladDay}, \texttt{subfish-zhou}, and Yuanhang Chang for the
+imported sharp multiplicative large sieve; exact per-module commit
+provenance is recorded in \texttt{NOTICE} and
+\nolinkurl{lean/Conjectures/NegMoments/ATTRIBUTION.md}.
 
 \subsection{Finite arithmetic}
 Here are short independent calculations that can be repeated with the
@@ -81,11 +166,11 @@ calculation samples character values or zeros of $L$-functions.
 The finite comparisons enter the proof only at these explicit
 numerical constants.
 
-The underlying finite audits also checked 6,759 Gauss identities in
-integer cyclotomic rings, including 2,064 for which reversing the
-conjugations changes the answer, and 1,856 complete common-divisor
-decompositions. The short-window audit certified 53,640 moment orders
-in the sharp range and 16,899 in the middle range by outward bounds
-before taking floors. The parameter grids are finite. Uniformity in the
-real threshold and in all moduli comes from the inequalities in
-Sections~\ref{sec:analytic}--\ref{sec:exponential}.
+The underlying finite audits (\nolinkurl{verification/run_all.sh}) also
+checked 6,759 Gauss identities in integer cyclotomic rings, including
+2,064 for which reversing the conjugations changes the answer, and 1,856
+complete common-divisor decompositions. The short-window audit certified
+53,640 moment orders in the sharp range and 16,899 in the middle range by
+outward bounds before taking floors. The parameter grids are finite.
+Uniformity in the real threshold and in all moduli comes from the
+inequalities in Sections~\ref{sec:analytic}--\ref{sec:exponential}.

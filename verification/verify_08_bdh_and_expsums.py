@@ -255,7 +255,7 @@ def budgets():
                         assert r0 >= v//2 and cost + F(r0, v) <= th
                         assert cost + F(2*r0, L**4) <= th
                         assert F(64, (2*L)**3) + F(1, L**3) <= th
-                        # Z11's unweighted scalar middle bound uses the
+                        # the unweighted scalar middle bound uses the
                         # different floor (1-1/s)*theta*V/w, including w=1.
                         if regime == 'supercritical':
                             for w in range(1, jmax+1):

@@ -1,4 +1,4 @@
-"""Finite checks for the Z11 audit. Run with python3 -B verify_z11_audit.py."""
+"""Finite floor checks for the Mertens/Liouville contour argument."""
 from decimal import Decimal as D, localcontext
 from fractions import Fraction
 from functools import lru_cache

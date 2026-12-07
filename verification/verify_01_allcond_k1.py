@@ -423,8 +423,8 @@ def check5_smallQ_exact_stdlib_replay() -> None:
         err05 = abs(e05 - ref_c05)
         err10 = abs(e10 - ref_c10)
         print(f"  Q={Q:2d} | |F(Q)|={F_cnt:3d} | LS ratio={ls_weighted/ls_rhs:.4f} <= 1.0 | "
-              f"E|L|^-2 (c=0.5)={e05:.4f} (RTX5090={ref_c05:.4f}, diff={err05:.1e}) | "
-              f"(c=1.0)={e10:.4f} (RTX5090={ref_c10:.4f}, diff={err10:.1e})")
+              f"E|L|^-2 (c=0.5)={e05:.4f} (ref={ref_c05:.4f}, diff={err05:.1e}) | "
+              f"(c=1.0)={e10:.4f} (ref={ref_c10:.4f}, diff={err10:.1e})")
         assert err05 < 5e-4 and err10 < 5e-4
     print("  CHECK 5 PASS\n")
 
@@ -436,4 +436,4 @@ if __name__ == "__main__":
     check3_sec5_tilted_measure_and_Mz()
     check4_sec3_critical_block_inequality()
     check5_smallQ_exact_stdlib_replay()
-    print(f"ALL 5/5 TRACK Z7 VERIFICATION CHECKS PASSED (0 errors) in {time.time() - t0:.2f}s.")
+    print(f"ALL 5/5 ALL-CONDUCTOR VERIFICATION CHECKS PASSED (0 errors) in {time.time() - t0:.2f}s.")

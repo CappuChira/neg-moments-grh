@@ -1,4 +1,4 @@
-"""Finite, deterministic checks for Z12-A. No packages, network or output files."""
+"""Finite, deterministic checks for Liouville and curved-contour identities. No packages, network or output files."""
 import math
 from collections import Counter
 from decimal import Decimal as D, localcontext

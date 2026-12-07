@@ -263,3 +263,61 @@ set_option Elab.async false
 #print axioms MertensRH.right_edge_chord
 #print axioms MertensRH.right_edge_decay
 #print axioms MertensRH.right_edge_budget_eventually
+
+-- UnconditionalDischarges
+#print axioms MertensRH.riemannZeta_eulerMaclaurinInputs
+#print axioms MertensRH.riemannZeta_disk_zero_free
+#print axioms MertensRH.primitiveGramInputs_of_coprime
+#print axioms MertensRH.single_conductor_density_free_unconditional
+#print axioms MertensRH.normalizedGramOperatorInputs_of_coprime
+#print axioms MertensRH.normalized_primitive_gram_norm_le_two_unconditional
+#print axioms MertensRH.hybridFejerIdentityInputs_of_coprime
+#print axioms MertensRH.hybrid_fejer_density_free_unconditional
+
+-- EndToEndClosures
+#print axioms MertensRH.thm1_1_critical_endpoint_zeta_rh
+#print axioms MertensRH.lemma3_2_zeta_single_line_rh
+#print axioms MertensRH.thm1_2_critical_endpoint_dirichlet_grh
+#print axioms MertensRH.thm1_2_single_modulus_hybrid_grh
+#print axioms MertensRH.thm1_3_mertens_liouville_rh
+#print axioms MertensRH.euler_divisor_weight_sq_and_r
+#print axioms MertensRH.thm1_5_ap_all_moduli_grh
+#print axioms MertensRH.thm1_6_bdh_uncentered_variance_grh
+#print axioms MertensRH.thm1_7_expsum_uniform_grh
+
+-- APDischarges
+#print axioms MertensRH.mobius_apCharacterPerronInputs
+#print axioms MertensRH.liouville_apCharacterPerronInputs
+#print axioms MertensRH.mobius_apCoarsePerronInputs
+#print axioms MertensRH.liouville_apCoarsePerronInputs
+#print axioms MertensRH.mobius_apTransitionInputs_nonempty
+#print axioms MertensRH.liouville_apTransitionInputs_nonempty
+#print axioms MertensRH.thm1_5_mobius_unit_polylog_grh
+#print axioms MertensRH.thm1_5_liouville_all_classes_polylog_grh
+#print axioms MertensRH.thm1_5_subpolynomial_transition_grh
+
+-- Harvested Conjectures.NegMoments.* (24 / 24)
+#print axioms Conjectures.NegMoments.ApAllModuliGrhClosure
+#print axioms Conjectures.NegMoments.BdhSmoothShortRegrouping
+#print axioms Conjectures.NegMoments.BdhUncenteredVarianceClosure
+#print axioms Conjectures.NegMoments.BeurlingSelbergMajorant
+#print axioms Conjectures.NegMoments.CriticalEndpointDirichletMoment
+#print axioms Conjectures.NegMoments.CriticalEndpointZetaMoment
+#print axioms Conjectures.NegMoments.DirichletGuinandWeilInequality
+#print axioms Conjectures.NegMoments.EulerDivisorWeightSqAndR
+#print axioms Conjectures.NegMoments.EulerMaclaurinZetaDisk
+#print axioms Conjectures.NegMoments.ExpsumUniformGrhClosure
+#print axioms Conjectures.NegMoments.FejerFourierHybridIdentity
+#print axioms Conjectures.NegMoments.HalvingTreeTiltedHoeffding
+#print axioms Conjectures.NegMoments.ImprimitiveGaussGcdSplit
+#print axioms Conjectures.NegMoments.MertensLiouvilleRhClosure
+#print axioms Conjectures.NegMoments.OscillatoryMellinKernelDecay
+#print axioms Conjectures.NegMoments.PrimitiveCharGramIdentity
+#print axioms Conjectures.NegMoments.RationalArcTwistedWeight
+#print axioms Conjectures.NegMoments.ShortWindowStoppingAlgebra
+#print axioms Conjectures.NegMoments.SingleModulusHybridMoment
+#print axioms Conjectures.NegMoments.TruncatedPerronMobiusR
+#print axioms Conjectures.NegMoments.ZetaGuinandWeilInequality
+#print axioms Conjectures.NegMoments.ZetaHadamardVerticalDeriv
+#print axioms Conjectures.NegMoments.ZetaSingleLineMoment
+#print axioms Conjectures.NegMoments.ZetaUnweightedGoodHeight

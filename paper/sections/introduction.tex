@@ -311,19 +311,31 @@ frequencies inside the integral. At frequency zero, Maier and
 Montgomery \cite[Corollary 2]{MM} give cancellation under RH at
 lengths $\sqrt x(\log x)^{A_0+1}$ with an absolute $A_0$, in their
 range $y\le x^{1-\delta}$. These comparisons concern the statements
-and versions examined through 6 December 2026.
+and versions examined through 7 December 2026.
 
 \begin{remark}[Formal verification]
-The Lean~4 companion (v4.36.0, Mathlib \texttt{fc4f59e5}) checks the
-algebraic and combinatorial core, including integer rounding, the Schur
-bounds, the conductor Euler weight and the curved-contour construction.
-Its 213 exported theorems contain no \texttt{sorry} and use only
-\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-The classical explicit formula, Fej\'er identity, character orthogonality
-and Perron and Mellin shifts are derived in
+A companion Lean~4 development (v4.36.0, Mathlib \texttt{fc4f59e5},
+79~Lean files and 263~kernel-audited exported theorems) formally verifies
+the core end-to-end instances of Theorems~\ref{thm:1}--\ref{thm:7} with
+zero \texttt{sorry}, zero custom axioms, and standard axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only.
+Directly from Mathlib's \texttt{RiemannHypothesis} or \texttt{DirichletGRH}
+(and unconditionally for Theorem~\ref{thm:4}), the formalization proves
+Theorem~\ref{thm:1}(1) and Lemma~\ref{lem:singleline} at conductor~$1$;
+Theorem~\ref{thm:2}(1) and the single-modulus hybrid moment in
+Theorem~\ref{thm:2}(2) for $F_\mu,F_\lambda$; Theorem~\ref{thm:3} for
+$M(x)$ and $L(x)$; Theorem~\ref{thm:4} unconditionally; Theorem~\ref{thm:5}
+for $\mu,\lambda$ across all moduli $q\ge 1$, every residue class for
+$\lambda$ at $q\ge x^\delta$, and the subpolynomial transition;
+Theorem~\ref{thm:6} for the sharp-cutoff uncentered variance
+$V_g(x;x^\delta)$; and Theorem~\ref{thm:7} for the uniform exponential sum
+$\sup_\alpha |T_g(x,\alpha)|\ll x^{3/4}(\log x)^{3/4}$. Auxiliary
+extensions (such as nonintegral $\mu_r$ Hankel expansions, short-window
+and left-of-micro-line variants, smooth variance, and short-interval
+exponential sums) are proved classically in
 Sections~\ref{sec:analytic}--\ref{sec:exponential}. Section~\ref{sec:formal}
-describes the typed analytic inputs in the companion.
-In a setting that supplies Dirichlet GRH from a verified library such as
-\texttt{grh-lean}, the conditional statements transfer by specialization
-once the analytic interfaces are instantiated for the actual $L$-functions.
+gives the complete theorem-by-theorem ledger and provenance. In a setting
+supplying formally verified Dirichlet GRH (such as \texttt{grh-lean}),
+every conditional Lean theorem transfers unconditionally by direct
+specialization with no remaining uninstantiated interfaces.
 \end{remark}

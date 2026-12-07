@@ -88,7 +88,10 @@ In particular the critical second moment at $\eta=c/D_0$ is $O_c(D_0)$.
 At $\eta=1/D_0$ and every real $t$ it is $O(D_0(2+|t|)^{2K})$ for an
 absolute $K$. At each prescribed point of the first range the number of
 nonempty conductors in $(Q/2,Q]$ for which the individual primitive
-average exceeds $b C_{k,c}\eta^{-k^2}$ is $O(Q/\sqrt b)$ for $b\ge1$.
+average exceeds $b C_{k,c}\eta^{-k^2}$ is
+$O_m(Qb^{-m/(m+1)})$ for each fixed integer $m\ge1$ and also
+$O((Q/b)(\log\log(3Q))^2)$, uniformly for $b\ge1$.
+The case $m=1$ gives $O(Q/\sqrt b)$.
 \item Let $q\ge3$ with $\varphi^*(q)>0$. For $T\ge10$, $1\le b\le T$
 write $D=\log(qT)$, $D_b=\log(qb)$ and
 $\mathcal E f=b^{-1}\int_T^{T+b}\mathbb E_q^* f\,dt$.
@@ -107,7 +110,8 @@ $E_a^{(\rho)}=e^{\rho a}/a^{\rho+1}$. If $D\ge E_a^{(\rho)}$, then
  \mathcal E |F_g(s_{e^{-a}},\chi)|^r\le \exp(C_{r,\theta} E_a^{(\rho)}).
 \]
 These estimates also hold on the reflected intervals and at a fixed height $|t|\le20$ for the character average with $D_b=D=\log q$.
-For $F_\mu$ the fixed-height sharp bound at $\theta=1$, $0<r\le1$ holds
+For both $F_\mu$ and $F_\lambda$ the fixed-height bounds at $\theta=1$,
+with the corresponding $\eta$ ranges for $0<r\le1$ and $r>1$, hold
 throughout $|t|\le100\log q$. In the time averages one may also take
 $q=1$ under RH alone.
 \end{enumerate}
@@ -198,13 +202,14 @@ For either weight $g=\mu,\lambda$,
 \]
 For a reduced fraction $a/q$, $q\ge1$,
 \[
- |T_g(x,a/q)|\ll\sqrt{qx}\min\{e^{C\Phi_1(X)},\ X^{5/4}e^{CX/\log(2q)}\}.
+ |T_g(x,a/q)|\ll\sqrt{qx}\min\{e^{C\Phi_1(X)},\
+      X(\log(2q))^{1/4}e^{CX/\log(2q)}\}.
 \]
 More precisely, put $J=\lfloor\sqrt x/X\rfloor$. For $q\le J$ and
 $|\beta|\le1/(qJ)$ the arc estimate is
 \[
  |T_g(x,a/q+\beta)|\ll \sqrt{qx}X^{1/4}
-     \big(\sqrt{1+x|\beta|}+X\big)+x^{1/2+7/200+o(1)} .
+     \big(\sqrt{1+x|\beta|}+X\big)+x^{1/2+3/100+o(1)} .
 \]
 For each fixed $1/2<\phi<1$, $y=x^\phi$, one has
 \[

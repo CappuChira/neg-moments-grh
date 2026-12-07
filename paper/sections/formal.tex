@@ -3,17 +3,15 @@
 \subsection{Scope of the formal verification}
 The companion Lean~4 development uses Lean~4 v4.36.0 and Mathlib revision
 \texttt{fc4f59e5}. The reproducible build and kernel-dependency audit
-(\nolinkurl{lean/scripts/verify.sh}) compiles 79~Lean files in one unified
-environment: 52~core modules under \texttt{MertensRH} and
-\texttt{AxiomsAudit} (maximum file length 338~lines, zero errors, zero
-warnings, 239~exported theorems) together with 24~end-to-end analytic
-proof modules under \nolinkurl{Conjectures.NegMoments} and 3~transitive
+(\nolinkurl{lean/scripts/verify.sh}) compiles 83~Lean files in one unified
+environment: 54~core files under \texttt{MertensRH} and
+\texttt{AxiomsAudit} (maximum file length 352~lines, zero errors, zero
+warnings, 243~core theorems) together with 26~analytic proof modules
+under \nolinkurl{Conjectures.NegMoments} and 3~transitive
 multiplicative large-sieve support modules under
-\nolinkurl{Conjectures.Goldbach} (78,261~lines total). Every single one of
-the 263~audited declarations (all 239~theorems of \texttt{MertensRH} and
-all 24~target theorems of \nolinkurl{Conjectures.NegMoments}) contains
-zero \texttt{sorry}, \texttt{admit}, \nolinkurl{native_decide}, or custom
-axioms, and depends strictly on the three standard Lean axioms
+\nolinkurl{Conjectures.Goldbach}. The audit covers 290~declarations:
+243~core theorems, the 26~analytic targets, and 21~supporting declarations.
+Their proofs use only the standard Lean axioms
 \texttt{propext}, \nolinkurl{Classical.choice}, and \nolinkurl{Quot.sound}.
 
 All four unconditional analytic interfaces of the core algebraic layer
@@ -33,8 +31,9 @@ interfaces (\texttt{AP\-Character\-Perron\-Inputs},
 
 Table~\ref{tab:formal} maps the main theorems of the paper to their
 interface-free end-to-end declarations in \texttt{MertensRH} (re-exported
-from \texttt{EndToEndClosures}, \texttt{APDischarges}, and
-\texttt{CurvedContourCeiling}), where \texttt{DirichletGRH} asserts that
+from \texttt{End\-To\-End\-Closures}, \texttt{AP\-Discharges},
+\texttt{Curved\-Contour\-Ceiling}, \texttt{Reciprocal\-Sums}, and
+\texttt{Extended\-Closures}), where \texttt{Dirichlet\-GRH} asserts that
 every nontrivial zero in $0<\Re s<1$ of
 \nolinkurl{DirichletCharacter.LFunction} lies on $\Re s=1/2$, and
 \texttt{RH} denotes Mathlib's \texttt{RiemannHypothesis}.
@@ -55,10 +54,18 @@ Lem~\ref{lem:singleline} & RH & \texttt{lemma3\_2\_zeta\_single\_line\_rh} &
   Dyadic $\zeta^{-r}$ moment $\le\exp(C E_a^{(r)})$, $r>0$ \\
 Thm~\ref{thm:2}(1) & GRH & \texttt{thm1\_2\_critical\_endpoint\_dirichlet\_grh} &
   $\mathbb E_{\mathcal F(Q)}|L|^{-2k}\ll_{k,c}\eta^{-k^2}$, $0<k\le 1$ \\
+Thm~\ref{thm:2}(1) & GRH & \texttt{thm1\_2\_exceptional\_moduli\_count\_grh} &
+  $O(Q/\sqrt b)$ exceptional nonempty conductors \\
+Thm~\ref{thm:2}(1) & GRH & \texttt{thm1\_2\_exceptional\_moduli\_holder\_grh} &
+  $O_m(Qb^{-m/(m+1)})$, integer $m\ge1$ \\
+Thm~\ref{thm:2}(1) & GRH & \texttt{thm1\_2\_exceptional\_moduli\_mertens\_grh} &
+  $O((Q/b)(\log\log(3Q))^2)$ \\
 Thm~\ref{thm:2}(2) & GRH & \texttt{thm1\_2\_single\_modulus\_hybrid\_grh} &
   Single-modulus hybrid, $0<r\le\theta\le 1$ \\
 Thm~\ref{thm:3} & RH & \texttt{thm1\_3\_mertens\_liouville\_rh} &
   $|M(x)|,|L(x)|\ll\sqrt x\exp(C\sqrt X/\log X)$ \\
+Thm~\ref{thm:3} & RH & \shortstack[l]{\texttt{thm1\_3\_reciprocal\_}\\\texttt{mertens\_liouville\_rh}} &
+  $\big|\sum_{n\le x}g(n)/n\big|\ll x^{-1/2}\exp(C\sqrt X/\log X)$ \\
 Thm~\ref{thm:4} & Unc. & \texttt{curved\_model\_lintegral} &
   Common-set ceiling $\ge\tfrac14 e^{D_*}$, all $a(t)\ge 0$ \\
 Thm~\ref{thm:5} & GRH & \texttt{thm1\_5\_ap\_all\_moduli\_grh} &
@@ -86,7 +93,9 @@ $L$-functions (\texttt{Zeta\-Guinand\-Weil\-Inequality},
 Hoeffding torus moments (\texttt{Halving\-Tree\-Tilted\-Hoeffding}), the
 exact Euler divisor weight bounds $<10$, $<149$, and $\le C_r$
 (\nolinkurl{euler_divisor_weight_lt_ten},
-\nolinkurl{euler_divisor_weight_sq_and_r}), the truncated Perron formula
+\nolinkurl{euler_divisor_weight_sq_and_r}), the reciprocal primitive
+density moments $\sum_{q\le Q,\,\varphi^*(q)>0}(q/\varphi^*(q))^m\ll_m Q$,
+the truncated Perron formula
 for $\mu_r$ (\texttt{Truncated\-Perron\-MobiusR}), the unweighted good
 horizontal height for $\zeta$ (\texttt{Zeta\-Unweighted\-Good\-Height}),
 short-window stopping algebra (\texttt{Short\-Window\-Stopping\-Algebra}),
@@ -101,27 +110,27 @@ auxiliary extensions of Theorems~\ref{thm:1}--\ref{thm:7} remain proved
 classically in Sections~\ref{sec:analytic}--\ref{sec:exponential} and are
 not yet wired to top-level Lean closures: the short-window ($0<\theta<1$)
 and left-of-micro-line ($0<k<1/2$, $\eta\le 1/\log T$) clauses of
-Theorem~\ref{thm:1}; the arbitrary-$t$ polynomial bound, the $O(Q/\sqrt b)$
-exceptional-modulus count, and the supercritical ($r>\theta$) or
-single-line exponential clauses of Theorem~\ref{thm:2}; the
-reciprocal-weighted sums $\sum_{n\le x}g(n)/n$ and nonintegral $\mu_r$ /
-$f_{r,k}$ Hankel-slit expansions of Theorems~\ref{thm:3} and~\ref{thm:5};
+Theorem~\ref{thm:1}; the arbitrary-$t$ polynomial bound and the
+supercritical ($r>\theta$) or single-line exponential clauses of
+Theorem~\ref{thm:2}; the nonintegral $\mu_r$ / $f_{r,k}$ Hankel-slit
+expansions of Theorems~\ref{thm:3} and~\ref{thm:5};
 the sharp $L^p(\mathcal F(Q))$ character norm and smooth-cutoff variance
-$V_{g,w}$ of Theorem~\ref{thm:6}; and the rational-arc and short-interval
+$V_{g,w}$ of Theorem~\ref{thm:6}; and the rational-arc, major-arc and short-interval
 exponential-sum bounds of Theorem~\ref{thm:7}.
 
 \subsection{Provenance and acknowledgments}
-The 24~modules in \nolinkurl{Conjectures.NegMoments} and their 3~large-sieve
+The 24~upstream modules in \nolinkurl{Conjectures.NegMoments} and their 3~large-sieve
 support modules in \nolinkurl{Conjectures.Goldbach} were contributed under
-the Apache License~2.0 through the Open Conjecture Platform
-(\nolinkurl{CGandGameEngineLearner/goldbach-proofs}). We gratefully
+the Apache License~2.0 through the Open Conjecture Platform's
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs}{\texttt{goldbach-proofs}}
+repository. We gratefully
 acknowledge the community contributors \texttt{caciniep}, \texttt{haor},
 \texttt{huige233}, \texttt{laoshucike}, \texttt{maris205}, and
 \texttt{taco2815} for the \texttt{NegMoments} formalizations, as well as
 \texttt{SaladDay}, \texttt{subfish-zhou}, and Yuanhang Chang for the
 imported sharp multiplicative large sieve; exact per-module commit
-provenance is recorded in \texttt{NOTICE} and
-\nolinkurl{lean/Conjectures/NegMoments/ATTRIBUTION.md}.
+provenance is recorded in \texttt{NOTICE} and in
+\nolinkurl{lean/Conjectures/NegMoments/}\allowbreak\nolinkurl{ATTRIBUTION.md}.
 
 \subsection{Finite arithmetic}
 Here are short independent calculations that can be repeated with the

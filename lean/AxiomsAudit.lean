@@ -296,7 +296,34 @@ set_option Elab.async false
 #print axioms MertensRH.thm1_5_liouville_all_classes_polylog_grh
 #print axioms MertensRH.thm1_5_subpolynomial_transition_grh
 
--- Harvested Conjectures.NegMoments.* (24 / 24)
+-- ReciprocalSums and ExtendedClosures
+#print axioms MertensRH.thm1_3_reciprocal_mertens_liouville_rh
+#print axioms MertensRH.thm1_2_exceptional_moduli_holder_grh
+#print axioms MertensRH.thm1_2_exceptional_moduli_count_grh
+#print axioms MertensRH.thm1_2_exceptional_moduli_mertens_grh
+#print axioms ReciprocalSums.envelope_growth
+#print axioms ReciprocalSums.kernel_integrable
+#print axioms ReciprocalSums.integral_at_one_eq_zero
+#print axioms ReciprocalSums.reciprocal_transfer
+#print axioms ReciprocalSums.zeta_inverse_limit
+#print axioms SingleModulusHybrid.q_div_primSet_le_odd_prime_product
+#print axioms ExceptionalModuliDensity.localTerm_bounds
+#print axioms ExceptionalModuliDensity.squarefreeWeight_nonneg
+#print axioms ExceptionalModuliDensity.divisor_expansion
+#print axioms ExceptionalModuliDensity.reciprocal_moment
+#print axioms ExceptionalModuliDensity.sum_log_prime_div
+#print axioms ExceptionalModuliDensity.shifted_product_le_zeta
+#print axioms ExceptionalModuliDensity.zeta_real_upper
+#print axioms ExceptionalModuliDensity.small_prime_product
+#print axioms ExceptionalModuliDensity.mertens_density
+#print axioms ExceptionalModuli.dyadic_mem
+#print axioms ExceptionalModuli.primitive_mass_le
+#print axioms ExceptionalModuli.exceptional_density_mass
+#print axioms ExceptionalModuli.holder_count
+#print axioms ExceptionalModuli.holder
+#print axioms ExceptionalModuli.mertens
+
+-- Conjectures.NegMoments targets
 #print axioms Conjectures.NegMoments.ApAllModuliGrhClosure
 #print axioms Conjectures.NegMoments.BdhSmoothShortRegrouping
 #print axioms Conjectures.NegMoments.BdhUncenteredVarianceClosure
@@ -306,6 +333,8 @@ set_option Elab.async false
 #print axioms Conjectures.NegMoments.DirichletGuinandWeilInequality
 #print axioms Conjectures.NegMoments.EulerDivisorWeightSqAndR
 #print axioms Conjectures.NegMoments.EulerMaclaurinZetaDisk
+#print axioms Conjectures.NegMoments.ExceptionalModuliDensity
+#print axioms Conjectures.NegMoments.ExceptionalModuliSharpCount
 #print axioms Conjectures.NegMoments.ExpsumUniformGrhClosure
 #print axioms Conjectures.NegMoments.FejerFourierHybridIdentity
 #print axioms Conjectures.NegMoments.HalvingTreeTiltedHoeffding

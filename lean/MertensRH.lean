@@ -28,6 +28,8 @@ import MertensRH.RightEdgeChord
 import MertensRH.UnconditionalDischarges
 import MertensRH.EndToEndClosures
 import MertensRH.APDischarges
+import MertensRH.ReciprocalSums
+import MertensRH.ExtendedClosures
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

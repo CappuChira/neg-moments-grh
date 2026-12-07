@@ -271,8 +271,10 @@ private lemma odd_prime_ratio_prod :
           field_simp [hden2.ne']
           ring
 
-private lemma q_div_primSet_le {q : ℕ} (hq : 3 ≤ q) (hprim : 0 < (primSet q).card) :
-    (q : ℝ) / ((primSet q).card : ℝ) ≤ 4 * (2 * (q.primeFactors.card : ℝ) + 1) := by
+lemma q_div_primSet_le_odd_prime_product {q : ℕ} (hq : 1 ≤ q)
+    (hprim : 0 < (primSet q).card) :
+    (q : ℝ) / ((primSet q).card : ℝ) ≤
+      4 * ∏ p ∈ q.primeFactors.erase 2, (1 + 2 / ((p : ℝ) - 2)) := by
   have hq0 : q ≠ 0 := by omega
   have hcard_pos : (0 : ℝ) < ((primSet q).card : ℝ) := by exact_mod_cast hprim
   rw [primSet_card_eq_phiStarAF (by omega : 1 ≤ q), phiStarAF_eq_prod hq0] at hcard_pos ⊢
@@ -379,6 +381,26 @@ private lemma q_div_primSet_le {q : ℕ} (hq : 3 ≤ q) (hprim : 0 < (primSet q)
             have : (3 : ℝ) ≤ p := by exact_mod_cast this
             exact div_nonneg (by linarith) (by linarith)
           linarith
+    _ = 4 * ∏ p ∈ q.primeFactors.erase 2, (1 + 2 / ((p : ℝ) - 2)) := by
+        congr 1
+        refine Finset.prod_congr rfl fun p hp ↦ ?_
+        have hp' := Finset.mem_erase.mp hp
+        have hge := (Nat.prime_of_mem_primeFactors hp'.2).two_le
+        have hp3 : (3 : ℝ) ≤ p := by exact_mod_cast (show 3 ≤ p by omega)
+        field_simp [show (p : ℝ) - 2 ≠ 0 by linarith] <;> ring
+
+private lemma q_div_primSet_le {q : ℕ} (hq : 3 ≤ q) (hprim : 0 < (primSet q).card) :
+    (q : ℝ) / ((primSet q).card : ℝ) ≤ 4 * (2 * (q.primeFactors.card : ℝ) + 1) := by
+  calc
+    _ ≤ 4 * ∏ p ∈ q.primeFactors.erase 2, (1 + 2 / ((p : ℝ) - 2)) :=
+      q_div_primSet_le_odd_prime_product (by omega) hprim
+    _ = 4 * ∏ p ∈ q.primeFactors.erase 2, ((p : ℝ) / ((p : ℝ) - 2)) := by
+        congr 1
+        refine Finset.prod_congr rfl fun p hp ↦ ?_
+        have hp' := Finset.mem_erase.mp hp
+        have hge := (Nat.prime_of_mem_primeFactors hp'.2).two_le
+        have hp3 : (3 : ℝ) ≤ p := by exact_mod_cast (show 3 ≤ p by omega)
+        field_simp [show (p : ℝ) - 2 ≠ 0 by linarith] <;> ring
     _ ≤ 4 * (2 * ((q.primeFactors.erase 2).card : ℝ) + 1) := by
         gcongr
         refine odd_prime_ratio_prod (q.primeFactors.erase 2).card (q.primeFactors.erase 2) rfl fun p hp => ?_

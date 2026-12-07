@@ -368,15 +368,15 @@ For a finer estimate suppose \(\log q\ge K E\), \(K\) a sufficiently
 large absolute constant. For \(l\ge\sqrt q\), the line
 \(\eta_l=2/\log q\) has \(\eta_l\log(lB)\ge1\).
 The first absolute moment of Theorem~\ref{thm:2} is then
-\(O(X^{1/4})\) on every signed dyadic block and at fixed bounded
+\(O((\log(2q))^{1/4})\) on every signed dyadic block and at fixed bounded
 height. These conductors give
-\(O(\sqrt{qx}\,X^{5/4}e^{2X/\log q})\).
+\(O(\sqrt{qx}\,X(\log(2q))^{1/4}e^{2X/\log q})\).
 For the other conductors the total normalized weight
-\(\sum_{l<\sqrt q,d}v_{d,l}\sqrt{l/q}\) is \(O(q^{-1/8+o(1)})\).
+\(\sum_{l<\sqrt q,d}v_{d,l}\sqrt{l/q}\) is \(O(q^{-1/4+o(1)})\).
 Indeed its summands contain
 \(d^{-1}\sqrt{l/h}\,\varphi^*(l)A_{q,l}/\varphi(h)\).
-For \(d\ge q^{1/4}\) the first factor is at most \(q^{-1/4}\),
-while for \(d<q^{1/4}\) we have \(\sqrt{l/h}\le q^{-1/8}\).
+Since \(h=q/d\), the first factor is
+\(\sqrt{l/(dq)}<q^{-1/4}\).
 Now use \(A_{q,l}\le\exp(C\sqrt{\log(2q)})\),
 \(\sum_{l\mid h}\varphi^*(l)=\varphi(h)\) and the divisor bound
 \(\sum_{d\mid q}1=q^{o(1)}\). At \(\eta_c\) this saving absorbs
@@ -444,10 +444,11 @@ The extra log numerator for \(\lambda\) is \(O(\log X)\).
 For \(l=1\) the pole terms at \(|t|\ge10\) are \(O(1+\sqrt X\log X)\), while
 at smaller heights use compact local factorization as above.
 Thus \(|F_g|\le x^{1/50}\) on these blocks for all large \(x\).
-Their total length for each \(l\) is \(O(x^{1/100})\),
-\(\sqrt l\ll x^{1/200}\) and \(|K_\omega|\ll1\).
+Their total length for each \(l\) is \(O(x^{1/100}/l)\), including the
+bounded-height part whenever \(l<x^{1/100}\). In particular this
+length times \(\sqrt l\) is \(O(x^{1/100})\), and \(|K_\omega|\ll1\).
 Since \(\sum v_{d,l}=x^{o(1)}\), their contribution is
-\(O(x^{1/2+1/50+1/200+1/100+o(1)})=o(x^{3/4})\).
+\(O(x^{1/2+1/50+1/100+o(1)})=o(x^{3/4})\).
 
 Together with \eqref{eq:prefix-big}, this is the asserted bound for
 \(a/q+\beta\), since \(|\omega|=2\pi z|\beta|\).
@@ -565,7 +566,11 @@ Above \(z_2^3\) the last term of \eqref{eq:interval-kernel} and
 \(\Omega\ll x\) give a convergent tail
 \(O(\eta^{-1/4}x^2/z_2^3)\).
 Bounded heights cost \(O(\eta^{-1/4})\), including the entire
-remaining stationary range if \(\Omega=O(1)\).
+remaining stationary range if \(\Omega=O(1)\). The threshold for
+bounded \(\Omega\) may be any sufficiently large constant. The
+fixed-height part of Lemma~\ref{lem:budgetmoment} applies to both
+\(F_\mu\) and \(F_\lambda\) there for large \(l\). With
+\(\log(lB)\ge\kappa X\) and bounded \(B\), this holds for large \(x\).
 
 It remains to integrate on the stationary half-axis with
 \(\Omega/4\le|t|\le2\Omega\), \(B=\Omega\gg1\) and
@@ -576,8 +581,9 @@ It remains to integrate on the stationary half-axis with
 \end{equation}
 Since \(U/B=10^\tau(lB)^{\tau-1}=o_\tau(1)\), windows of length
 \(b_{\min}\le B/100\) are available (enlarge the fixed threshold
-for bounded \(B\) if needed). Cover the part at distance \(\le W_0\)
-from \(I_0\) by consecutive grid intervals of length \(b_{\min}\),
+for bounded \(B\) to at least \(100\) if needed). Cover the part of
+the stationary shell at distance \(\le W_0\) from \(I_0\) by
+consecutive grid intervals of length \(b_{\min}\),
 allowing one extra interval at each end. Their total length is
 \(O(W_0)\), since \(b_0,b_{\min}\le W_0\). Endpoints stay
 at absolute heights between \(B/5\) and \(3B\). Each admits the

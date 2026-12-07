@@ -1,13 +1,13 @@
 {
   "status": "PASS",
-  "mertensrh_file_count": 52,
-  "mertensrh_theorem_count": 239,
-  "mertensrh_max_file_lines": 338,
-  "conjectures_file_count": 27,
-  "conjectures_neg_moments_targets": 24,
-  "conjectures_total_lines": 78261,
-  "total_lean_file_count": 79,
-  "total_audited_theorems": 263,
+  "mertensrh_file_count": 54,
+  "mertensrh_theorem_count": 243,
+  "mertensrh_max_file_lines": 352,
+  "conjectures_file_count": 29,
+  "conjectures_neg_moments_targets": 26,
+  "conjectures_total_lines": 79001,
+  "total_lean_file_count": 83,
+  "total_audited_theorems": 290,
   "errors": 0,
   "mertensrh_warnings": 0,
   "forbidden_source_patterns": "none",
@@ -1211,6 +1211,26 @@
       "Classical.choice",
       "Quot.sound",
       "propext"
+    ],
+    "thm1_3_reciprocal_mertens_liouville_rh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "thm1_2_exceptional_moduli_holder_grh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "thm1_2_exceptional_moduli_count_grh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "thm1_2_exceptional_moduli_mertens_grh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
     ]
   },
   "axioms_by_conjectures_target": {
@@ -1255,6 +1275,16 @@
       "propext"
     ],
     "EulerMaclaurinZetaDisk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExceptionalModuliDensity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExceptionalModuliSharpCount": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -1335,6 +1365,113 @@
       "propext"
     ]
   },
+  "axioms_by_helper": {
+    "ReciprocalSums.envelope_growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ReciprocalSums.kernel_integrable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ReciprocalSums.integral_at_one_eq_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ReciprocalSums.reciprocal_transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ReciprocalSums.zeta_inverse_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SingleModulusHybrid.q_div_primSet_le_odd_prime_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExceptionalModuliDensity.localTerm_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExceptionalModuliDensity.squarefreeWeight_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExceptionalModuliDensity.divisor_expansion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExceptionalModuliDensity.reciprocal_moment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExceptionalModuliDensity.sum_log_prime_div": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExceptionalModuliDensity.shifted_product_le_zeta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExceptionalModuliDensity.zeta_real_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExceptionalModuliDensity.small_prime_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExceptionalModuliDensity.mertens_density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExceptionalModuli.dyadic_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExceptionalModuli.primitive_mass_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExceptionalModuli.exceptional_density_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExceptionalModuli.holder_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExceptionalModuli.holder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExceptionalModuli.mertens": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
   "core_line_counts": {
     "MertensRH/APAllClasses.lean": 188,
     "MertensRH/APArithmetic.lean": 53,
@@ -1348,21 +1485,22 @@
     "MertensRH/BlockEnvelopeOptimality.lean": 54,
     "MertensRH/ContourBalance.lean": 102,
     "MertensRH/ContourGeometry.lean": 121,
-    "MertensRH/CurveNonvacuity.lean": 43,
     "MertensRH/CurvedContourCeiling.lean": 87,
     "MertensRH/CurvedEnvelope.lean": 168,
     "MertensRH/CurvedEnvelopeParameters.lean": 107,
+    "MertensRH/CurveNonvacuity.lean": 43,
     "MertensRH/DynamicBlocks.lean": 231,
     "MertensRH/EndToEndClosures.lean": 182,
     "MertensRH/EulerConductorAlgebra.lean": 162,
     "MertensRH/EulerDivisorWeight.lean": 47,
     "MertensRH/EulerSmallPrimes.lean": 92,
     "MertensRH/EulerTail.lean": 122,
+    "MertensRH/ExtendedClosures.lean": 44,
     "MertensRH/FiniteModels.lean": 79,
     "MertensRH/GramOperator.lean": 56,
     "MertensRH/GramRows.lean": 100,
-    "MertensRH/HFunction.lean": 73,
     "MertensRH/HankelTruncation.lean": 53,
+    "MertensRH/HFunction.lean": 73,
     "MertensRH/HybridDensityArithmetic.lean": 219,
     "MertensRH/HybridDensityThreshold.lean": 166,
     "MertensRH/HybridFejerKernel.lean": 168,
@@ -1376,6 +1514,7 @@
     "MertensRH/MomentPointwise.lean": 95,
     "MertensRH/Nonvacuity.lean": 107,
     "MertensRH/PerronAssembly.lean": 100,
+    "MertensRH/ReciprocalSums.lean": 331,
     "MertensRH/ResidueRows.lean": 80,
     "MertensRH/RightEdgeAsymptotics.lean": 132,
     "MertensRH/RightEdgeChord.lean": 74,
@@ -1386,8 +1525,8 @@
     "MertensRH/StartingPoint.lean": 45,
     "MertensRH/TailBounds.lean": 76,
     "MertensRH/UnconditionalDischarges.lean": 211,
-    "MertensRH.lean": 37,
-    "AxiomsAudit.lean": 323
+    "MertensRH.lean": 39,
+    "AxiomsAudit.lean": 352
   },
   "conjecture_line_counts": {
     "Conjectures/Goldbach/RoughFifthMass.lean": 657,
@@ -1402,6 +1541,8 @@
     "Conjectures/NegMoments/DirichletGuinandWeilInequality.lean": 4943,
     "Conjectures/NegMoments/EulerDivisorWeightSqAndR.lean": 887,
     "Conjectures/NegMoments/EulerMaclaurinZetaDisk.lean": 254,
+    "Conjectures/NegMoments/ExceptionalModuliDensity.lean": 462,
+    "Conjectures/NegMoments/ExceptionalModuliSharpCount.lean": 256,
     "Conjectures/NegMoments/ExpsumUniformGrhClosure.lean": 7721,
     "Conjectures/NegMoments/FejerFourierHybridIdentity.lean": 233,
     "Conjectures/NegMoments/HalvingTreeTiltedHoeffding.lean": 613,
@@ -1411,7 +1552,7 @@
     "Conjectures/NegMoments/PrimitiveCharGramIdentity.lean": 189,
     "Conjectures/NegMoments/RationalArcTwistedWeight.lean": 1260,
     "Conjectures/NegMoments/ShortWindowStoppingAlgebra.lean": 308,
-    "Conjectures/NegMoments/SingleModulusHybridMoment.lean": 8650,
+    "Conjectures/NegMoments/SingleModulusHybridMoment.lean": 8672,
     "Conjectures/NegMoments/TruncatedPerronMobiusR.lean": 2196,
     "Conjectures/NegMoments/ZetaGuinandWeilInequality.lean": 4027,
     "Conjectures/NegMoments/ZetaHadamardVerticalDeriv.lean": 9834,

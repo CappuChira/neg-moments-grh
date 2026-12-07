@@ -713,13 +713,37 @@ On nonempty moduli
 \[
  q/\varphi^*(q)\le4\prod_{p\mid q,\,p>2}(1+2/(p-2)).
 \]
-On expanding over squarefree divisors, summing first over their
-multiples, one gets $\sum_{q\le Q,\,\varphi^*(q)>0}q/\varphi^*(q)
-\ll Q\prod_{p>2}(1+2/(p(p-2)))\ll Q$. Cauchy's inequality gives
-$|\mathcal B|^2\le(\sum_{\mathcal B}\varphi^*(q)/q)
-(\sum_{\mathcal B}q/\varphi^*(q))\ll Q^2/b$. The exceptional
-set may depend on the chosen pair. In particular $b=b(Q)\to\infty$
-leaves $o(Q)$ exceptional nonempty moduli. For the single-modulus
+For each fixed positive integer $m$, set
+$a_m(p)=(1+2/(p-2))^m-1$ for $p>2$ and extend it multiplicatively
+to odd squarefree integers, with $a_m(1)=1$. The local bound gives
+\[
+ \sum_{\substack{q\le Q\\\varphi^*(q)>0}}
+       (q/\varphi^*(q))^m
+ \le 4^m Q\prod_{p>2}(1+a_m(p)/p)\ll_m Q.
+\]
+Indeed, expanding over odd squarefree divisors $d$ and summing over
+their multiples costs at most $Q/d$, and $a_m(p)=O_m(1/p)$
+makes the product converge. Since $q>Q/2$ on $\mathcal B$,
+Markov's bound gives $\sum_{\mathcal B}\varphi^*(q)/q\ll Q/b$.
+H\"older's inequality with exponents $(m+1)/m$ and $m+1$ gives
+\[
+ |\mathcal B|
+ \le\Big(\sum_{q\in\mathcal B}\varphi^*(q)/q\Big)^{m/(m+1)}
+      \Big(\sum_{q\in\mathcal B}(q/\varphi^*(q))^m\Big)^{1/(m+1)}
+ \ll_m Qb^{-m/(m+1)} .
+\]
+For a second estimate, put $Y=\log(3Q)$. For odd primes
+$\log(1+2/(p-2))=2/p+O(p^{-2})$. The reciprocal-prime estimate
+used in Lemma~\ref{lem:budgetmoment} shows that the product of these
+factors over $p\le Y$ is $O((\log Y)^2)$. For the primes $p\mid q$
+with $p>Y$, the sum of $1/p$ is at most
+$\log q/(Y\log Y)$, since $\prod_{p\mid q}p\le q$. Their product
+is therefore bounded uniformly. This proves
+$q/\varphi^*(q)\ll(\log\log(3Q))^2$ for the nonempty moduli and hence
+$|\mathcal B|\ll (Q/b)(\log\log(3Q))^2$.
+The exceptional set may depend on the chosen pair. In particular
+$b=b(Q)\to\infty$ leaves $o(Q)$ exceptional nonempty moduli.
+For the single-modulus
 assertions take any fixed $\vartheta=\theta\le D_b/D$ in
 Lemmas~\ref{lem:budgetmoment} and~\ref{lem:singleline}.
 Conjugating $Z(n)$ and permuting $\chi$ with $\bar\chi$ gives the same

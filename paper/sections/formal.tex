@@ -3,15 +3,15 @@
 \subsection{Scope of the formal verification}
 The companion Lean~4 development uses Lean~4 v4.36.0 and Mathlib revision
 \texttt{fc4f59e5}. The reproducible build and kernel-dependency audit
-(\nolinkurl{lean/scripts/verify.sh}) compiles 79~Lean files in one unified
-environment: 52~core modules under \texttt{MertensRH} and
-\texttt{AxiomsAudit} (maximum file length 338~lines, zero errors, zero
-warnings, 239~exported theorems) together with 24~end-to-end analytic
+(\nolinkurl{lean/scripts/verify.sh}) compiles 84~Lean files in one unified
+environment: 53~core modules under \texttt{MertensRH} and
+\texttt{AxiomsAudit} (maximum file length 354~lines, zero errors, zero
+warnings, 246~exported theorems) together with 28~end-to-end analytic
 proof modules under \nolinkurl{Conjectures.NegMoments} and 3~transitive
 multiplicative large-sieve support modules under
-\nolinkurl{Conjectures.Goldbach} (78,261~lines total). Every single one of
-the 263~audited declarations (all 239~theorems of \texttt{MertensRH} and
-all 24~target theorems of \nolinkurl{Conjectures.NegMoments}) contains
+\nolinkurl{Conjectures.Goldbach} (89,276~lines total). Every single one of
+the 274~audited declarations (all 246~theorems of \texttt{MertensRH} and
+all 28~target theorems of \nolinkurl{Conjectures.NegMoments}) contains
 zero \texttt{sorry}, \texttt{admit}, \nolinkurl{native_decide}, or custom
 axioms, and depends strictly on the three standard Lean axioms
 \texttt{propext}, \nolinkurl{Classical.choice}, and \nolinkurl{Quot.sound}.
@@ -33,8 +33,9 @@ interfaces (\texttt{AP\-Character\-Perron\-Inputs},
 
 Table~\ref{tab:formal} maps the main theorems of the paper to their
 interface-free end-to-end declarations in \texttt{MertensRH} (re-exported
-from \texttt{EndToEndClosures}, \texttt{APDischarges}, and
-\texttt{CurvedContourCeiling}), where \texttt{DirichletGRH} asserts that
+from \texttt{EndToEndClosures}, \texttt{Theorem17Closures},
+\texttt{APDischarges}, and \texttt{CurvedContourCeiling}), where
+\texttt{DirichletGRH} asserts that
 every nontrivial zero in $0<\Re s<1$ of
 \nolinkurl{DirichletCharacter.LFunction} lies on $\Re s=1/2$, and
 \texttt{RH} denotes Mathlib's \texttt{RiemannHypothesis}.
@@ -71,6 +72,20 @@ Thm~\ref{thm:6} & GRH & \texttt{thm1\_6\_bdh\_uncentered\_variance\_grh} &
   Sharp variance $V_g(x;x^\delta)$, $0<\delta<\tfrac12$ \\
 Thm~\ref{thm:7} & GRH & \texttt{thm1\_7\_expsum\_uniform\_grh} &
   $\sup_{\alpha\in\mathbb R}|T_g(x,\alpha)|\ll x^{3/4}X^{3/4}$ \\
+Thm~\ref{thm:7} & GRH & \texttt{thm1\_7\_expsum\_rational\_grh} &
+  Rational $T_g(x,a/q)$, factor $X(\log 2q)^{1/4}$ \\
+Thm~\ref{thm:7} & GRH & \texttt{thm1\_7\_expsum\_rational\_grh\_five\_fourths} &
+  Rational $T_g(x,a/q)$, factor $X^{5/4}$ \\
+Thm~\ref{thm:7} & GRH & \texttt{thm1\_7\_expsum\_major\_arc\_grh} &
+  Major arc $a/q+\beta$, error $x^{1/2+3/100+\varepsilon}$ \\
+Thm~\ref{thm:7} & GRH & \texttt{thm1\_7\_expsum\_major\_arc\_grh\_seven\_200} &
+  Major arc $a/q+\beta$, error $x^{1/2+7/200+\varepsilon}$ \\
+Thm~\ref{thm:7} & GRH & \texttt{thm1\_7\_expsum\_short\_interval\_fixed\_phi\_grh} &
+  Short interval $y=x^\varphi$, $\tfrac12<\varphi<1$ \\
+Thm~\ref{thm:7} & GRH & \texttt{thm1\_7\_expsum\_short\_interval\_uniform\_grh} &
+  Short interval, uniform $\sqrt x\le y\le x$ \\
+Thm~\ref{thm:7} & GRH & \texttt{thm1\_7\_expsum\_short\_interval\_littleO\_grh} &
+  Uniform $o(y)$, $y\ge\sqrt x e^{A\sqrt X/\log X}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -93,35 +108,49 @@ short-window stopping algebra (\texttt{Short\-Window\-Stopping\-Algebra}),
 BDH regrouping (\texttt{Bdh\-Smooth\-Short\-Regrouping}), conjugated
 imprimitive Gauss sums and GCD stratification
 (\texttt{Imprimitive\-Gauss\-Gcd\-Split}), rational-arc twisted weights
-(\texttt{Rational\-Arc\-Twisted\-Weight}), and the oscillatory Mellin
-kernel decay sum (\texttt{Oscillatory\-Mellin\-Kernel\-Decay}).
+(\texttt{Rational\-Arc\-Twisted\-Weight}), the oscillatory Mellin
+kernel decay sum (\texttt{Oscillatory\-Mellin\-Kernel\-Decay}),
+supercritical single-modulus and coarse single-line negative moments
+(\texttt{Supercritical\-Single\-Modulus\-Moment}), and the short-interval
+smoothed Mellin kernel and contour shift
+(\texttt{Short\-Interval\-Mellin\-Kernel}).
 
-To state the boundary of machine verification cleanly, the following
-auxiliary extensions of Theorems~\ref{thm:1}--\ref{thm:7} remain proved
-classically in Sections~\ref{sec:analytic}--\ref{sec:exponential} and are
-not yet wired to top-level Lean closures: the short-window ($0<\theta<1$)
-and left-of-micro-line ($0<k<1/2$, $\eta\le 1/\log T$) clauses of
-Theorem~\ref{thm:1}; the arbitrary-$t$ polynomial bound, the $O(Q/\sqrt b)$
-exceptional-modulus count, and the supercritical ($r>\theta$) or
-single-line exponential clauses of Theorem~\ref{thm:2}; the
+To state the boundary of machine verification cleanly, every clause of
+Theorem~\ref{thm:7} (uniform, reduced rational, major-arc, and
+short-interval) is now formally closed end-to-end in \texttt{MertensRH},
+while the following auxiliary extensions of Theorems~\ref{thm:1}--\ref{thm:6}
+remain proved classically in Sections~\ref{sec:analytic}--\ref{sec:variance}
+and are not yet wired to top-level \texttt{MertensRH} closures: the
+short-window ($0<\theta<1$) and left-of-micro-line ($0<k<1/2$,
+$\eta\le 1/\log T$) clauses of Theorem~\ref{thm:1}; the arbitrary-$t$
+polynomial bound, the $O(Q/\sqrt b)$ exceptional-modulus count, and the
+top-level \texttt{MertensRH} wiring of the supercritical ($r>\theta$) and
+single-line exponential clauses of Theorem~\ref{thm:2} (proved under
+\nolinkurl{Conjectures.NegMoments.SupercriticalSingleModulusMoment}); the
 reciprocal-weighted sums $\sum_{n\le x}g(n)/n$ and nonintegral $\mu_r$ /
 $f_{r,k}$ Hankel-slit expansions of Theorems~\ref{thm:3} and~\ref{thm:5};
-the sharp $L^p(\mathcal F(Q))$ character norm and smooth-cutoff variance
-$V_{g,w}$ of Theorem~\ref{thm:6}; and the rational-arc and short-interval
-exponential-sum bounds of Theorem~\ref{thm:7}.
+and the sharp $L^p(\mathcal F(Q))$ character norm and smooth-cutoff
+variance $V_{g,w}$ of Theorem~\ref{thm:6}.
 
 \subsection{Provenance and acknowledgments}
-The 24~modules in \nolinkurl{Conjectures.NegMoments} and their 3~large-sieve
+The initial 24~modules in \nolinkurl{Conjectures.NegMoments} and their 3~large-sieve
 support modules in \nolinkurl{Conjectures.Goldbach} were contributed under
 the Apache License~2.0 through the Open Conjecture Platform
 (\nolinkurl{CGandGameEngineLearner/goldbach-proofs}). We gratefully
 acknowledge the community contributors \texttt{caciniep}, \texttt{haor},
 \texttt{huige233}, \texttt{laoshucike}, \texttt{maris205}, and
-\texttt{taco2815} for the \texttt{NegMoments} formalizations, as well as
+\texttt{taco2815} for the initial \texttt{NegMoments} formalizations, as well as
 \texttt{SaladDay}, \texttt{subfish-zhou}, and Yuanhang Chang for the
 imported sharp multiplicative large sieve; exact per-module commit
 provenance is recorded in \texttt{NOTICE} and
-\nolinkurl{lean/Conjectures/NegMoments/ATTRIBUTION.md}.
+\nolinkurl{lean/Conjectures/NegMoments/ATTRIBUTION.md}. The four
+additional Theorem~\ref{thm:7} engine and closure modules
+(\texttt{Supercritical\allowbreak Single\allowbreak Modulus\allowbreak Moment},
+\texttt{Short\allowbreak Interval\allowbreak Mellin\allowbreak Kernel},
+\texttt{Expsum\allowbreak Rational\allowbreak And\allowbreak Arc\allowbreak Closure}, and
+\texttt{Expsum\allowbreak Short\allowbreak Interval\allowbreak Grh\allowbreak Closure}) together with
+\texttt{Theorem17Closures} in \texttt{MertensRH} were contributed by
+\texttt{nap}.
 
 \subsection{Finite arithmetic}
 Here are short independent calculations that can be repeated with the

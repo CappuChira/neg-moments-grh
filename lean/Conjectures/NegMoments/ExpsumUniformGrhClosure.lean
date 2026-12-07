@@ -5703,9 +5703,9 @@ private lemma small_block_pointwise_zeta
       0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2)
     (flag : Bool) :
     ∃ x0 : ℝ, Real.exp 2 ≤ x0 ∧
-      ∀ (x : ℝ), x0 ≤ x →
+      ∀ (x η : ℝ), x0 ≤ x →
         let X : ℝ := Real.log x
-        let η : ℝ := 100 / X
+        1 / X ≤ η → η ≤ 1 / 4 →
         ∀ (t : ℝ), 2 + |t| ≤ 4 * x ^ (1 / 100 : ℝ) →
           ‖ApAllModuli.Fg flag (1 : DirichletCharacter ℂ 1) (SingleModulusHybrid.lineS η t)‖ ≤
             x ^ (3 / 100 : ℝ) := by
@@ -5719,7 +5719,7 @@ private lemma small_block_pointwise_zeta
   have hX0_ge_e20 : Real.exp 20 ≤ X0 := le_max_left ..
   have hX0_ge2 : (2 : ℝ) ≤ X0 := le_trans (by linarith [Real.add_one_le_exp (20 : ℝ)]) hX0_ge_e20
   refine ⟨Real.exp X0, Real.exp_le_exp.mpr hX0_ge2, ?_⟩
-  intro x hx X η t hlt_bd
+  intro x η hx X hη_lo hη_hi t hlt_bd
   have hx_pos : 0 < x := lt_of_lt_of_le (Real.exp_pos X0) hx
   have hX_ge : X0 ≤ X := by
     dsimp [X]
@@ -5738,12 +5738,14 @@ private lemma small_block_pointwise_zeta
   have hlogX_ge20 : (20 : ℝ) ≤ Real.log X := by
     have := Real.log_le_log (Real.exp_pos 20) hX_e20
     rwa [Real.log_exp] at this
-  have hη0 : 0 < η := div_pos (by norm_num) hX0_pos
-  have hη_hi : η ≤ 1 / 4 := by
-    dsimp [η]; rw [div_le_iff₀ hX0_pos]; linarith only [hX_ge_4000]
+  have hη0 : 0 < η := lt_of_lt_of_le (div_pos zero_lt_one hX0_pos) hη_lo
   have hfac_le_X : 1 + 1 / (2 * η) ≤ X := by
-    have heq : 1 / (2 * η) = X / 200 := by dsimp [η]; field_simp [hX0_pos.ne']; ring
-    rw [heq]; linarith only [hX_ge_4000]
+    have hinv_le : 1 / (2 * η) ≤ X / 2 := by
+      rw [div_le_div_iff₀ (by positivity) (by norm_num)]
+      have h1 := mul_le_mul_of_nonneg_left hη_lo hX0_pos.le
+      rw [mul_one_div_cancel hX0_pos.ne'] at h1
+      linarith only [h1]
+    linarith only [hinv_le, hX_ge_4000]
   have hFg_fac := CoarseBounds.norm_Fg_le_factor_mul_inv flag (1 : DirichletCharacter ℂ 1) hη0 t
   have hsqrtX_ge_GW : 5000 * (C_z + 1) ≤ Real.sqrt X := by
     have h1 := Real.sqrt_le_sqrt hX_ge_GW
@@ -5772,11 +5774,11 @@ private lemma small_block_pointwise_zeta
     rw [hL_eq] at hFg_fac
     have hinv_le : ‖(riemannZeta (SingleModulusHybrid.lineS η t))⁻¹‖ ≤ C_comp * X ^ k_comp := by
       refine hc.trans ?_
-      have heq : C_comp / η ^ k_comp = C_comp * (X / 100) ^ k_comp := by
-        dsimp [η]; rw [div_eq_mul_inv, ← inv_pow, inv_div]
-      rw [heq]
-      refine mul_le_mul_of_nonneg_left
-        (pow_le_pow_left₀ (by positivity) (by linarith only [hX0_pos] : X / 100 ≤ X) k_comp) hC_comp.le
+      rw [div_eq_mul_inv, ← inv_pow]
+      have hηinv : η⁻¹ ≤ X := by
+        have := inv_anti₀ (div_pos zero_lt_one hX0_pos) hη_lo
+        rwa [one_div, inv_inv] at this
+      exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hηinv k_comp) hC_comp.le
     have hprod : ‖ApAllModuli.Fg flag (1 : DirichletCharacter ℂ 1) (SingleModulusHybrid.lineS η t)‖ ≤
         C_comp * X ^ (k_comp + 1) := by
       calc ‖ApAllModuli.Fg flag (1 : DirichletCharacter ℂ 1) (SingleModulusHybrid.lineS η t)‖
@@ -5814,11 +5816,8 @@ private lemma small_block_pointwise_zeta
     set H1 : ℝ := SingleLineWeight.H (η * h)
     have hH1_pos : 0 < H1 := MertensRH.H_pos (mul_pos hη0 hh0)
     have hηh_ge : 1 / X ≤ η * h := by
-      dsimp [η, h]
-      have h1 : (1 : ℝ) ≤ 50 * Real.log X := by linarith only [hlogX_ge20]
-      have heq : 100 / X * (Real.log X / 2) = (50 * Real.log X) / X := by ring
-      rw [heq]
-      exact div_le_div_of_nonneg_right h1 hX0_pos.le
+      have hh1 : (1 : ℝ) ≤ h := by linarith only [hh_ge10]
+      exact hη_lo.trans (le_mul_of_one_le_right hη0.le hh1)
     have hH1_le : H1 ≤ (11 / 10 : ℝ) * Real.log X := by
       have h1 : H1 ≤ Real.log (1 + (η * h)⁻¹) := SingleModulusHybrid.HLoss_le_log_one_add_inv (mul_pos hη0 hh0)
       have hinv : (η * h)⁻¹ ≤ X := by
@@ -5951,9 +5950,9 @@ private lemma small_block_pointwise_dir
       0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2)
     (flag : Bool) :
     ∃ x0 : ℝ, Real.exp 2 ≤ x0 ∧
-      ∀ (x : ℝ), x0 ≤ x →
+      ∀ (x η : ℝ), x0 ≤ x →
         let X : ℝ := Real.log x
-        let η : ℝ := 100 / X
+        1 / X ≤ η → η ≤ 1 / 4 →
         ∀ (l : ℕ) [NeZero l] (χ : DirichletCharacter ℂ l) (t : ℝ),
           3 ≤ l → χ.IsPrimitive →
           (l : ℝ) * (2 + |t|) ≤ 4 * x ^ (1 / 100 : ℝ) →
@@ -5963,7 +5962,7 @@ private lemma small_block_pointwise_dir
   have hX0_ge_e20 : Real.exp 20 ≤ X0 := le_max_left ..
   have hX0_ge2 : (2 : ℝ) ≤ X0 := le_trans (by linarith [Real.add_one_le_exp (20 : ℝ)]) hX0_ge_e20
   refine ⟨Real.exp X0, Real.exp_le_exp.mpr hX0_ge2, ?_⟩
-  intro x hx X η l _ χ t hl3 hprim hlt_bd
+  intro x η hx X hη_lo hη_hi l _ χ t hl3 hprim hlt_bd
   have hx_pos : 0 < x := lt_of_lt_of_le (Real.exp_pos X0) hx
   have hX_ge : X0 ≤ X := by
     dsimp [X]
@@ -5980,12 +5979,14 @@ private lemma small_block_pointwise_dir
   have hlogX_ge20 : (20 : ℝ) ≤ Real.log X := by
     have := Real.log_le_log (Real.exp_pos 20) hX_e20
     rwa [Real.log_exp] at this
-  have hη0 : 0 < η := div_pos (by norm_num) hX0_pos
-  have hη_hi : η ≤ 1 / 4 := by
-    dsimp [η]; rw [div_le_iff₀ hX0_pos]; linarith only [hX_ge_4000]
+  have hη0 : 0 < η := lt_of_lt_of_le (div_pos zero_lt_one hX0_pos) hη_lo
   have hfac_le_X : 1 + 1 / (2 * η) ≤ X := by
-    have heq : 1 / (2 * η) = X / 200 := by dsimp [η]; field_simp [hX0_pos.ne']; ring
-    rw [heq]; linarith only [hX_ge_4000]
+    have hinv_le : 1 / (2 * η) ≤ X / 2 := by
+      rw [div_le_div_iff₀ (by positivity) (by norm_num)]
+      have h1 := mul_le_mul_of_nonneg_left hη_lo hX0_pos.le
+      rw [mul_one_div_cancel hX0_pos.ne'] at h1
+      linarith only [h1]
+    linarith only [hinv_le, hX_ge_4000]
   have hFg_fac := CoarseBounds.norm_Fg_le_factor_mul_inv flag χ hη0 t
   have hsqrtX_ge_GW : 5000 * (C_dir + 1) ≤ Real.sqrt X := by
     have h1 := Real.sqrt_le_sqrt hX_ge_GW
@@ -6012,11 +6013,8 @@ private lemma small_block_pointwise_dir
   set H1 : ℝ := SingleLineWeight.H (η * h)
   have hH1_pos : 0 < H1 := MertensRH.H_pos (mul_pos hη0 hh0)
   have hηh_ge : 1 / X ≤ η * h := by
-    dsimp [η, h]
-    have h1 : (1 : ℝ) ≤ 50 * Real.log X := by linarith only [hlogX_ge20]
-    have heq : 100 / X * (Real.log X / 2) = (50 * Real.log X) / X := by ring
-    rw [heq]
-    exact div_le_div_of_nonneg_right h1 hX0_pos.le
+    have hh1 : (1 : ℝ) ≤ h := by linarith only [hh_ge10]
+    exact hη_lo.trans (le_mul_of_one_le_right hη0.le hh1)
   have hH1_le : H1 ≤ (11 / 10 : ℝ) * Real.log X := by
     have h1 : H1 ≤ Real.log (1 + (η * h)⁻¹) := SingleModulusHybrid.HLoss_le_log_one_add_inv (mul_pos hη0 hh0)
     have hinv : (η * h)⁻¹ ≤ X := by
@@ -6108,6 +6106,38 @@ private lemma small_block_pointwise_dir
     _ ≤ Real.exp ((3 / 100 : ℝ) * X) := Real.exp_le_exp.mpr (by linarith only [hlogX_small, hX0_pos])
     _ = x ^ (3 / 100 : ℝ) := hxp_eq.symm
 
+lemma small_block_pointwise_any_eta
+    (hGRH : ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
+      0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2)
+    (flag : Bool) :
+    ∃ x0 : ℝ, Real.exp 2 ≤ x0 ∧
+      ∀ (x η : ℝ), x0 ≤ x →
+        let X : ℝ := Real.log x
+        1 / X ≤ η → η ≤ 1 / 4 →
+        ∀ (l : ℕ) [NeZero l] (χ : DirichletCharacter ℂ l) (t : ℝ),
+          χ ∈ ApAllModuli.primSet l →
+          (l : ℝ) * (2 + |t|) ≤ 4 * x ^ (1 / 100 : ℝ) →
+          ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS η t)‖ ≤ x ^ (3 / 100 : ℝ) := by
+  obtain ⟨x0_z, hx0_z, hz⟩ := small_block_pointwise_zeta hGRH flag
+  obtain ⟨x0_d, hx0_d, hd⟩ := small_block_pointwise_dir hGRH flag
+  refine ⟨max x0_z x0_d, hx0_z.trans (le_max_left ..), ?_⟩
+  intro x η hx X hη_lo hη_hi l _ χ t hχ_mem hlt_bd
+  have hl_ne0 : l ≠ 0 := NeZero.ne l
+  by_cases hl2 : l = 2
+  · subst hl2
+    rw [primSet_two_empty] at hχ_mem
+    exact absurd hχ_mem (Finset.notMem_empty _)
+  by_cases hl1 : l = 1
+  · subst hl1
+    have hχ1 : χ = 1 := by ext a; rw [Subsingleton.elim a 1]; simp
+    subst hχ1
+    exact hz x η ((le_max_left ..).trans hx) hη_lo hη_hi t (by simpa using hlt_bd)
+  · have hl3 : 3 ≤ l := by omega
+    have hprim : χ.IsPrimitive := by
+      classical
+      exact (Finset.mem_filter.mp hχ_mem).2
+    exact hd x η ((le_max_right ..).trans hx) hη_lo hη_hi l χ t hl3 hprim hlt_bd
+
 lemma small_block_pointwise
     (hGRH : ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
       0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2)
@@ -6120,25 +6150,16 @@ lemma small_block_pointwise
           χ ∈ ApAllModuli.primSet l →
           (l : ℝ) * (2 + |t|) ≤ 4 * x ^ (1 / 100 : ℝ) →
           ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS η t)‖ ≤ x ^ (3 / 100 : ℝ) := by
-  obtain ⟨x0_z, hx0_z, hz⟩ := small_block_pointwise_zeta hGRH flag
-  obtain ⟨x0_d, hx0_d, hd⟩ := small_block_pointwise_dir hGRH flag
-  refine ⟨max x0_z x0_d, hx0_z.trans (le_max_left ..), ?_⟩
-  intro x hx X η l _ χ t hχ_mem hlt_bd
-  have hl_ne0 : l ≠ 0 := NeZero.ne l
-  by_cases hl2 : l = 2
-  · subst hl2
-    rw [primSet_two_empty] at hχ_mem
-    exact absurd hχ_mem (Finset.notMem_empty _)
-  by_cases hl1 : l = 1
-  · subst hl1
-    have hχ1 : χ = 1 := by ext a; rw [Subsingleton.elim a 1]; simp
-    subst hχ1
-    exact hz x ((le_max_left ..).trans hx) t (by simpa using hlt_bd)
-  · have hl3 : 3 ≤ l := by omega
-    have hprim : χ.IsPrimitive := by
-      classical
-      exact (Finset.mem_filter.mp hχ_mem).2
-    exact hd x ((le_max_right ..).trans hx) l χ t hl3 hprim hlt_bd
+  obtain ⟨x0, hx0, h⟩ := small_block_pointwise_any_eta hGRH flag
+  refine ⟨max x0 (Real.exp 400), hx0.trans (le_max_left ..), ?_⟩
+  intro x hx X η l _ χ t hχ hlt
+  have hX400 : (400 : ℝ) ≤ X := by
+    have := Real.log_le_log (Real.exp_pos 400) ((le_max_right ..).trans hx)
+    rwa [Real.log_exp] at this
+  have hX0 : 0 < X := by linarith only [hX400]
+  have hη_lo : 1 / X ≤ η := div_le_div_of_nonneg_right (by norm_num) hX0.le
+  have hη_hi : η ≤ 1 / 4 := by dsimp [η]; rw [div_le_iff₀ hX0]; linarith only [hX400]
+  exact h x η ((le_max_left ..).trans hx) hη_lo hη_hi l χ t hχ hlt
 
 end SmallBlockPointwise
 
@@ -6150,7 +6171,7 @@ namespace ExpsumClosure
 open MeasureTheory Complex Real Set Filter Finset
 open scoped Topology
 
-private lemma Aql_le_of_dvd {h q l : ℕ} (hhq : h ∣ q) (hq0 : q ≠ 0) :
+lemma Aql_le_of_dvd {h q l : ℕ} (hhq : h ∣ q) (hq0 : q ≠ 0) :
     ApAllModuli.Aql h l ≤ ApAllModuli.Aql q l := by
   unfold ApAllModuli.Aql
   have hsub : h.primeFactors.filter (fun p => ¬ p ∣ l) ⊆ q.primeFactors.filter (fun p => ¬ p ∣ l) :=
@@ -6174,14 +6195,14 @@ private lemma Aql_le_of_dvd {h q l : ℕ} (hhq : h ∣ q) (hq0 : q ≠ 0) :
     Finset.prod_nonneg fun p hp => le_trans zero_le_one (hge1 p (hsub hp))
   simpa only [one_mul] using mul_le_mul_of_nonneg_right hprod_ge1 hprod_nn
 
-private lemma changeLevel_apply_coprime {l h : ℕ} [NeZero l] [NeZero h] (hlh : l ∣ h)
+lemma changeLevel_apply_coprime {l h : ℕ} [NeZero l] [NeZero h] (hlh : l ∣ h)
     (χ : DirichletCharacter ℂ l) (n : ℕ) (hcop : Nat.Coprime n h) :
     (DirichletCharacter.changeLevel hlh χ) (n : ZMod h) = χ (n : ZMod l) := by
   have ha : IsCoprime (n : ℤ) (h : ℤ) := Nat.isCoprime_iff_coprime.mpr hcop
   have h1 := DirichletCharacter.changeLevel_eq_cast_of_dvd' χ hlh ha
   simpa using h1
 
-private lemma changeLevel_coprime_filter {d h q l : ℕ} [NeZero h] [NeZero q] [NeZero l]
+lemma changeLevel_coprime_filter {d h q l : ℕ} [NeZero h] [NeZero q] [NeZero l]
     (hq_eq : d * h = q) (hlh : l ∣ h) (hlq : l ∣ q) (χ : DirichletCharacter ℂ l) (m : ℕ) :
     (if Nat.Coprime m d then (DirichletCharacter.changeLevel hlh χ) (m : ZMod h) else 0) =
       (DirichletCharacter.changeLevel hlq χ) (m : ZMod q) := by
@@ -6197,7 +6218,7 @@ private lemma changeLevel_coprime_filter {d h q l : ℕ} [NeZero h] [NeZero q] [
     have hnu_q : ¬ IsUnit (m : ZMod q) := (ZMod.isUnit_iff_coprime m q).not.mpr hmq
     rw [MulChar.map_nonunit _ hnu_q]
 
-private lemma norm_G_le_indicator_sqrt {h l : ℕ} [NeZero h] [NeZero l] {a : ℤ}
+lemma norm_G_le_indicator_sqrt {h l : ℕ} [NeZero h] [NeZero l] {a : ℤ}
     (hl1 : 1 ≤ l) (hlh : l ∣ h) (hcop_a : Nat.Coprime a.natAbs h)
     (χ : DirichletCharacter ℂ l) (hprim : χ.IsPrimitive) :
     let e (u : ℝ) : ℂ := Complex.exp (2 * Real.pi * Complex.I * (u : ℂ))
@@ -6232,14 +6253,14 @@ private lemma norm_G_le_indicator_sqrt {h l : ℕ} [NeZero h] [NeZero l] {a : �
     · rw [ArithmeticFunction.moebius_eq_zero_of_not_squarefree hsf]
       simp
 
-private noncomputable def twistedV (q d l : ℕ) : ℝ :=
+noncomputable def twistedV (q d l : ℕ) : ℝ :=
   letI := Classical.propDecidable
   let h := q / d
   if Squarefree (h / l) ∧ Nat.Coprime (h / l) l then
     ((d : ℝ) ^ (-(1 / 2 : ℝ))) * (ApAllModuli.primCount l / (Nat.totient h : ℝ)) * ApAllModuli.Aql q l
   else 0
 
-private lemma twistedV_nonneg {q d l : ℕ} (hl : 1 ≤ l) : 0 ≤ twistedV q d l := by
+lemma twistedV_nonneg {q d l : ℕ} (hl : 1 ≤ l) : 0 ≤ twistedV q d l := by
   dsimp only [twistedV]
   split_ifs
   · exact mul_nonneg (mul_nonneg (Real.rpow_nonneg (Nat.cast_nonneg d) _)
@@ -6247,12 +6268,12 @@ private lemma twistedV_nonneg {q d l : ℕ} (hl : 1 ≤ l) : 0 ≤ twistedV q d 
       (ApAllModuli.Aql_pos q l).le
   · exact le_rfl
 
-private lemma expsum_divisor_reduction
+lemma expsum_divisor_reduction_var
     (hGRH : ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
       0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2)
-    (flag : Bool) {x α η : ℝ} {q : ℕ} {a : ℤ}
+    (flag : Bool) {x α : ℝ} {η : ℕ → ℝ} {q : ℕ} {a : ℤ}
     (hx : Real.exp 2 ≤ x) (hq : 1 ≤ q) (hcop : Nat.Coprime a.natAbs q)
-    (hη0 : 0 < η) (hη_hi : η ≤ 1 / 4) :
+    (hη0 : ∀ l : ℕ, 1 ≤ l → 0 < η l) (hη_hi : ∀ l : ℕ, 1 ≤ l → η l ≤ 1 / 4) :
     let β : ℝ := α - (a : ℝ) / (q : ℝ)
     let z : ℝ := (⌊x⌋₊ : ℝ) + 1 / 2
     let H : ℝ := 4 * z
@@ -6260,16 +6281,16 @@ private lemma expsum_divisor_reduction
     ‖∑ n ∈ Finset.Icc 1 ⌊x⌋₊,
         ((ApAllModuli.arithCoeff flag n : ℝ) : ℂ) *
           Complex.exp (2 * Real.pi * Complex.I * (((n : ℝ) * α : ℝ) : ℂ))‖ ≤
-      (Real.sqrt z / (2 * Real.pi)) * z ^ η *
+      (Real.sqrt z / (2 * Real.pi)) *
         ∑ d ∈ q.divisors, ∑ l ∈ (q / d).divisors,
-          twistedV q d l * Real.sqrt (l : ℝ) *
+          twistedV q d l * Real.sqrt (l : ℝ) * z ^ (η l) *
             (if hl0 : l ≠ 0 then
               haveI : NeZero l := ⟨hl0⟩
               if 0 < (ApAllModuli.primSet l).card then
                 (1 / ((ApAllModuli.primSet l).card : ℝ)) *
                   ∑ χ ∈ ApAllModuli.primSet l,
-                    ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS η t)‖ *
-                      ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS η t)‖
+                    ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS (η l) t)‖ *
+                      ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS (η l) t)‖
               else 0
             else 0) := by
   intro β z H ω
@@ -6340,32 +6361,34 @@ private lemma expsum_divisor_reduction
   have hsum_norm : ‖∑ l ∈ h.divisors, if hlh : l ∣ h then
         ∑ χ ∈ ApAllModuli.primSet l, Gfun h (DirichletCharacter.changeLevel hlh χ) *
           innerSum d (DirichletCharacter.changeLevel hlh χ) else 0‖ ≤
-      ∑ l ∈ h.divisors, (Real.sqrt z / (2 * Real.pi)) * z ^ η *
+      ∑ l ∈ h.divisors, (Real.sqrt z / (2 * Real.pi)) * z ^ (η l) *
         ((d : ℝ) ^ (-(1 / 2 : ℝ))) * ApAllModuli.Aql q l *
         (letI := Classical.propDecidable
           if Squarefree (h / l) ∧ Nat.Coprime (h / l) l then Real.sqrt (l : ℝ) else 0) *
         (if hl0 : l ≠ 0 then
           haveI : NeZero l := ⟨hl0⟩
           ∑ χ ∈ ApAllModuli.primSet l,
-            ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS η t)‖ *
-              ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS η t)‖
+            ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS (η l) t)‖ *
+              ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS (η l) t)‖
         else 0) := by
     refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun l hl => ?_)
     have hlh : l ∣ h := Nat.dvd_of_mem_divisors hl
     have hlq : l ∣ q := hlh.trans hh_dvd
     have hl_pos : 0 < l := Nat.pos_of_dvd_of_pos hlh hh_pos
+    have hη0_l : 0 < η l := hη0 l hl_pos
+    have hη_hi_l : η l ≤ 1 / 4 := hη_hi l hl_pos
     have hl_ne0 : l ≠ 0 := hl_pos.ne'
     have : NeZero l := ⟨hl_ne0⟩
     simp only [hlh, dite_true]
     have hdite_rhs : (if hl0 : l ≠ 0 then
         haveI : NeZero l := ⟨hl0⟩
         ∑ χ ∈ ApAllModuli.primSet l,
-          ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS η t)‖ *
-            ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS η t)‖
+          ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS (η l) t)‖ *
+            ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS (η l) t)‖
       else 0) =
       ∑ χ ∈ ApAllModuli.primSet l,
-        ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS η t)‖ *
-          ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS η t)‖ := by
+        ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS (η l) t)‖ *
+          ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS (η l) t)‖ := by
       split_ifs; rfl
     rw [hdite_rhs]
     refine (norm_sum_le _ _).trans ?_
@@ -6379,44 +6402,44 @@ private lemma expsum_divisor_reduction
     dsimp only at hG_bd
     -- Bound ‖innerSum d (changeLevel hlh χ)‖ via oscillatory_contour_shift_exact
     have hinner_bd : ‖innerSum d (DirichletCharacter.changeLevel hlh χ)‖ ≤
-        (Real.sqrt z / (2 * Real.pi)) * z ^ η * ((d : ℝ) ^ (-(1 / 2 : ℝ))) * ApAllModuli.Aql q l *
-          ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS η t)‖ *
-            ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS η t)‖ := by
+        (Real.sqrt z / (2 * Real.pi)) * z ^ (η l) * ((d : ℝ) ^ (-(1 / 2 : ℝ))) * ApAllModuli.Aql q l *
+          ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS (η l) t)‖ *
+            ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS (η l) t)‖ := by
       -- Unify flag = false (level q) and flag = true (level h)
-      have hfactor_z : ∀ t : ℝ, ‖(((z / (d : ℝ) : ℝ) : ℂ) ^ (SingleModulusHybrid.lineS η t))‖ ≤
-          Real.sqrt z * z ^ η * ((d : ℝ) ^ (-(1 / 2 : ℝ))) := by
+      have hfactor_z : ∀ t : ℝ, ‖(((z / (d : ℝ) : ℝ) : ℂ) ^ (SingleModulusHybrid.lineS (η l) t))‖ ≤
+          Real.sqrt z * z ^ (η l) * ((d : ℝ) ^ (-(1 / 2 : ℝ))) := by
         intro t
         have hzd0 : 0 < z / (d : ℝ) := div_pos hz0 hd0
         rw [Complex.norm_cpow_eq_rpow_re_of_pos hzd0]
-        have hre : (SingleModulusHybrid.lineS η t).re = 1 / 2 + η := by simp [SingleModulusHybrid.lineS]
+        have hre : (SingleModulusHybrid.lineS (η l) t).re = 1 / 2 + η l := by simp [SingleModulusHybrid.lineS]
         rw [hre, Real.div_rpow hz0.le hd0.le, Real.rpow_add hz0, Real.rpow_add hd0,
           ← Real.sqrt_eq_rpow, div_eq_mul_inv, mul_inv, ← Real.rpow_neg hd0.le]
-        have hd_neg_le : ((d : ℝ) ^ η)⁻¹ ≤ 1 := by
+        have hd_neg_le : ((d : ℝ) ^ (η l))⁻¹ ≤ 1 := by
           have hd1r : (1 : ℝ) ≤ d := by exact_mod_cast hd1
-          exact inv_le_one_of_one_le₀ (Real.one_le_rpow hd1r hη0.le)
-        calc Real.sqrt z * z ^ η * ((d : ℝ) ^ (-(1 / 2 : ℝ)) * ((d : ℝ) ^ η)⁻¹)
-            ≤ Real.sqrt z * z ^ η * ((d : ℝ) ^ (-(1 / 2 : ℝ)) * 1) := by
+          exact inv_le_one_of_one_le₀ (Real.one_le_rpow hd1r hη0_l.le)
+        calc Real.sqrt z * z ^ (η l) * ((d : ℝ) ^ (-(1 / 2 : ℝ)) * ((d : ℝ) ^ (η l))⁻¹)
+            ≤ Real.sqrt z * z ^ (η l) * ((d : ℝ) ^ (-(1 / 2 : ℝ)) * 1) := by
               refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hd_neg_le
                 (Real.rpow_nonneg hd0.le _)) (by positivity)
-          _ = Real.sqrt z * z ^ η * (d : ℝ) ^ (-(1 / 2 : ℝ)) := by ring
-      have hne1_line : ∀ t : ℝ, SingleModulusHybrid.lineS η t ≠ 1 := fun t h1 => by
+          _ = Real.sqrt z * z ^ (η l) * (d : ℝ) ^ (-(1 / 2 : ℝ)) := by ring
+      have hne1_line : ∀ t : ℝ, SingleModulusHybrid.lineS (η l) t ≠ 1 := fun t h1 => by
         have := congrArg Complex.re h1; simp [SingleModulusHybrid.lineS] at this; linarith
       have hint_χ : Integrable (fun t : ℝ =>
-          ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS η t)‖ *
-            ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS η t)‖) := by
-        have hcs_χ := (ExpsumKernel.oscillatory_contour_shift_exact hGRH flag χ (β := β) hx1 hd1 hη0 hη_hi).1
+          ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS (η l) t)‖ *
+            ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS (η l) t)‖) := by
+        have hcs_χ := (ExpsumKernel.oscillatory_contour_shift_exact hGRH flag χ (β := β) hx1 hd1 hη0_l hη_hi_l).1
         have hnorm_int := hcs_χ.norm
         have hzd0 : 0 < z / (d : ℝ) := div_pos hz0 hd0
-        have hpow_const : ∀ t : ℝ, ‖(((z / (d : ℝ) : ℝ) : ℂ) ^ (SingleModulusHybrid.lineS η t))‖ =
-            (z / (d : ℝ)) ^ (1 / 2 + η) := fun t => by
+        have hpow_const : ∀ t : ℝ, ‖(((z / (d : ℝ) : ℝ) : ℂ) ^ (SingleModulusHybrid.lineS (η l) t))‖ =
+            (z / (d : ℝ)) ^ (1 / 2 + η l) := fun t => by
           rw [Complex.norm_cpow_eq_rpow_re_of_pos hzd0]; simp [SingleModulusHybrid.lineS]
-        have hpos_c : 0 < (z / (d : ℝ)) ^ (1 / 2 + η) := Real.rpow_pos_of_pos hzd0 _
-        have heq_f : (fun t : ℝ => ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS η t)‖ *
-            ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS η t)‖) =
-            fun t : ℝ => ((z / (d : ℝ)) ^ (1 / 2 + η))⁻¹ *
-              ‖(((z / (d : ℝ) : ℝ) : ℂ) ^ (SingleModulusHybrid.lineS η t)) *
-                ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS η t) *
-                ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS η t)‖ := by
+        have hpos_c : 0 < (z / (d : ℝ)) ^ (1 / 2 + η l) := Real.rpow_pos_of_pos hzd0 _
+        have heq_f : (fun t : ℝ => ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS (η l) t)‖ *
+            ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS (η l) t)‖) =
+            fun t : ℝ => ((z / (d : ℝ)) ^ (1 / 2 + η l))⁻¹ *
+              ‖(((z / (d : ℝ) : ℝ) : ℂ) ^ (SingleModulusHybrid.lineS (η l) t)) *
+                ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS (η l) t) *
+                ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS (η l) t)‖ := by
           ext t
           rw [norm_mul, norm_mul, hpow_const t, ← mul_assoc, inv_mul_cancel_left₀ hpos_c.ne']
         rw [heq_f]
@@ -6441,22 +6464,22 @@ private lemma expsum_divisor_reduction
           · simp
         rw [hsum_eq]
         obtain ⟨hint_q, heq_q⟩ :=
-          ExpsumKernel.oscillatory_contour_shift_exact hGRH false ψq (β := β) hx1 hd1 hη0 hη_hi
+          ExpsumKernel.oscillatory_contour_shift_exact hGRH false ψq (β := β) hx1 hd1 hη0_l hη_hi_l
         rw [heq_q, norm_mul, norm_div, norm_one, norm_mul, Complex.norm_ofNat,
           Complex.norm_real, Real.norm_of_nonneg Real.pi_pos.le]
-        have hint_le : ‖∫ t : ℝ, (((z / (d : ℝ) : ℝ) : ℂ) ^ (SingleModulusHybrid.lineS η t)) *
-            ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS η t) *
-            ApAllModuli.Fg false ψq (SingleModulusHybrid.lineS η t)‖ ≤
-            (Real.sqrt z * z ^ η * ((d : ℝ) ^ (-(1 / 2 : ℝ))) * ApAllModuli.Aql q l) *
-              ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS η t)‖ *
-                ‖ApAllModuli.Fg false χ (SingleModulusHybrid.lineS η t)‖ := by
+        have hint_le : ‖∫ t : ℝ, (((z / (d : ℝ) : ℝ) : ℂ) ^ (SingleModulusHybrid.lineS (η l) t)) *
+            ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS (η l) t) *
+            ApAllModuli.Fg false ψq (SingleModulusHybrid.lineS (η l) t)‖ ≤
+            (Real.sqrt z * z ^ (η l) * ((d : ℝ) ^ (-(1 / 2 : ℝ))) * ApAllModuli.Aql q l) *
+              ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS (η l) t)‖ *
+                ‖ApAllModuli.Fg false χ (SingleModulusHybrid.lineS (η l) t)‖ := by
           refine (MeasureTheory.norm_integral_le_integral_norm _).trans ?_
           rw [← MeasureTheory.integral_const_mul]
           refine MeasureTheory.integral_mono hint_q.norm (hint_χ.const_mul _) fun t => ?_
           rw [norm_mul, norm_mul]
           have hch := ApAllModuli.Fg_changeLevel_norm_le hlq false χ
             (by simp [SingleModulusHybrid.lineS]; linarith) (Or.inr (hne1_line t))
-          have h1 := mul_le_mul (hfactor_z t) (le_refl ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS η t)‖)
+          have h1 := mul_le_mul (hfactor_z t) (le_refl ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS (η l) t)‖)
             (norm_nonneg _) (by positivity)
           have h2 := mul_le_mul h1 hch (norm_nonneg _) (by positivity)
           exact h2.trans_eq (by ring)
@@ -6470,16 +6493,16 @@ private lemma expsum_divisor_reduction
                 Complex.exp (2 * Real.pi * Complex.I * (((d * m : ℕ) : ℝ) * β : ℝ)) := rfl
         rw [hsum_eq]
         obtain ⟨hint_h, heq_h⟩ :=
-          ExpsumKernel.oscillatory_contour_shift_exact hGRH true ψh (β := β) hx1 hd1 hη0 hη_hi
+          ExpsumKernel.oscillatory_contour_shift_exact hGRH true ψh (β := β) hx1 hd1 hη0_l hη_hi_l
         rw [heq_h, norm_mul, norm_div, norm_one, norm_mul, Complex.norm_ofNat,
           Complex.norm_real, Real.norm_of_nonneg Real.pi_pos.le]
         have hAql_le : ApAllModuli.Aql h l ≤ ApAllModuli.Aql q l := Aql_le_of_dvd hh_dvd hq_ne0
-        have hint_le : ‖∫ t : ℝ, (((z / (d : ℝ) : ℝ) : ℂ) ^ (SingleModulusHybrid.lineS η t)) *
-            ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS η t) *
-            ApAllModuli.Fg true ψh (SingleModulusHybrid.lineS η t)‖ ≤
-            (Real.sqrt z * z ^ η * ((d : ℝ) ^ (-(1 / 2 : ℝ))) * ApAllModuli.Aql q l) *
-              ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS η t)‖ *
-                ‖ApAllModuli.Fg true χ (SingleModulusHybrid.lineS η t)‖ := by
+        have hint_le : ‖∫ t : ℝ, (((z / (d : ℝ) : ℝ) : ℂ) ^ (SingleModulusHybrid.lineS (η l) t)) *
+            ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS (η l) t) *
+            ApAllModuli.Fg true ψh (SingleModulusHybrid.lineS (η l) t)‖ ≤
+            (Real.sqrt z * z ^ (η l) * ((d : ℝ) ^ (-(1 / 2 : ℝ))) * ApAllModuli.Aql q l) *
+              ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS (η l) t)‖ *
+                ‖ApAllModuli.Fg true χ (SingleModulusHybrid.lineS (η l) t)‖ := by
           refine (MeasureTheory.norm_integral_le_integral_norm _).trans ?_
           rw [← MeasureTheory.integral_const_mul]
           refine MeasureTheory.integral_mono hint_h.norm (hint_χ.const_mul _) fun t => ?_
@@ -6487,7 +6510,7 @@ private lemma expsum_divisor_reduction
           have hch := (ApAllModuli.Fg_changeLevel_norm_le hlh true χ
             (by simp [SingleModulusHybrid.lineS]; linarith) (Or.inr (hne1_line t))).trans
             (mul_le_mul_of_nonneg_right hAql_le (norm_nonneg _))
-          have h1 := mul_le_mul (hfactor_z t) (le_refl ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS η t)‖)
+          have h1 := mul_le_mul (hfactor_z t) (le_refl ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS (η l) t)‖)
             (norm_nonneg _) (by positivity)
           have h2 := mul_le_mul h1 hch (norm_nonneg _) (by positivity)
           exact h2.trans_eq (by ring)
@@ -6509,33 +6532,33 @@ private lemma expsum_divisor_reduction
   have hdite_l1 : (if hl0 : l ≠ 0 then
       haveI : NeZero l := ⟨hl0⟩
       ∑ χ ∈ ApAllModuli.primSet l,
-        ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS η t)‖ *
-          ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS η t)‖
+        ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS (η l) t)‖ *
+          ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS (η l) t)‖
     else 0) =
     ∑ χ ∈ ApAllModuli.primSet l,
-      ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS η t)‖ *
-        ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS η t)‖ := by
+      ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS (η l) t)‖ *
+        ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS (η l) t)‖ := by
     split_ifs; rfl
   have hdite_l2 : (if hl0 : l ≠ 0 then
       haveI : NeZero l := ⟨hl0⟩
       if 0 < (ApAllModuli.primSet l).card then
         (1 / ((ApAllModuli.primSet l).card : ℝ)) *
           ∑ χ ∈ ApAllModuli.primSet l,
-            ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS η t)‖ *
-              ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS η t)‖
+            ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS (η l) t)‖ *
+              ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS (η l) t)‖
       else 0
     else 0) =
     if 0 < (ApAllModuli.primSet l).card then
       (1 / ((ApAllModuli.primSet l).card : ℝ)) *
         ∑ χ ∈ ApAllModuli.primSet l,
-          ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS η t)‖ *
-            ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS η t)‖
+          ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS (η l) t)‖ *
+            ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS (η l) t)‖
     else 0 := by
     split_ifs <;> rfl
   rw [hdite_l1, hdite_l2]
   set S_int : ℝ := ∑ χ ∈ ApAllModuli.primSet l,
-    ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS η t)‖ *
-      ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS η t)‖
+    ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS (η l) t)‖ *
+      ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS (η l) t)‖
   have hcard_eq : ((ApAllModuli.primSet l).card : ℝ) = ApAllModuli.primCount l :=
     ApAllModuli.primSet_card_eq_primCount hl_pos
   by_cases hcard_pos : 0 < (ApAllModuli.primSet l).card
@@ -6549,18 +6572,15 @@ private lemma expsum_divisor_reduction
           (1 / ((ApAllModuli.primSet l).card : ℝ)) = 1 / (Nat.totient h : ℝ) := by
         rw [div_mul_eq_mul_div, mul_one_div_cancel hcard_r_pos.ne']
       calc (1 / (Nat.totient h : ℝ)) *
-            (Real.sqrt z / (2 * Real.pi) * z ^ η * (d : ℝ) ^ (-(1 / 2 : ℝ)) *
+            (Real.sqrt z / (2 * Real.pi) * z ^ (η l) * (d : ℝ) ^ (-(1 / 2 : ℝ)) *
               ApAllModuli.Aql q l * Real.sqrt (l : ℝ) * S_int)
-          = (1 / (Nat.totient h : ℝ)) *
-            (Real.sqrt z / (2 * Real.pi) * z ^ η * (d : ℝ) ^ (-(1 / 2 : ℝ)) *
-              ApAllModuli.Aql q l * Real.sqrt (l : ℝ) * S_int) := rfl
-        _ = ((((ApAllModuli.primSet l).card : ℝ) / (Nat.totient h : ℝ)) *
+          = ((((ApAllModuli.primSet l).card : ℝ) / (Nat.totient h : ℝ)) *
               (1 / ((ApAllModuli.primSet l).card : ℝ))) *
-            (Real.sqrt z / (2 * Real.pi) * z ^ η * (d : ℝ) ^ (-(1 / 2 : ℝ)) *
+            (Real.sqrt z / (2 * Real.pi) * z ^ (η l) * (d : ℝ) ^ (-(1 / 2 : ℝ)) *
               ApAllModuli.Aql q l * Real.sqrt (l : ℝ) * S_int) := by rw [hc2]
-        _ = Real.sqrt z / (2 * Real.pi) * z ^ η *
+        _ = Real.sqrt z / (2 * Real.pi) *
             ((d : ℝ) ^ (-(1 / 2 : ℝ)) * (((ApAllModuli.primSet l).card : ℝ) / (Nat.totient h : ℝ)) *
-              ApAllModuli.Aql q l * Real.sqrt (l : ℝ) *
+              ApAllModuli.Aql q l * Real.sqrt (l : ℝ) * z ^ (η l) *
               (1 / ((ApAllModuli.primSet l).card : ℝ) * S_int)) := by ring
     · simp only [mul_zero, zero_mul, le_rfl]
   · have hcard0 : (ApAllModuli.primSet l).card = 0 := by omega
@@ -6568,7 +6588,43 @@ private lemma expsum_divisor_reduction
     have hS0 : S_int = 0 := by dsimp [S_int]; rw [hemp, Finset.sum_empty]
     simp only [hcard_pos, ite_false, hS0, mul_zero, le_rfl]
 
-private lemma dyadic_symmetric_cover {f : ℝ → ℝ} {B : ℝ}
+lemma expsum_divisor_reduction
+    (hGRH : ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
+      0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2)
+    (flag : Bool) {x α η : ℝ} {q : ℕ} {a : ℤ}
+    (hx : Real.exp 2 ≤ x) (hq : 1 ≤ q) (hcop : Nat.Coprime a.natAbs q)
+    (hη0 : 0 < η) (hη_hi : η ≤ 1 / 4) :
+    let β : ℝ := α - (a : ℝ) / (q : ℝ)
+    let z : ℝ := (⌊x⌋₊ : ℝ) + 1 / 2
+    let H : ℝ := 4 * z
+    let ω : ℝ := 2 * Real.pi * β * z
+    ‖∑ n ∈ Finset.Icc 1 ⌊x⌋₊,
+        ((ApAllModuli.arithCoeff flag n : ℝ) : ℂ) *
+          Complex.exp (2 * Real.pi * Complex.I * (((n : ℝ) * α : ℝ) : ℂ))‖ ≤
+      (Real.sqrt z / (2 * Real.pi)) * z ^ η *
+        ∑ d ∈ q.divisors, ∑ l ∈ (q / d).divisors,
+          twistedV q d l * Real.sqrt (l : ℝ) *
+            (if hl0 : l ≠ 0 then
+              haveI : NeZero l := ⟨hl0⟩
+              if 0 < (ApAllModuli.primSet l).card then
+                (1 / ((ApAllModuli.primSet l).card : ℝ)) *
+                  ∑ χ ∈ ApAllModuli.primSet l,
+                    ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS η t)‖ *
+                      ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS η t)‖
+              else 0
+            else 0) := by
+  have h := expsum_divisor_reduction_var hGRH flag (α := α) (η := fun _ => η)
+    hx hq hcop (fun _ _ => hη0) (fun _ _ => hη_hi)
+  dsimp only at h ⊢
+  refine h.trans_eq ?_
+  rw [mul_assoc (((Real.sqrt ((⌊x⌋₊ : ℝ) + 1 / 2)) / (2 * Real.pi)))]
+  refine congrArg (((Real.sqrt ((⌊x⌋₊ : ℝ) + 1 / 2)) / (2 * Real.pi)) * ·) ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun d _ => ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun l _ => by ring
+
+lemma dyadic_symmetric_cover {f : ℝ → ℝ} {B : ℝ}
     (hf_int : Integrable f) (hf_nn : ∀ t : ℝ, 0 ≤ f t)
     (hB : ∀ N : ℕ,
       (∫ t in Icc (-16 : ℝ) 16, f t) +
@@ -6674,7 +6730,7 @@ private lemma primSet_one_eq_closure : ApAllModuli.primSet 1 = {(1 : DirichletCh
   rw [hχ, hχ1]
 
 /-- Unified sharp moment bounds on dyadic blocks `[B, 2B]` (`l ≥ 1`) and low window `[-10, 10]` (`l ≥ 3`). -/
-private lemma expsum_sharp_blocks
+lemma expsum_sharp_blocks
     (hGRH : ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
       0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2)
     (flag : Bool) :
@@ -6829,16 +6885,17 @@ private lemma expsum_sharp_blocks
       (mul_le_mul_of_nonneg_left (le_max_left ..) (by norm_num))
       (Real.rpow_nonneg hη0.le _))
 
-/-- Combined dyadic vertical split for a single conductor `l`: small blocks bounded pointwise
-    by `72 x^{4/100}` and large blocks bounded by `√l * C_big * X^{1/4} * (√(1 + |ω|) + X)`. -/
-private lemma expsum_vertical_split
+/-- Combined dyadic vertical split for a single conductor `l` at contour scale `u ≤ x`:
+    small blocks bounded pointwise by `72 u^{4/100}` and large blocks bounded by
+    `√l * C_big * X^{1/4} * (√(1 + |ω|) + X)`. -/
+lemma expsum_vertical_split_at_scale
     (hGRH : ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
       0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2)
     (flag : Bool) :
     ∃ C_big x0_v : ℝ, 0 < C_big ∧ Real.exp 2 ≤ x0_v ∧
-      ∀ (x ω : ℝ), x0_v ≤ x →
+      ∀ (x u ω : ℝ), x0_v ≤ u → u ≤ x →
         let X : ℝ := Real.log x
-        let η : ℝ := 100 / X
+        let η : ℝ := 100 / Real.log u
         let z : ℝ := (⌊x⌋₊ : ℝ) + 1 / 2
         let H : ℝ := 4 * z
         ∀ (l : ℕ) [NeZero l], 0 < (ApAllModuli.primSet l).card →
@@ -6847,7 +6904,7 @@ private lemma expsum_vertical_split
               ∑ χ ∈ ApAllModuli.primSet l,
                 ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS η t)‖ *
                   ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS η t)‖) ≤
-          72 * x ^ (4 / 100 : ℝ) +
+          72 * u ^ (4 / 100 : ℝ) +
             Real.sqrt (l : ℝ) * C_big * X ^ (1 / 4 : ℝ) * (Real.sqrt (1 + |ω|) + X) := by
   obtain ⟨C_sharp, D0, hC_sharp, _hD0_e100, hBlock, hLowBlk⟩ := expsum_sharp_blocks hGRH flag
   obtain ⟨C_osc, hC_osc, hOsc⟩ := Conjectures.NegMoments.OscillatoryMellinKernelDecay
@@ -6859,20 +6916,26 @@ private lemma expsum_vertical_split
   let x0_v : ℝ := max x0_sm (Real.exp X0)
   have hx0_v_e2 : Real.exp 2 ≤ x0_v := hx0_sm_e2.trans (le_max_left ..)
   refine ⟨C_big, x0_v, hC_big, hx0_v_e2, ?_⟩
-  intro x ω hx X η z H l _ hcard_pos
-  have hx_sm : x0_sm ≤ x := (le_max_left ..).trans hx
+  intro x u ω hu hux X η z H l _ hcard_pos
+  have hx := hu.trans hux
+  have hu_e2 := hx0_v_e2.trans hu
+  have hu1 : 1 ≤ u := (Real.one_le_exp (by norm_num : (0 : ℝ) ≤ 2)).trans hu_e2
+  have hu_pos : 0 < u := zero_lt_one.trans_le hu1
+  let Y := Real.log u
+  have hx_sm : x0_sm ≤ u := (le_max_left ..).trans hu
   have hx_e2 : Real.exp 2 ≤ x := hx0_v_e2.trans hx
   have hx1 : (1 : ℝ) ≤ x := (Real.one_le_exp (by norm_num : (0 : ℝ) ≤ 2)).trans hx_e2
-  have hx_pos : 0 < x := by linarith only [hx1]
-  have hX_ge : X0 ≤ X := by
-    dsimp [X]
-    have h1 := Real.log_le_log (Real.exp_pos X0) ((le_max_right ..).trans hx)
+  have hX_ge : X0 ≤ Y := by
+    dsimp [Y]
+    have h1 := Real.log_le_log (Real.exp_pos X0) ((le_max_right ..).trans hu)
     rwa [Real.log_exp] at h1
-  have hX_400 : (400 : ℝ) ≤ X := (le_max_left ..).trans hX_ge
-  have hX_D0 : 100 * D0 ≤ X := (le_max_right ..).trans hX_ge
-  have hX0_pos : 0 < X := by linarith only [hX_400]
-  have hη0 : 0 < η := div_pos (by norm_num) hX0_pos
-  have hη_hi : η ≤ 1 / 4 := by dsimp [η]; rw [div_le_iff₀ hX0_pos]; linarith only [hX_400]
+  have hX_400 : (400 : ℝ) ≤ Y := (le_max_left ..).trans hX_ge
+  have hX_D0 : 100 * D0 ≤ Y := (le_max_right ..).trans hX_ge
+  have hY_le_X : Y ≤ X := Real.log_le_log hu_pos hux
+  have hX_ge400 : 400 ≤ X := hX_400.trans hY_le_X
+  have hY0_pos : 0 < Y := by linarith only [hX_400]
+  have hη0 : 0 < η := div_pos (by norm_num) hY0_pos
+  have hη_hi : η ≤ 1 / 4 := by change 100 / Y ≤ 1 / 4; rw [div_le_iff₀ hY0_pos]; linarith only [hX_400]
   have hσ_lo : 1 / 2 ≤ 1 / 2 + η := by linarith only [hη0]
   have hσ_hi : 1 / 2 + η ≤ 3 / 4 := by linarith only [hη_hi]
   have hz_ge : 3 / 2 ≤ z := by
@@ -6885,10 +6948,11 @@ private lemma expsum_vertical_split
   have hl0 : (0 : ℝ) < l := by exact_mod_cast hl1
   have hcard_r_pos : (0 : ℝ) < ((ApAllModuli.primSet l).card : ℝ) := by exact_mod_cast hcard_pos
   have hη_pow : η ^ (-(1 / 4 : ℝ)) ≤ X ^ (1 / 4 : ℝ) := by
-    dsimp [η]
-    rw [Real.div_rpow (by norm_num) hX0_pos.le, Real.rpow_neg (by norm_num),
-      Real.rpow_neg hX0_pos.le, div_inv_eq_mul, inv_mul_eq_div]
-    exact div_le_self (Real.rpow_nonneg hX0_pos.le _) (Real.one_le_rpow (by norm_num) (by norm_num))
+    change (100 / Y) ^ (-(1 / 4 : ℝ)) ≤ X ^ (1 / 4 : ℝ)
+    rw [Real.div_rpow (by norm_num) hY0_pos.le, Real.rpow_neg (by norm_num),
+      Real.rpow_neg hY0_pos.le, div_inv_eq_mul, inv_mul_eq_div]
+    exact (div_le_self (Real.rpow_nonneg hY0_pos.le _) (Real.one_le_rpow (by norm_num) (by norm_num))).trans
+      (Real.rpow_le_rpow hY0_pos.le hY_le_X (by norm_num))
   -- Define averaged integrand g(t) and kernel K(t)
   let K : ℝ → ℂ := fun t => ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS η t)
   let g : ℝ → ℝ := fun t => (1 / ((ApAllModuli.primSet l).card : ℝ)) *
@@ -7010,68 +7074,68 @@ private lemma expsum_vertical_split
     rw [hcongr] at hcomp
     exact hcomp.symm
   -- Helper: small-block pointwise bound on g(t)
-  have hg_small_pt : ∀ t : ℝ, (l : ℝ) * (2 + |t|) ≤ 4 * x ^ (1 / 100 : ℝ) → g t ≤ x ^ (3 / 100 : ℝ) := by
+  have hg_small_pt : ∀ t : ℝ, (l : ℝ) * (2 + |t|) ≤ 4 * u ^ (1 / 100 : ℝ) → g t ≤ u ^ (3 / 100 : ℝ) := by
     intro t hlt
     dsimp [g]
     have hsum : ∑ χ ∈ ApAllModuli.primSet l, ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS η t)‖ ≤
-        ∑ _χ ∈ ApAllModuli.primSet l, x ^ (3 / 100 : ℝ) :=
-      Finset.sum_le_sum fun χ hχ => hSmall x hx_sm l χ t hχ hlt
+        ∑ _χ ∈ ApAllModuli.primSet l, u ^ (3 / 100 : ℝ) :=
+      Finset.sum_le_sum fun χ hχ => hSmall u hx_sm l χ t hχ hlt
     rw [Finset.sum_const, nsmul_eq_mul] at hsum
     have hmul := mul_le_mul_of_nonneg_left hsum (show (0 : ℝ) ≤ 1 / ((ApAllModuli.primSet l).card : ℝ) by positivity)
     refine hmul.trans_eq ?_
     field_simp [hcard_r_pos.ne']
   -- Helper: large-block sharp moment bound on ∫_{Icc B (2*B)} g(t) for B ≥ 10 and l * B ≥ x^{1/100}
-  have hg_large_block : ∀ B : ℝ, 10 ≤ B → x ^ (1 / 100 : ℝ) ≤ (l : ℝ) * B →
+  have hg_large_block : ∀ B : ℝ, 10 ≤ B → u ^ (1 / 100 : ℝ) ≤ (l : ℝ) * B →
       ∫ t in Icc B (2 * B), g t ≤ B * C_sharp * X ^ (1 / 4 : ℝ) := by
     intro B hB10 hlB
     have hB0 : 0 < B := by linarith only [hB10]
-    have hlog_lB : (1 / 100 : ℝ) * X ≤ Real.log ((l : ℝ) * B) := by
-      have h1 := Real.log_le_log (Real.rpow_pos_of_pos hx_pos _) hlB
-      rwa [Real.log_rpow hx_pos] at h1
+    have hlog_lB : (1 / 100 : ℝ) * Y ≤ Real.log ((l : ℝ) * B) := by
+      have h1 := Real.log_le_log (Real.rpow_pos_of_pos hu_pos _) hlB
+      rwa [Real.log_rpow hu_pos] at h1
     have hD0_le : D0 ≤ Real.log ((l : ℝ) * B) := by linarith only [hX_D0, hlog_lB]
     have hη_lo : 1 / Real.log ((l : ℝ) * B) ≤ η := by
-      dsimp [η]
-      have hlog_pos : 0 < Real.log ((l : ℝ) * B) := by linarith only [hlog_lB, hX0_pos]
-      rw [div_le_div_iff₀ hlog_pos hX0_pos]; linarith only [hlog_lB]
+      change 1 / Real.log ((l : ℝ) * B) ≤ 100 / Y
+      have hlog_pos : 0 < Real.log ((l : ℝ) * B) := by linarith only [hlog_lB, hY0_pos]
+      rw [div_le_div_iff₀ hlog_pos hY0_pos]; linarith only [hlog_lB]
     exact (hBlock l B η hcard_pos hB10 hD0_le hη_lo hη_hi).trans
       (mul_le_mul_of_nonneg_left hη_pow (by positivity))
   -- Bound the center piece ∫_{Icc (-16) 16} ‖K t‖ * g t
   have hcenter_bd : Real.sqrt (l : ℝ) * (∫ t in Icc (-16 : ℝ) 16, ‖K t‖ * g t) ≤
-      64 * x ^ (4 / 100 : ℝ) +
+      64 * u ^ (4 / 100 : ℝ) +
       Real.sqrt (l : ℝ) * (80 * C_sharp) * X ^ (1 / 4 : ℝ) * (Real.sqrt (1 + |ω|) + X) := by
     have hcrude_int : ∫ t in Icc (-16 : ℝ) 16, ‖K t‖ * g t ≤ 2 * ∫ t in Icc (-16 : ℝ) 16, g t := by
       rw [← MeasureTheory.integral_const_mul]
       refine setIntegral_mono_on ((hK_cont.norm.mul hg_cont).integrableOn_Icc)
         ((continuous_const.mul hg_cont).integrableOn_Icc) measurableSet_Icc fun t _ => ?_
       exact mul_le_mul_of_nonneg_right (hK_crude t) (hg_nn t)
-    by_cases hsm : (l : ℝ) * 10 < x ^ (1 / 100 : ℝ)
-    · have hpt : ∀ t ∈ Icc (-16 : ℝ) 16, g t ≤ x ^ (3 / 100 : ℝ) := fun t ht => by
+    by_cases hsm : (l : ℝ) * 10 < u ^ (1 / 100 : ℝ)
+    · have hpt : ∀ t ∈ Icc (-16 : ℝ) 16, g t ≤ u ^ (3 / 100 : ℝ) := fun t ht => by
         apply hg_small_pt
         have habs : |t| ≤ 16 := abs_le.mpr ht
         nlinarith only [hl0, habs, hsm]
-      have hint_le : ∫ t in Icc (-16 : ℝ) 16, g t ≤ 32 * x ^ (3 / 100 : ℝ) := by
-        have h1 : ∫ t in Icc (-16 : ℝ) 16, g t ≤ ∫ _t in Icc (-16 : ℝ) 16, x ^ (3 / 100 : ℝ) :=
+      have hint_le : ∫ t in Icc (-16 : ℝ) 16, g t ≤ 32 * u ^ (3 / 100 : ℝ) := by
+        have h1 : ∫ t in Icc (-16 : ℝ) 16, g t ≤ ∫ _t in Icc (-16 : ℝ) 16, u ^ (3 / 100 : ℝ) :=
           setIntegral_mono_on hg_cont.integrableOn_Icc continuous_const.integrableOn_Icc measurableSet_Icc hpt
         rw [setIntegral_const, smul_eq_mul, Measure.real_def, Real.volume_Icc, ENNReal.toReal_ofReal (by norm_num)] at h1
         linarith only [h1]
-      have hsql_le : Real.sqrt (l : ℝ) ≤ x ^ (1 / 100 : ℝ) := by
-        have hl_le : (l : ℝ) ≤ x ^ (1 / 100 : ℝ) := by linarith only [hsm, hl0]
+      have hsql_le : Real.sqrt (l : ℝ) ≤ u ^ (1 / 100 : ℝ) := by
+        have hl_le : (l : ℝ) ≤ u ^ (1 / 100 : ℝ) := by linarith only [hsm, hl0]
         have h1 : Real.sqrt (l : ℝ) ≤ (l : ℝ) := by
           have hl1r : (1 : ℝ) ≤ l := by exact_mod_cast hl1
           exact Real.sqrt_le_iff.mpr ⟨by linarith only [hl1r], by nlinarith only [hl1r]⟩
         exact h1.trans hl_le
-      have hprod : Real.sqrt (l : ℝ) * (2 * (32 * x ^ (3 / 100 : ℝ))) ≤ 64 * x ^ (4 / 100 : ℝ) := by
-        have h1 : Real.sqrt (l : ℝ) * x ^ (3 / 100 : ℝ) ≤ x ^ (1 / 100 : ℝ) * x ^ (3 / 100 : ℝ) :=
-          mul_le_mul_of_nonneg_right hsql_le (Real.rpow_nonneg hx_pos.le _)
-        have h2 : x ^ (1 / 100 : ℝ) * x ^ (3 / 100 : ℝ) = x ^ (4 / 100 : ℝ) := by
-          rw [← Real.rpow_add hx_pos]; norm_num
+      have hprod : Real.sqrt (l : ℝ) * (2 * (32 * u ^ (3 / 100 : ℝ))) ≤ 64 * u ^ (4 / 100 : ℝ) := by
+        have h1 : Real.sqrt (l : ℝ) * u ^ (3 / 100 : ℝ) ≤ u ^ (1 / 100 : ℝ) * u ^ (3 / 100 : ℝ) :=
+          mul_le_mul_of_nonneg_right hsql_le (Real.rpow_nonneg hu_pos.le _)
+        have h2 : u ^ (1 / 100 : ℝ) * u ^ (3 / 100 : ℝ) = u ^ (4 / 100 : ℝ) := by
+          rw [← Real.rpow_add hu_pos]; norm_num
         linarith only [h1, h2]
       have hterm2_nn : 0 ≤ Real.sqrt (l : ℝ) * (80 * C_sharp) * X ^ (1 / 4 : ℝ) * (Real.sqrt (1 + |ω|) + X) := by
         positivity
       have hmul := mul_le_mul_of_nonneg_left (hcrude_int.trans (mul_le_mul_of_nonneg_left hint_le (by norm_num)))
         (Real.sqrt_nonneg (l : ℝ))
       linarith only [hmul, hprod, hterm2_nn]
-    · have hlg : x ^ (1 / 100 : ℝ) ≤ (l : ℝ) * 10 := le_of_not_gt hsm
+    · have hlg : u ^ (1 / 100 : ℝ) ≤ (l : ℝ) * 10 := le_of_not_gt hsm
       have hl3 : 3 ≤ l := by
         by_contra hlt3
         have hle2 : l ≤ 2 := by omega
@@ -7079,9 +7143,9 @@ private lemma expsum_vertical_split
         · subst hl2; rw [primSet_two_empty_closure] at hcard_pos; simp at hcard_pos
         · have hl1 : l = 1 := by omega
           subst hl1
-          have h10_lt : (10 : ℝ) < x ^ (1 / 100 : ℝ) := by
-            rw [Real.rpow_def_of_pos hx_pos]
-            have h4 : (4 : ℝ) ≤ X * (1 / 100 : ℝ) := by linarith only [hX_400]
+          have h10_lt : (10 : ℝ) < u ^ (1 / 100 : ℝ) := by
+            rw [Real.rpow_def_of_pos hu_pos]
+            have h4 : (4 : ℝ) ≤ Y * (1 / 100 : ℝ) := by linarith only [hX_400]
             have he4 : (10 : ℝ) < Real.exp 4 := by
               have h1 : (2 : ℝ) ≤ Real.exp 1 := by linarith only [Real.add_one_le_exp (1 : ℝ)]
               have heq : Real.exp 4 = Real.exp 1 * Real.exp 1 * Real.exp 1 * Real.exp 1 := by
@@ -7113,40 +7177,41 @@ private lemma expsum_vertical_split
         have h := hg_large_block 10 le_rfl hlg
         simpa [show (2 : ℝ) * 10 = 20 by norm_num] using h
       have hlow_bd : ∫ t in Icc (-10 : ℝ) 10, g t ≤ 20 * C_sharp * X ^ (1 / 4 : ℝ) := by
-        have hlog20 : (1 / 100 : ℝ) * X ≤ Real.log ((l : ℝ) * 20) := by
-          have h1 := Real.log_le_log (Real.rpow_pos_of_pos hx_pos _)
+        have hlog20 : (1 / 100 : ℝ) * Y ≤ Real.log ((l : ℝ) * 20) := by
+          have h1 := Real.log_le_log (Real.rpow_pos_of_pos hu_pos _)
             (hlg.trans (by linarith only [hl0] : (l : ℝ) * 10 ≤ (l : ℝ) * 20))
-          rwa [Real.log_rpow hx_pos] at h1
+          rwa [Real.log_rpow hu_pos] at h1
         have hD0_20 : D0 ≤ Real.log ((l : ℝ) * 20) := by linarith only [hX_D0, hlog20]
         have hη_20 : 1 / Real.log ((l : ℝ) * 20) ≤ η := by
-          dsimp [η]; rw [div_le_div_iff₀ (by linarith only [hlog20, hX0_pos]) hX0_pos]; linarith only [hlog20]
+          change 1 / Real.log ((l : ℝ) * 20) ≤ 100 / Y
+          rw [div_le_div_iff₀ (by linarith only [hlog20, hY0_pos]) hY0_pos]; linarith only [hlog20]
         exact (hLowBlk l η hl3 hcard_pos hD0_20 hη_20 hη_hi).trans
           (mul_le_mul_of_nonneg_left hη_pow (by positivity))
       have htot_c : ∫ t in Icc (-16 : ℝ) 16, ‖K t‖ * g t ≤
           80 * C_sharp * X ^ (1 / 4 : ℝ) * (Real.sqrt (1 + |ω|) + X) := by
         have h1 : ∫ t in Icc (-16 : ℝ) 16, ‖K t‖ * g t ≤ 80 * C_sharp * X ^ (1 / 4 : ℝ) := by
           linarith only [hcrude_int, hsplit_c, hneg_eq, h1016_le, h1020_bd, hlow_bd]
-        have h2 : 1 ≤ Real.sqrt (1 + |ω|) + X := by linarith only [Real.sqrt_nonneg (1 + |ω|), hX_400]
+        have h2 : 1 ≤ Real.sqrt (1 + |ω|) + X := by linarith only [Real.sqrt_nonneg (1 + |ω|), hX_ge400]
         exact h1.trans (le_mul_of_one_le_right (by positivity) h2)
       have hmul := mul_le_mul_of_nonneg_left htot_c (Real.sqrt_nonneg (l : ℝ))
-      have hsm_nn : 0 ≤ 64 * x ^ (4 / 100 : ℝ) := by positivity
+      have hsm_nn : 0 ≤ 64 * u ^ (4 / 100 : ℝ) := by positivity
       linarith only [hmul, hsm_nn, show Real.sqrt (l : ℝ) * (80 * C_sharp * X ^ (1 / 4 : ℝ) * (Real.sqrt (1 + |ω|) + X)) =
         Real.sqrt (l : ℝ) * (80 * C_sharp) * X ^ (1 / 4 : ℝ) * (Real.sqrt (1 + |ω|) + X) by ring]
   -- Apply dyadic_symmetric_cover to ‖K t‖ * g t (multiplied by √l)
   have hcover := dyadic_symmetric_cover
     (f := fun t => Real.sqrt (l : ℝ) * (‖K t‖ * g t))
-    (B := 72 * x ^ (4 / 100 : ℝ) + Real.sqrt (l : ℝ) * C_big * X ^ (1 / 4 : ℝ) * (Real.sqrt (1 + |ω|) + X))
+    (B := 72 * u ^ (4 / 100 : ℝ) + Real.sqrt (l : ℝ) * C_big * X ^ (1 / 4 : ℝ) * (Real.sqrt (1 + |ω|) + X))
     (hint_Kg.const_mul _) (fun t => mul_nonneg (Real.sqrt_nonneg _) (mul_nonneg (norm_nonneg _) (hg_nn t)))
     (fun N => by
       classical
       simp_rw [MeasureTheory.integral_const_mul]
       -- Split range N into small bands (l * 2^(k+4) < x^{1/100}) and large bands
-      let Psmall : ℕ → Prop := fun k => (l : ℝ) * (2 : ℝ) ^ (k + 4) < x ^ (1 / 100 : ℝ)
+      let Psmall : ℕ → Prop := fun k => (l : ℝ) * (2 : ℝ) ^ (k + 4) < u ^ (1 / 100 : ℝ)
       have hband_le : ∀ k : ℕ,
           Real.sqrt (l : ℝ) * (∫ t in Icc ((2 : ℝ) ^ (k + 4)) ((2 : ℝ) ^ (k + 5)), ‖K t‖ * g t) +
           Real.sqrt (l : ℝ) * (∫ t in Icc (-(2 : ℝ) ^ (k + 5)) (-(2 : ℝ) ^ (k + 4)), ‖K t‖ * g t) ≤
           if Psmall k then
-            4 * (Real.sqrt (l : ℝ))⁻¹ * (2 : ℝ) ^ (k + 4) * (l : ℝ) * x ^ (3 / 100 : ℝ)
+            4 * (Real.sqrt (l : ℝ))⁻¹ * (2 : ℝ) ^ (k + 4) * (l : ℝ) * u ^ (3 / 100 : ℝ)
           else
             Real.sqrt (l : ℝ) * (2 * C_sharp * X ^ (1 / 4 : ℝ)) * ((2 : ℝ) ^ (k + 4) * Sband (k + 4)) := by
         intro k
@@ -7178,23 +7243,23 @@ private lemma expsum_vertical_split
             (by rw [habs, show k + 4 + 1 = k + 5 by omega, h2B]; linarith only [ht.1])
         by_cases hsm : Psmall k
         · simp only [hsm, ite_true]
-          have hpt : ∀ t ∈ Icc B (2 * B), g t ≤ x ^ (3 / 100 : ℝ) := fun t ht => by
+          have hpt : ∀ t ∈ Icc B (2 * B), g t ≤ u ^ (3 / 100 : ℝ) := fun t ht => by
             apply hg_small_pt
             have habs : |t| = t := abs_of_pos (by linarith only [ht.1, hB0])
             rw [habs]
             have h2t : 2 + t ≤ 4 * B := by linarith only [ht.2, hB16]
-            have hsm' : (l : ℝ) * B < x ^ (1 / 100 : ℝ) := hsm
+            have hsm' : (l : ℝ) * B < u ^ (1 / 100 : ℝ) := hsm
             nlinarith only [hl0, h2t, hsm']
-          have hint_g : ∫ t in Icc B (2 * B), g t ≤ B * x ^ (3 / 100 : ℝ) := by
-            have h1 : ∫ t in Icc B (2 * B), g t ≤ ∫ _t in Icc B (2 * B), x ^ (3 / 100 : ℝ) :=
+          have hint_g : ∫ t in Icc B (2 * B), g t ≤ B * u ^ (3 / 100 : ℝ) := by
+            have h1 : ∫ t in Icc B (2 * B), g t ≤ ∫ _t in Icc B (2 * B), u ^ (3 / 100 : ℝ) :=
               setIntegral_mono_on hg_cont.integrableOn_Icc continuous_const.integrableOn_Icc measurableSet_Icc hpt
             rw [setIntegral_const, smul_eq_mul, Measure.real_def, Real.volume_Icc, ENNReal.toReal_ofReal (by linarith only [hB0])] at h1
             linarith only [h1]
           have hboth : (∫ t in Icc B (2 * B), ‖K t‖ * g t) + (∫ t in Icc (-(2 * B)) (-B), ‖K t‖ * g t) ≤
-              4 * B * x ^ (3 / 100 : ℝ) := by
+              4 * B * u ^ (3 / 100 : ℝ) := by
             have hS2 : Sband (k + 4) ≤ 2 := hSband_le_2 (k + 4)
             have hint_nn : 0 ≤ ∫ t in Icc B (2 * B), g t := setIntegral_nonneg measurableSet_Icc fun t _ => hg_nn t
-            have h1 : Sband (k + 4) * ∫ t in Icc B (2 * B), g t ≤ 2 * (B * x ^ (3 / 100 : ℝ)) :=
+            have h1 : Sband (k + 4) * ∫ t in Icc B (2 * B), g t ≤ 2 * (B * u ^ (3 / 100 : ℝ)) :=
               mul_le_mul hS2 hint_g hint_nn (by norm_num)
             linarith only [hpos_le, hneg_le, h1]
           have hsq_id : Real.sqrt (l : ℝ) = (Real.sqrt (l : ℝ))⁻¹ * (l : ℝ) := by
@@ -7205,13 +7270,13 @@ private lemma expsum_vertical_split
                 Real.sqrt (l : ℝ) * (∫ t in Icc (-(2 * B)) (-B), ‖K t‖ * g t)
               = Real.sqrt (l : ℝ) * ((∫ t in Icc B (2 * B), ‖K t‖ * g t) +
                   (∫ t in Icc (-(2 * B)) (-B), ‖K t‖ * g t)) := by ring
-            _ ≤ Real.sqrt (l : ℝ) * (4 * B * x ^ (3 / 100 : ℝ)) :=
+            _ ≤ Real.sqrt (l : ℝ) * (4 * B * u ^ (3 / 100 : ℝ)) :=
                 mul_le_mul_of_nonneg_left hboth (Real.sqrt_nonneg _)
-            _ = 4 * (Real.sqrt (l : ℝ))⁻¹ * B * (l : ℝ) * x ^ (3 / 100 : ℝ) := by
+            _ = 4 * (Real.sqrt (l : ℝ))⁻¹ * B * (l : ℝ) * u ^ (3 / 100 : ℝ) := by
                 conv_lhs => rw [hsq_id]
                 ring
         · simp only [hsm, ite_false]
-          have hlg : x ^ (1 / 100 : ℝ) ≤ (l : ℝ) * B := le_of_not_gt hsm
+          have hlg : u ^ (1 / 100 : ℝ) ≤ (l : ℝ) * B := le_of_not_gt hsm
           have hbg := hg_large_block B (by linarith only [hB16]) hlg
           have h1 : Sband (k + 4) * ∫ t in Icc B (2 * B), g t ≤
               Sband (k + 4) * (B * C_sharp * X ^ (1 / 4 : ℝ)) :=
@@ -7231,7 +7296,7 @@ private lemma expsum_vertical_split
             (Real.sqrt (l : ℝ) * (∫ t in Icc ((2 : ℝ) ^ (k + 4)) ((2 : ℝ) ^ (k + 5)), ‖K t‖ * g t) +
              Real.sqrt (l : ℝ) * (∫ t in Icc (-(2 : ℝ) ^ (k + 5)) (-(2 : ℝ) ^ (k + 4)), ‖K t‖ * g t)) ≤
           (∑ k ∈ (Finset.range N).filter Psmall,
-            4 * (Real.sqrt (l : ℝ))⁻¹ * (2 : ℝ) ^ (k + 4) * (l : ℝ) * x ^ (3 / 100 : ℝ)) +
+            4 * (Real.sqrt (l : ℝ))⁻¹ * (2 : ℝ) ^ (k + 4) * (l : ℝ) * u ^ (3 / 100 : ℝ)) +
           (∑ k ∈ (Finset.range N).filter (fun k => ¬ Psmall k),
             Real.sqrt (l : ℝ) * (2 * C_sharp * X ^ (1 / 4 : ℝ)) * ((2 : ℝ) ^ (k + 4) * Sband (k + 4))) := by
         refine (Finset.sum_le_sum fun k _ => hband_le k).trans_eq ?_
@@ -7241,30 +7306,30 @@ private lemma expsum_vertical_split
         · refine Finset.sum_congr rfl fun k hk => by simp only [(Finset.mem_filter.mp hk).2, ite_false]
       -- Bound small band sum ≤ 8 * x^{4/100}
       have hsmall_sum_le : ∑ k ∈ (Finset.range N).filter Psmall,
-            4 * (Real.sqrt (l : ℝ))⁻¹ * (2 : ℝ) ^ (k + 4) * (l : ℝ) * x ^ (3 / 100 : ℝ) ≤
-          8 * x ^ (4 / 100 : ℝ) := by
+            4 * (Real.sqrt (l : ℝ))⁻¹ * (2 : ℝ) ^ (k + 4) * (l : ℝ) * u ^ (3 / 100 : ℝ) ≤
+          8 * u ^ (4 / 100 : ℝ) := by
         have hfilt_eq : (Finset.range N).filter Psmall =
-            (Finset.range N).filter (fun k => (2 : ℝ) ^ (k + 4) < x ^ (1 / 100 : ℝ) / (l : ℝ)) := by
+            (Finset.range N).filter (fun k => (2 : ℝ) ^ (k + 4) < u ^ (1 / 100 : ℝ) / (l : ℝ)) := by
           ext k; simp only [Finset.mem_filter, Psmall, lt_div_iff₀ hl0, mul_comm]
         rw [hfilt_eq]
-        have hfactor : ∑ k ∈ (Finset.range N).filter (fun k => (2 : ℝ) ^ (k + 4) < x ^ (1 / 100 : ℝ) / (l : ℝ)),
-              4 * (Real.sqrt (l : ℝ))⁻¹ * (2 : ℝ) ^ (k + 4) * (l : ℝ) * x ^ (3 / 100 : ℝ) =
-            (4 * (Real.sqrt (l : ℝ))⁻¹ * (l : ℝ) * x ^ (3 / 100 : ℝ)) *
-              ∑ k ∈ (Finset.range N).filter (fun k => (2 : ℝ) ^ (k + 4) < x ^ (1 / 100 : ℝ) / (l : ℝ)),
+        have hfactor : ∑ k ∈ (Finset.range N).filter (fun k => (2 : ℝ) ^ (k + 4) < u ^ (1 / 100 : ℝ) / (l : ℝ)),
+              4 * (Real.sqrt (l : ℝ))⁻¹ * (2 : ℝ) ^ (k + 4) * (l : ℝ) * u ^ (3 / 100 : ℝ) =
+            (4 * (Real.sqrt (l : ℝ))⁻¹ * (l : ℝ) * u ^ (3 / 100 : ℝ)) *
+              ∑ k ∈ (Finset.range N).filter (fun k => (2 : ℝ) ^ (k + 4) < u ^ (1 / 100 : ℝ) / (l : ℝ)),
                 (2 : ℝ) ^ (k + 4) := by
           rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun k _ => by ring
         rw [hfactor]
-        have hpow_le := small_dyadic_pow_sum_le (div_pos (Real.rpow_pos_of_pos hx_pos (1 / 100 : ℝ)) hl0) N
-        have h1 := mul_le_mul_of_nonneg_left hpow_le (by positivity : 0 ≤ 4 * (Real.sqrt (l : ℝ))⁻¹ * (l : ℝ) * x ^ (3 / 100 : ℝ))
-        have hsimp : 4 * (Real.sqrt (l : ℝ))⁻¹ * (l : ℝ) * x ^ (3 / 100 : ℝ) * (2 * (x ^ (1 / 100 : ℝ) / (l : ℝ))) =
-            8 * (Real.sqrt (l : ℝ))⁻¹ * (x ^ (3 / 100 : ℝ) * x ^ (1 / 100 : ℝ)) := by
+        have hpow_le := small_dyadic_pow_sum_le (div_pos (Real.rpow_pos_of_pos hu_pos (1 / 100 : ℝ)) hl0) N
+        have h1 := mul_le_mul_of_nonneg_left hpow_le (by positivity : 0 ≤ 4 * (Real.sqrt (l : ℝ))⁻¹ * (l : ℝ) * u ^ (3 / 100 : ℝ))
+        have hsimp : 4 * (Real.sqrt (l : ℝ))⁻¹ * (l : ℝ) * u ^ (3 / 100 : ℝ) * (2 * (u ^ (1 / 100 : ℝ) / (l : ℝ))) =
+            8 * (Real.sqrt (l : ℝ))⁻¹ * (u ^ (3 / 100 : ℝ) * u ^ (1 / 100 : ℝ)) := by
           field_simp [hl0.ne']; ring
-        rw [hsimp, ← Real.rpow_add hx_pos] at h1
+        rw [hsimp, ← Real.rpow_add hu_pos] at h1
         have hinv_le1 : (Real.sqrt (l : ℝ))⁻¹ ≤ 1 :=
           inv_le_one_of_one_le₀ (Real.one_le_sqrt.mpr (by exact_mod_cast hl1))
         have hnorm_e : (3 / 100 : ℝ) + 1 / 100 = 4 / 100 := by norm_num
         rw [hnorm_e] at h1
-        exact h1.trans (by nlinarith only [hinv_le1, Real.rpow_nonneg hx_pos.le (4 / 100 : ℝ)])
+        exact h1.trans (by nlinarith only [hinv_le1, Real.rpow_nonneg hu_pos.le (4 / 100 : ℝ)])
       -- Bound large band sum ≤ √l * (2 * C_osc * C_sharp) * X^{1/4} * (√(1 + |ω|) + X)
       have hlarge_sum_le : ∑ k ∈ (Finset.range N).filter (fun k => ¬ Psmall k),
             Real.sqrt (l : ℝ) * (2 * C_sharp * X ^ (1 / 4 : ℝ)) * ((2 : ℝ) ^ (k + 4) * Sband (k + 4)) ≤
@@ -7292,7 +7357,7 @@ private lemma expsum_vertical_split
           ∑ k ∈ Finset.range N,
             (Real.sqrt (l : ℝ) * (∫ t in Icc ((2 : ℝ) ^ (k + 4)) ((2 : ℝ) ^ (k + 5)), ‖K t‖ * g t) +
              Real.sqrt (l : ℝ) * (∫ t in Icc (-(2 : ℝ) ^ (k + 5)) (-(2 : ℝ) ^ (k + 4)), ‖K t‖ * g t)) ≤
-          72 * x ^ (4 / 100 : ℝ) + Real.sqrt (l : ℝ) * C_big * X ^ (1 / 4 : ℝ) * (Real.sqrt (1 + |ω|) + X) := by
+          72 * u ^ (4 / 100 : ℝ) + Real.sqrt (l : ℝ) * C_big * X ^ (1 / 4 : ℝ) * (Real.sqrt (1 + |ω|) + X) := by
         have hCbig_eq : Real.sqrt (l : ℝ) * (80 * C_sharp) * X ^ (1 / 4 : ℝ) * (Real.sqrt (1 + |ω|) + X) +
             Real.sqrt (l : ℝ) * (2 * C_osc * C_sharp) * X ^ (1 / 4 : ℝ) * (Real.sqrt (1 + |ω|) + X) =
             Real.sqrt (l : ℝ) * C_big * X ^ (1 / 4 : ℝ) * (Real.sqrt (1 + |ω|) + X) := by
@@ -7301,6 +7366,27 @@ private lemma expsum_vertical_split
       exact hcomb_N)
   rw [MeasureTheory.integral_const_mul] at hcover
   exact hcover
+
+private lemma expsum_vertical_split
+    (hGRH : ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
+      0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2)
+    (flag : Bool) :
+    ∃ C_big x0_v : ℝ, 0 < C_big ∧ Real.exp 2 ≤ x0_v ∧
+      ∀ (x ω : ℝ), x0_v ≤ x →
+        let X : ℝ := Real.log x
+        let η : ℝ := 100 / X
+        let z : ℝ := (⌊x⌋₊ : ℝ) + 1 / 2
+        let H : ℝ := 4 * z
+        ∀ (l : ℕ) [NeZero l], 0 < (ApAllModuli.primSet l).card →
+          Real.sqrt (l : ℝ) *
+            ((1 / ((ApAllModuli.primSet l).card : ℝ)) *
+              ∑ χ ∈ ApAllModuli.primSet l,
+                ∫ t : ℝ, ‖ExpsumKernel.Kω H ω (SingleModulusHybrid.lineS η t)‖ *
+                  ‖ApAllModuli.Fg flag χ (SingleModulusHybrid.lineS η t)‖) ≤
+          72 * x ^ (4 / 100 : ℝ) +
+            Real.sqrt (l : ℝ) * C_big * X ^ (1 / 4 : ℝ) * (Real.sqrt (1 + |ω|) + X) := by
+  obtain ⟨C, x0, hC, hx0, h⟩ := expsum_vertical_split_at_scale hGRH flag
+  exact ⟨C, x0, hC, hx0, fun x ω hx => h x x ω hx le_rfl⟩
 
 /-- Elementary parameter bounds for `√q * (√(1 + |ω|) + X)` and `(√z / (2π)) * z^η`. -/
 private lemma expsum_dirichlet_param_bounds {x : ℝ} {q : ℕ} {β : ℝ}

@@ -1,1020 +1,390 @@
-⚠ [18376/18409] Replayed Conjectures.NegMoments.SingleModulusHybridMoment
-info: Conjectures/NegMoments/SingleModulusHybridMoment.lean:753:15: Try this:
-  [apply] ring_nf
-  
-  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
-    
-  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:753:6: Unused tactic linter: `congr 2` does not change the goal.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:3890:20: Variable name `hC1H` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hC1H
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:5425:48: Variable name `hη0` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hη0
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:5671:8: Variable name `ε` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _ε
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:6564:47: Variable name `hrθ` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hrθ
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:6564:61: Variable name `hc` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hc
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:6761:39: Variable name `hθ0` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hθ0
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:6767:5: Variable name `hm0_pos` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hm0_pos
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:6871:5: Variable name `hθ0` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hθ0
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:7619:71: Variable name `hab` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hab
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:7774:93: Variable name `hLt` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hLt
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:7939:5: Variable name `hθ0` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hθ0
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [18382/18409] Replayed Conjectures.Goldbach.SelbergSharpLargeSieve
-warning: Conjectures/Goldbach/SelbergSharpLargeSieve.lean:1349:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
-If you'd rather continue using `push_neg` in your project, you can implement it as follows:
-```
-open Lean.Parser.Tactic in
-macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
-  `(tactic| push $cfg:optConfig Not $[$loc]?)
-```
-ℹ [18386/18409] Replayed Conjectures.NegMoments.CriticalEndpointDirichletMoment
-info: Conjectures/NegMoments/CriticalEndpointDirichletMoment.lean:4285:65: Try this:
-  [apply] ring_nf
-  
-  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
-    
-  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-info: Conjectures/NegMoments/CriticalEndpointDirichletMoment.lean:5690:110: Try this:
-  [apply] ring_nf
-  
-  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
-    
-  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-info: Conjectures/NegMoments/CriticalEndpointDirichletMoment.lean:5867:66: Try this:
-  [apply] ring_nf
-  
-  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
-    
-  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-info: Conjectures/NegMoments/CriticalEndpointDirichletMoment.lean:6090:72: Try this:
-  [apply] ring_nf
-  
-  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
-    
-  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-⚠ [18394/18409] Replayed Conjectures.NegMoments.ApAllModuliGrhClosure
-warning: Conjectures/NegMoments/ApAllModuliGrhClosure.lean:3732:8: Variable name `ε` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _ε
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/ApAllModuliGrhClosure.lean:4182:47: Variable name `hrθ` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hrθ
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/ApAllModuliGrhClosure.lean:4182:61: Variable name `hc` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hc
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/ApAllModuliGrhClosure.lean:4379:39: Variable name `hθ0` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hθ0
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/ApAllModuliGrhClosure.lean:4385:5: Variable name `hm0_pos` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hm0_pos
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/ApAllModuliGrhClosure.lean:4489:5: Variable name `hθ0` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hθ0
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/ApAllModuliGrhClosure.lean:5238:71: Variable name `hab` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hab
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/ApAllModuliGrhClosure.lean:5393:93: Variable name `hLt` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hLt
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/ApAllModuliGrhClosure.lean:5542:5: Variable name `hθ0` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hθ0
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/ApAllModuliGrhClosure.lean:8355:6: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: Conjectures/NegMoments/ApAllModuliGrhClosure.lean:8452:2: Try this: 
-  haveI̵
-
-The goal is a proposition, so `have` is preferred over `haveI`.
-The difference between `have` and `haveI` is that `haveI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: Conjectures/NegMoments/ApAllModuliGrhClosure.lean:8475:2: Try this: 
-  haveI̵
-
-The goal is a proposition, so `have` is preferred over `haveI`.
-The difference between `have` and `haveI` is that `haveI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: Conjectures/NegMoments/ApAllModuliGrhClosure.lean:8805:21: Variable name `hD0_s` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hD0_s
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/ApAllModuliGrhClosure.lean:9017:6: Try this: 
-  haveI̵
-
-The goal is a proposition, so `have` is preferred over `haveI`.
-The difference between `have` and `haveI` is that `haveI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: Conjectures/NegMoments/ApAllModuliGrhClosure.lean:9144:10: Try this: 
-  haveI̵
-
-The goal is a proposition, so `have` is preferred over `haveI`.
-The difference between `have` and `haveI` is that `haveI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-⚠ [18396/18409] Replayed Conjectures.NegMoments.BdhUncenteredVarianceClosure
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:216:36: `simp` already closes the goal
-
-Hint: Use `simp` instead of `simpa`:
-  [apply] simp at hr
-
-Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:330:37: `simp` already closes the goal
-
-Hint: Use `simp` instead of `simpa`:
-  [apply] simp at hs
-
-Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:375:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:375:15: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:477:51: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:477:47: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:477:51: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:518:10: `simp` already closes the goal
-
-Hint: Use `simp` instead of `simpa`:
-  [apply] simp [hn]
-
-Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:731:13: `simp` already closes the goal
-
-Hint: Use `simp` instead of `simpa`:
-  [apply] simp
-
-Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:744:13: `simp` already closes the goal
-
-Hint: Use `simp` instead of `simpa`:
-  [apply] simp
-
-Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:1011:6: Unused tactic linter: `push_cast` does not change the goal.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-info: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:1335:6: Try this:
-  [apply] ring_nf
-  
-  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
-    
-  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:1334:6: Unused tactic linter: `congr 2` does not change the goal.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:1889:25: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:1987:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:1987:34: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:2044:18: This simp argument is unused:
-  norm_mul
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [a', ph, Complex.norm_natCast_cpow_of_pos (Finset.mem_Icc.mp hn).1, Complex.mul_re]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:2350:44: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:2354:28: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:2350:40: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:2350:44: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:2354:24: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:2354:28: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:2373:52: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:2373:48: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:2373:52: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:2500:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:2507:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:2500:20: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:2507:4: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:2524:48: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:2524:44: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:2524:48: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:2527:5: Variable name `hD` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hD
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:2926:2: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:3052:4: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:3114:69: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:3114:65: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:3114:69: Unused tactic linter: `omega` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:3239:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:3239:33: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:3467:58: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:3467:54: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:3467:58: Unused tactic linter: `norm_num` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:3469:45: Variable name `hX` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hX
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:3497:2: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:3554:73: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:3554:69: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:3554:73: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:3738:38: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:3738:34: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:3738:38: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4077:6: Unused tactic linter: `change LSeries.convolution (ch * lam) ch = _` does not change the goal.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4116:4: Try this: 
-  haveI̵
-
-The goal is a proposition, so `have` is preferred over `haveI`.
-The difference between `have` and `haveI` is that `haveI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4111:51: This simp argument is unused:
-  Nat.sub_le
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [D]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4131:52: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4141:40: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4131:48: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4131:52: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4141:36: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4141:40: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4156:21: `dif_pos` has been deprecated: Use `dite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4211:47: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4211:43: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4211:47: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4376:10: This simp argument is unused:
-  f
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [χ.map_nonunit hnu]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4421:37: `simp` already closes the goal
-
-Hint: Use `simp` instead of `simpa`:
-  [apply] simp at hs
-
-Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4426:36: `if_false` has been deprecated: Use `ite_false` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4428:16: `if_true` has been deprecated: Use `ite_true` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4443:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4458:77: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4458:77: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4468:37: `simp` already closes the goal
-
-Hint: Use `simp` instead of `simpa`:
-  [apply] simp at hs1
-
-Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4472:10: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4530:6: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4560:45: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4584:37: `if_false` has been deprecated: Use `ite_false` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4549:39: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4549:35: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4549:39: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4598:37: `if_false` has been deprecated: Use `ite_false` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4601:18: `if_true` has been deprecated: Use `ite_true` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4640:17: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4644:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4690:37: `if_false` has been deprecated: Use `ite_false` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4798:83: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4798:79: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4798:83: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4839:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4839:24: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4924:4: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4925:4: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:4963:2: Unused tactic linter: `change
-  (K ^ 2 * ∫ t : ℝ, w t) * (∫ t : ℝ, w t * windowEnergy R η t) = _` does not change the goal.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5134:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5195:56: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5258:31: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5258:31: This simp argument is unused:
-  if_pos rfl
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [primitiveInverse, ↓reduceIte, norm_mul, norm_inv]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5358:6: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5360:33: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5310:39: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5310:35: Unused tactic linter: `<;>` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5310:39: Unused tactic linter: `ring` is never executed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5512:2: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5521:4: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5543:38: `if_false` has been deprecated: Use `ite_false` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5545:18: `if_true` has been deprecated: Use `ite_true` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5601:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5605:59: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5601:66: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5605:59: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5796:79: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5796:79: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5805:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5831:15: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5831:41: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5848:23: `dif_pos` has been deprecated: Use `dite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5863:16: Unused tactic linter: `change 2 * familyMean (Q / m) F + 2 * familyMean (Q / m) G ≤ _` does not change the goal.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [18398/18409] Replayed Conjectures.NegMoments.ExpsumUniformGrhClosure
-info: Conjectures/NegMoments/ExpsumUniformGrhClosure.lean:1493:15: Try this:
-  [apply] ring_nf
-  
-  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
-    
-  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-warning: Conjectures/NegMoments/ExpsumUniformGrhClosure.lean:1493:6: Unused tactic linter: `congr 2` does not change the goal.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/ExpsumUniformGrhClosure.lean:2937:48: Variable name `hprim` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hprim
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/ExpsumUniformGrhClosure.lean:2941:8: Variable name `ε` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _ε
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/ExpsumUniformGrhClosure.lean:3410:47: Variable name `hrθ` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hrθ
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/ExpsumUniformGrhClosure.lean:3410:61: Variable name `hc` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hc
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/ExpsumUniformGrhClosure.lean:3607:39: Variable name `hθ0` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hθ0
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/ExpsumUniformGrhClosure.lean:3613:5: Variable name `hm0_pos` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hm0_pos
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/ExpsumUniformGrhClosure.lean:3717:5: Variable name `hθ0` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hθ0
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/ExpsumUniformGrhClosure.lean:4467:71: Variable name `hab` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hab
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/ExpsumUniformGrhClosure.lean:4622:93: Variable name `hLt` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hLt
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/ExpsumUniformGrhClosure.lean:4771:5: Variable name `hθ0` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hθ0
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/ExpsumUniformGrhClosure.lean:6572:29: Variable name `hf_nn` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hf_nn
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/ExpsumUniformGrhClosure.lean:6599:10: Unused tactic linter: `rw [hR5]` does not change the goal.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-✔ [18402/18409] Built MertensRH.APDischarges (4.1s)
-✔ [18404/18409] Built MertensRH (3.3s)
-ℹ [18407/18409] Built AxiomsAudit (3.4s)
-info: AxiomsAudit.lean:9:0: 'MertensRH.hankelMain_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:10:0: 'MertensRH.hankelMain_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:11:0: 'MertensRH.generalizedMobius_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:12:0: 'MertensRH.generalizedMobius_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:13:0: 'MertensRH.liouville_pole_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:14:0: 'MertensRH.successful_bandwidth_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:15:0: 'MertensRH.badScaleV_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:16:0: 'MertensRH.exists_bad_scale_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:17:0: 'MertensRH.kappa_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:18:0: 'MertensRH.concave_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:19:0: 'MertensRH.logarithmic_block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:20:0: 'MertensRH.floor_block_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:21:0: 'MertensRH.high_tail_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:22:0: 'MertensRH.z_one_add_log_inv_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:23:0: 'MertensRH.middle_parameters_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:24:0: 'MertensRH.middle_scale_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:25:0: 'MertensRH.scale_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:26:0: 'MertensRH.middle_band_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:27:0: 'MertensRH.last_qBlock_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:28:0: 'MertensRH.last_block_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:29:0: 'MertensRH.bad_scale_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:30:0: 'MertensRH.contourScale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:31:0: 'MertensRH.contourScale_eq_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:32:0: 'MertensRH.contour_balance_first' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:33:0: 'MertensRH.optimalA_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:34:0: 'MertensRH.contour_balance_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:35:0: 'MertensRH.contour_balance_optimal_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:36:0: 'MertensRH.contour_balance_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:37:0: 'MertensRH.top_edge_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:38:0: 'MertensRH.top_edge_split' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:39:0: 'MertensRH.zero_free_disk_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:40:0: 'MertensRH.euler_maclaurin_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:41:0: 'MertensRH.euler_maclaurin_disk_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:42:0: 'MertensRH.euler_maclaurin_zero_free' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:43:0: 'MertensRH.disk_G_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:44:0: 'MertensRH.euler_maclaurin_model' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:45:0: 'MertensRH.hankel_exponent_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:46:0: 'MertensRH.hankel_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:47:0: 'MertensRH.exists_blockCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:48:0: 'MertensRH.leastJ_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:49:0: 'MertensRH.leastJ_min' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:50:0: 'MertensRH.leastJ_eq_four' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:51:0: 'MertensRH.dynamic_previous' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:52:0: 'MertensRH.dynamic_H_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:53:0: 'MertensRH.dynamic_bandwidth' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:54:0: 'MertensRH.eventually_linear_log' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:55:0: 'MertensRH.bandwidth_log_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:56:0: 'MertensRH.exists_bandwidth_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:57:0: 'MertensRH.bandwidthConstant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:58:0: 'MertensRH.exists_dynamic_log_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:59:0: 'MertensRH.exists_uniform_slope_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:60:0: 'MertensRH.primitiveCount_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:61:0: 'MertensRH.primitiveGram_model' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:62:0: 'MertensRH.divisor_budget_model' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:63:0: 'MertensRH.squarefreeMass_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:64:0: 'MertensRH.conductor_length_model' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:65:0: 'MertensRH.normalizedGram_model' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:66:0: 'MertensRH.normalizedGram_model_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:67:0: 'MertensRH.extension_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:68:0: 'MertensRH.normalized_primitive_gram_norm_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:69:0: 'MertensRH.normalized_primitive_gram_log_length' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:70:0: 'MertensRH.gram_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:71:0: 'MertensRH.gram_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:72:0: 'MertensRH.gram_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:73:0: 'MertensRH.residue_filter_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:74:0: 'MertensRH.gram_offdiag_row' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:75:0: 'MertensRH.divisorMass_le_squarefreeMass' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:76:0: 'MertensRH.gram_row_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:77:0: 'MertensRH.exp_neg_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:78:0: 'MertensRH.H_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:79:0: 'MertensRH.H_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:80:0: 'MertensRH.exp_neg_H' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:81:0: 'MertensRH.H_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:82:0: 'MertensRH.H_le_exp_div' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:83:0: 'MertensRH.exp_neg_lt_H' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:84:0: 'MertensRH.H_four_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:85:0: 'MertensRH.four_sub_H_four' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:86:0: 'MertensRH.hankel_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:87:0: 'MertensRH.hankel_majorant_littleO' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:88:0: 'MertensRH.highKernel_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:89:0: 'MertensRH.highKernel_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:90:0: 'MertensRH.highTailMass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:91:0: 'MertensRH.layered_integral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:92:0: 'MertensRH.absorb_layered_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:93:0: 'MertensRH.perronExponent_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:94:0: 'MertensRH.z11_generalized_mobius_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:95:0: 'MertensRH.contourScale_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:96:0: 'MertensRH.z11_classical_mertens_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:97:0: 'MertensRH.z11_liouville_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:98:0: 'MertensRH.exists_log_sqrt_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:99:0: 'MertensRH.good_moment_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:100:0: 'MertensRH.goodThreshold_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:101:0: 'MertensRH.good_parameter_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:102:0: 'MertensRH.middleD_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:103:0: 'MertensRH.block_tail_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:104:0: 'MertensRH.negativeMoment_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:105:0: 'MertensRH.weightedProbability_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:106:0: 'MertensRH.singleLine_inputs_inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:107:0: 'MertensRH.perron_inputs_inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:108:0: 'MertensRH.model_parameters_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:109:0: 'MertensRH.perron_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:110:0: 'MertensRH.perron_balanced_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:111:0: 'MertensRH.leftResidues_card' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:112:0: 'MertensRH.rightResidues_card' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:113:0: 'MertensRH.offResidues_card' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:114:0: 'MertensRH.E_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:115:0: 'MertensRH.U_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:116:0: 'MertensRH.E_eq_U_div' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:117:0: 'MertensRH.U_eq_exp_div_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:118:0: 'MertensRH.E_eq_exp_div_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:119:0: 'MertensRH.log_E' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:120:0: 'MertensRH.log_U' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:121:0: 'MertensRH.E_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:122:0: 'MertensRH.gram_full_row' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:123:0: 'MertensRH.schur_gram_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:124:0: 'MertensRH.single_conductor_density_free' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:125:0: 'MertensRH.logarithmic_length_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:126:0: 'MertensRH.shorteningMargin_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:127:0: 'MertensRH.conductor_overhead_from_log_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:128:0: 'MertensRH.log_two_lt_four_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:129:0: 'MertensRH.schur_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:130:0: 'MertensRH.schur_quadratic_on' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:131:0: 'MertensRH.squarefree_divisor_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:132:0: 'MertensRH.floor_row_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:133:0: 'MertensRH.momentConstant_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:134:0: 'MertensRH.z11_single_line_negative_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:135:0: 'MertensRH.exists_perron_start' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:136:0: 'MertensRH.fejerEnvelope_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:137:0: 'MertensRH.fejer_envelope_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:138:0: 'MertensRH.high_fejer_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:141:0: 'MertensRH.zero_apCoarsePerronInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:142:0: 'MertensRH.ap_all_polylog_of_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:143:0: 'MertensRH.ap_all_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:144:0: 'MertensRH.z13_ap_liouville_all_classes_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:147:0: 'MertensRH.apSum_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:148:0: 'MertensRH.abs_apSum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:151:0: 'MertensRH.zero_apCharacterPerronInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:152:0: 'MertensRH.ap_unit_polylog_of_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:153:0: 'MertensRH.ap_unit_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:154:0: 'MertensRH.z13_ap_mobius_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:157:0: 'MertensRH.apSum_divisor_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:158:0: 'MertensRH.apSum_gcd_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:159:0: 'MertensRH.liouville_apSum_gcd_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:162:0: 'MertensRH.apTransition_inputs_inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:163:0: 'MertensRH.ap_transition_analytic_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:164:0: 'MertensRH.ap_transition_min' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:165:0: 'MertensRH.ap_transition_all_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:166:0: 'MertensRH.ap_transition_unified_min' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:167:0: 'MertensRH.polylog_conductor_exponential_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:168:0: 'MertensRH.z13_ap_subpolynomial_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:171:0: 'MertensRH.commonRareSet_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:172:0: 'MertensRH.commonRareSet_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:173:0: 'MertensRH.commonRareSet_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:174:0: 'MertensRH.commonRareSet_volume_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:175:0: 'MertensRH.exists_common_rare_set' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:178:0: 'MertensRH.curved_model_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:179:0: 'MertensRH.Y_model_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:180:0: 'MertensRH.curved_model_lintegral' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:181:0: 'MertensRH.curved_model_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:184:0: 'MertensRH.blockCriterion_log_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:185:0: 'MertensRH.curved_envelope_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:188:0: 'MertensRH.rareA_tendsto_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:189:0: 'MertensRH.rareW_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:190:0: 'MertensRH.log_rareW' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:191:0: 'MertensRH.exp_twice_rareA' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:192:0: 'MertensRH.rareF_ge_twenty_D' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:193:0: 'MertensRH.eventually_curved_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:194:0: 'MertensRH.exists_curved_envelope_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:197:0: 'MertensRH.primitiveAF_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:198:0: 'MertensRH.primitiveCount_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:199:0: 'MertensRH.primitiveCount_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:200:0: 'MertensRH.primitiveCount_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:201:0: 'MertensRH.eulerBase_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:202:0: 'MertensRH.A_ql_eq_div' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:203:0: 'MertensRH.euler_divisor_weight_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:206:0: 'MertensRH.euler_divisor_weight_le_prime_product' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:207:0: 'MertensRH.euler_divisor_weight_lt_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:210:0: 'MertensRH.small_euler_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:213:0: 'MertensRH.euler_increment_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:214:0: 'MertensRH.prime_euler_product_lt_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:217:0: 'MertensRH.primitiveCount_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:218:0: 'MertensRH.primitiveCount_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:219:0: 'MertensRH.primitiveCount_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:220:0: 'MertensRH.primitiveCount_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:221:0: 'MertensRH.omega_factorial_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:222:0: 'MertensRH.primitive_density_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:223:0: 'MertensRH.squarefreeMass_eq_primeFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:226:0: 'MertensRH.omega_lt_explicit_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:227:0: 'MertensRH.density_log_lt_explicit_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:228:0: 'MertensRH.hybrid_density_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:231:0: 'MertensRH.fejer_support_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:232:0: 'MertensRH.fejer_kernel_row' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:233:0: 'MertensRH.hybrid_fejer_density_free' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:234:0: 'MertensRH.hybridFejer_identity_inputs_inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:235:0: 'MertensRH.hybridFejer_singleton_energy_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:236:0: 'MertensRH.hybridFejer_positive_singleton_model' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:239:0: 'MertensRH.fejer_support_step' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:240:0: 'MertensRH.hybrid_single_conductor_exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:243:0: 'MertensRH.hybrid_normal_length_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:244:0: 'MertensRH.hybrid_single_conductor_density_free' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:245:0: 'MertensRH.hybridGram_inputs_inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:248:0: 'MertensRH.hybrid_threshold_positive_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:251:0: 'MertensRH.window_residues_card' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:252:0: 'MertensRH.gram_window_offdiag_row' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:255:0: 'MertensRH.rightEdgeFactor_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:256:0: 'MertensRH.right_edge_exp_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:257:0: 'MertensRH.right_edge_profile_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:258:0: 'MertensRH.rightEdgeScalarCost_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:259:0: 'MertensRH.rightEdgeScalarCost_sqrt_isLittleO' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:260:0: 'MertensRH.rightEdgeScalarCost_sqrt_log_sq_isLittleO' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:263:0: 'MertensRH.right_edge_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:264:0: 'MertensRH.right_edge_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:265:0: 'MertensRH.right_edge_budget_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:268:0: 'MertensRH.riemannZeta_eulerMaclaurinInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:269:0: 'MertensRH.riemannZeta_disk_zero_free' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:270:0: 'MertensRH.primitiveGramInputs_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:271:0: 'MertensRH.single_conductor_density_free_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:272:0: 'MertensRH.normalizedGramOperatorInputs_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:273:0: 'MertensRH.normalized_primitive_gram_norm_le_two_unconditional' depends on axioms: [propext,
+Author: nap
+Lean 4.36.0 sequential verified build (all modules EXIT=0)
+MOD MertensRH.HFunction EXIT=0 TIME=19.00s
+MOD MertensRH.DynamicBlocks EXIT=0 TIME=21.11s
+MOD MertensRH.Scales EXIT=0 TIME=18.70s
+MOD MertensRH.BlockDeficit EXIT=0 TIME=22.11s
+MOD MertensRH.TailBounds EXIT=0 TIME=19.87s
+MOD MertensRH.MomentParameters EXIT=0 TIME=18.16s
+MOD MertensRH.LayeredIntegration EXIT=0 TIME=19.91s
+MOD MertensRH.MomentPointwise EXIT=0 TIME=18.21s
+MOD MertensRH.SingleLine EXIT=0 TIME=18.77s
+MOD MertensRH.ContourGeometry EXIT=0 TIME=19.35s
+MOD MertensRH.ContourBalance EXIT=0 TIME=18.44s
+MOD MertensRH.ArithmeticCoefficients EXIT=0 TIME=18.61s
+MOD MertensRH.HankelTruncation EXIT=0 TIME=18.01s
+MOD MertensRH.PerronAssembly EXIT=0 TIME=18.73s
+MOD MertensRH.StartingPoint EXIT=0 TIME=18.84s
+MOD MertensRH.SchurHelpers EXIT=0 TIME=18.86s
+MOD MertensRH.ResidueRows EXIT=0 TIME=17.35s
+MOD MertensRH.GramRows EXIT=0 TIME=17.76s
+MOD MertensRH.SchurGramDensityFree EXIT=0 TIME=19.19s
+MOD MertensRH.BlockEnvelopeOptimality EXIT=0 TIME=18.03s
+MOD MertensRH.MainTheorems EXIT=0 TIME=19.60s
+MOD MertensRH.Nonvacuity EXIT=0 TIME=19.25s
+MOD MertensRH.GramOperator EXIT=0 TIME=17.55s
+MOD MertensRH.FiniteModels EXIT=0 TIME=18.47s
+MOD MertensRH.BadScaleWitness EXIT=0 TIME=18.47s
+MOD MertensRH.APArithmetic EXIT=0 TIME=17.35s
+MOD MertensRH.APReduction EXIT=0 TIME=17.14s
+MOD MertensRH.EulerConductorAlgebra EXIT=0 TIME=21.61s
+MOD MertensRH.EulerSmallPrimes EXIT=0 TIME=127.95s
+MOD MertensRH.EulerTail EXIT=0 TIME=21.04s
+MOD MertensRH.EulerDivisorWeight EXIT=0 TIME=18.50s
+MOD MertensRH.APMainTheorems EXIT=0 TIME=20.55s
+MOD MertensRH.APAllClasses EXIT=0 TIME=20.89s
+MOD MertensRH.APTransition EXIT=0 TIME=21.87s
+MOD MertensRH.CurvedContourCeiling EXIT=0 TIME=19.59s
+MOD MertensRH.CurveNonvacuity EXIT=0 TIME=19.32s
+MOD MertensRH.CurvedEnvelope EXIT=0 TIME=21.97s
+MOD MertensRH.CurvedEnvelopeParameters EXIT=0 TIME=20.28s
+MOD MertensRH.HybridDensityArithmetic EXIT=0 TIME=20.29s
+MOD MertensRH.HybridDensityThreshold EXIT=0 TIME=21.87s
+MOD MertensRH.HybridFejerSchur EXIT=0 TIME=18.15s
+MOD MertensRH.HybridWindowRows EXIT=0 TIME=18.20s
+MOD MertensRH.HybridFejerThreshold EXIT=0 TIME=18.94s
+MOD MertensRH.HybridFejerKernel EXIT=0 TIME=20.66s
+MOD MertensRH.HybridThresholdWitness EXIT=0 TIME=18.61s
+MOD MertensRH.RightEdgeChord EXIT=0 TIME=18.47s
+MOD MertensRH.RightEdgeAsymptotics EXIT=0 TIME=21.01s
+MOD Conjectures.NegMoments.EulerMaclaurinZetaDisk EXIT=0 TIME=32.33s
+MOD Conjectures.NegMoments.PrimitiveCharGramIdentity EXIT=0 TIME=34.34s
+MOD Conjectures.NegMoments.FejerFourierHybridIdentity EXIT=0 TIME=49.06s
+MOD MertensRH.UnconditionalDischarges EXIT=0 TIME=33.20s
+MOD Conjectures.NegMoments.BeurlingSelbergMajorant EXIT=0 TIME=41.77s
+MOD Conjectures.NegMoments.EulerDivisorWeightSqAndR EXIT=0 TIME=34.79s
+MOD Conjectures.NegMoments.RationalArcTwistedWeight EXIT=0 TIME=80.16s
+MOD Conjectures.NegMoments.ImprimitiveGaussGcdSplit EXIT=0 TIME=40.41s
+MOD Conjectures.NegMoments.ShortWindowStoppingAlgebra EXIT=0 TIME=46.25s
+MOD Conjectures.NegMoments.BdhSmoothShortRegrouping EXIT=0 TIME=37.73s
+MOD Conjectures.NegMoments.TruncatedPerronMobiusR EXIT=0 TIME=60.18s
+MOD Conjectures.NegMoments.ZetaHadamardVerticalDeriv EXIT=0 TIME=56.63s
+MOD Conjectures.NegMoments.ZetaGuinandWeilInequality EXIT=0 TIME=94.81s
+MOD Conjectures.NegMoments.DirichletGuinandWeilInequality EXIT=0 TIME=75.06s
+MOD Conjectures.NegMoments.HalvingTreeTiltedHoeffding EXIT=0 TIME=38.14s
+MOD Conjectures.NegMoments.ZetaSingleLineMoment EXIT=0 TIME=48.78s
+MOD Conjectures.NegMoments.SingleModulusHybridMoment EXIT=0 TIME=79.78s
+MOD Conjectures.NegMoments.CriticalEndpointZetaMoment EXIT=0 TIME=99.49s
+MOD Conjectures.Goldbach.RoughFifthMass EXIT=0 TIME=47.43s
+MOD Conjectures.Goldbach.SelbergSharpLargeSieve EXIT=0 TIME=32.80s
+MOD Conjectures.Goldbach.SharpMultiplicativeLargeSieve EXIT=0 TIME=29.26s
+MOD Conjectures.NegMoments.CriticalEndpointDirichletMoment EXIT=0 TIME=141.41s
+MOD Conjectures.NegMoments.OscillatoryMellinKernelDecay EXIT=0 TIME=51.55s
+MOD Conjectures.NegMoments.ZetaUnweightedGoodHeight EXIT=0 TIME=76.87s
+MOD Conjectures.NegMoments.MertensLiouvilleRhClosure EXIT=0 TIME=59.42s
+MOD Conjectures.NegMoments.ApAllModuliGrhClosure EXIT=0 TIME=83.98s
+MOD Conjectures.NegMoments.BdhUncenteredVarianceClosure EXIT=0 TIME=110.01s
+MOD Conjectures.NegMoments.ExpsumUniformGrhClosure EXIT=0 TIME=80.46s
+MOD MertensRH.EndToEndClosures EXIT=0 TIME=29.49s
+MOD MertensRH.APDischarges EXIT=0 TIME=31.72s
+MOD Conjectures.NegMoments.SupercriticalSingleModulusMoment EXIT=0 TIME=528.49s
+MOD Conjectures.NegMoments.ShortIntervalMellinKernel EXIT=0 TIME=198.04s
+MOD Conjectures.NegMoments.ExpsumRationalAndArcClosure EXIT=0 TIME=61.88s
+MOD Conjectures.NegMoments.ExpsumShortIntervalGrhClosure EXIT=0 TIME=135.06s
+MOD MertensRH.Theorem17Closures EXIT=0 TIME=28.80s
+MOD MertensRH EXIT=0 TIME=28.42s
+MOD AxiomsAudit EXIT=0 TIME=28.57s
+--- AxiomsAudit kernel axiom printout ---
+'MertensRH.hankelMain_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hankelMain_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.generalizedMobius_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.generalizedMobius_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.liouville_pole_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.successful_bandwidth_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.badScaleV_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exists_bad_scale_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.kappa_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.concave_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.logarithmic_block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.floor_block_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.high_tail_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.z_one_add_log_inv_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.middle_parameters_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.middle_scale_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.scale_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.middle_band_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.last_qBlock_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.last_block_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.bad_scale_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.contourScale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.contourScale_eq_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.contour_balance_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.optimalA_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.contour_balance_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.contour_balance_optimal_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.contour_balance_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.top_edge_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.top_edge_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.zero_free_disk_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.euler_maclaurin_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.euler_maclaurin_disk_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.euler_maclaurin_zero_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.disk_G_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.euler_maclaurin_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hankel_exponent_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hankel_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exists_blockCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.leastJ_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.leastJ_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.leastJ_eq_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.dynamic_previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.dynamic_H_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.dynamic_bandwidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.eventually_linear_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.bandwidth_log_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exists_bandwidth_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.bandwidthConstant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exists_dynamic_log_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exists_uniform_slope_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitiveCount_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitiveGram_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.divisor_budget_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.squarefreeMass_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.conductor_length_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.normalizedGram_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.normalizedGram_model_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.extension_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.normalized_primitive_gram_norm_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.normalized_primitive_gram_log_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.gram_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.gram_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.gram_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.residue_filter_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.gram_offdiag_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.divisorMass_le_squarefreeMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.gram_row_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exp_neg_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.H_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.H_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exp_neg_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.H_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.H_le_exp_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exp_neg_lt_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.H_four_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.four_sub_H_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hankel_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hankel_majorant_littleO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.highKernel_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.highKernel_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.highTailMass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.layered_integral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.absorb_layered_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.perronExponent_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.z11_generalized_mobius_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.contourScale_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.z11_classical_mertens_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.z11_liouville_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exists_log_sqrt_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.good_moment_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.goodThreshold_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.good_parameter_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.middleD_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.block_tail_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.negativeMoment_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.weightedProbability_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.singleLine_inputs_inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.perron_inputs_inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.model_parameters_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.perron_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.perron_balanced_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.leftResidues_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.rightResidues_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.offResidues_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.E_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.U_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.E_eq_U_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.U_eq_exp_div_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.E_eq_exp_div_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.log_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.log_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.E_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.gram_full_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.schur_gram_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.single_conductor_density_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.logarithmic_length_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.shorteningMargin_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.conductor_overhead_from_log_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.log_two_lt_four_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.schur_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.schur_quadratic_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.squarefree_divisor_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.floor_row_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.momentConstant_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.z11_single_line_negative_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exists_perron_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.fejerEnvelope_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.fejer_envelope_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.high_fejer_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.zero_apCoarsePerronInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.ap_all_polylog_of_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.ap_all_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.z13_ap_liouville_all_classes_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.apSum_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.abs_apSum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.zero_apCharacterPerronInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.ap_unit_polylog_of_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.ap_unit_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.z13_ap_mobius_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.apSum_divisor_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.apSum_gcd_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.liouville_apSum_gcd_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.apTransition_inputs_inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.ap_transition_analytic_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.ap_transition_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.ap_transition_all_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.ap_transition_unified_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.polylog_conductor_exponential_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.z13_ap_subpolynomial_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.commonRareSet_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.commonRareSet_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.commonRareSet_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.commonRareSet_volume_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exists_common_rare_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.curved_model_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.Y_model_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.curved_model_lintegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.curved_model_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.blockCriterion_log_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.curved_envelope_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.rareA_tendsto_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.rareW_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.log_rareW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exp_twice_rareA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.rareF_ge_twenty_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.eventually_curved_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exists_curved_envelope_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitiveAF_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitiveCount_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitiveCount_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitiveCount_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.eulerBase_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.A_ql_eq_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.euler_divisor_weight_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.euler_divisor_weight_le_prime_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.euler_divisor_weight_lt_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.small_euler_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.euler_increment_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.prime_euler_product_lt_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitiveCount_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitiveCount_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitiveCount_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitiveCount_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.omega_factorial_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitive_density_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.squarefreeMass_eq_primeFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.omega_lt_explicit_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.density_log_lt_explicit_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hybrid_density_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.fejer_support_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.fejer_kernel_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hybrid_fejer_density_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hybridFejer_identity_inputs_inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hybridFejer_singleton_energy_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hybridFejer_positive_singleton_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.fejer_support_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hybrid_single_conductor_exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hybrid_normal_length_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hybrid_single_conductor_density_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hybridGram_inputs_inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hybrid_threshold_positive_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.window_residues_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.gram_window_offdiag_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.rightEdgeFactor_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.right_edge_exp_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.right_edge_profile_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.rightEdgeScalarCost_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.rightEdgeScalarCost_sqrt_isLittleO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.rightEdgeScalarCost_sqrt_log_sq_isLittleO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.right_edge_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.right_edge_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.right_edge_budget_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.riemannZeta_eulerMaclaurinInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.riemannZeta_disk_zero_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitiveGramInputs_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.single_conductor_density_free_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.normalizedGramOperatorInputs_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.normalized_primitive_gram_norm_le_two_unconditional' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-info: AxiomsAudit.lean:274:0: 'MertensRH.hybridFejerIdentityInputs_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:275:0: 'MertensRH.hybrid_fejer_density_free_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:278:0: 'MertensRH.thm1_1_critical_endpoint_zeta_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:279:0: 'MertensRH.lemma3_2_zeta_single_line_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:280:0: 'MertensRH.thm1_2_critical_endpoint_dirichlet_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:281:0: 'MertensRH.thm1_2_single_modulus_hybrid_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:282:0: 'MertensRH.thm1_3_mertens_liouville_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:283:0: 'MertensRH.euler_divisor_weight_sq_and_r' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:284:0: 'MertensRH.thm1_5_ap_all_moduli_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:285:0: 'MertensRH.thm1_6_bdh_uncentered_variance_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:286:0: 'MertensRH.thm1_7_expsum_uniform_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:289:0: 'MertensRH.mobius_apCharacterPerronInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:290:0: 'MertensRH.liouville_apCharacterPerronInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:291:0: 'MertensRH.mobius_apCoarsePerronInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:292:0: 'MertensRH.liouville_apCoarsePerronInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:293:0: 'MertensRH.mobius_apTransitionInputs_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:294:0: 'MertensRH.liouville_apTransitionInputs_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:295:0: 'MertensRH.thm1_5_mobius_unit_polylog_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:296:0: 'MertensRH.thm1_5_liouville_all_classes_polylog_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:297:0: 'MertensRH.thm1_5_subpolynomial_transition_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:300:0: 'Conjectures.NegMoments.ApAllModuliGrhClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:301:0: 'Conjectures.NegMoments.BdhSmoothShortRegrouping' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:302:0: 'Conjectures.NegMoments.BdhUncenteredVarianceClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:303:0: 'Conjectures.NegMoments.BeurlingSelbergMajorant' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:304:0: 'Conjectures.NegMoments.CriticalEndpointDirichletMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:305:0: 'Conjectures.NegMoments.CriticalEndpointZetaMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:306:0: 'Conjectures.NegMoments.DirichletGuinandWeilInequality' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:307:0: 'Conjectures.NegMoments.EulerDivisorWeightSqAndR' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:308:0: 'Conjectures.NegMoments.EulerMaclaurinZetaDisk' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:309:0: 'Conjectures.NegMoments.ExpsumUniformGrhClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:310:0: 'Conjectures.NegMoments.FejerFourierHybridIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:311:0: 'Conjectures.NegMoments.HalvingTreeTiltedHoeffding' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:312:0: 'Conjectures.NegMoments.ImprimitiveGaussGcdSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:313:0: 'Conjectures.NegMoments.MertensLiouvilleRhClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:314:0: 'Conjectures.NegMoments.OscillatoryMellinKernelDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:315:0: 'Conjectures.NegMoments.PrimitiveCharGramIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:316:0: 'Conjectures.NegMoments.RationalArcTwistedWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:317:0: 'Conjectures.NegMoments.ShortWindowStoppingAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:318:0: 'Conjectures.NegMoments.SingleModulusHybridMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:319:0: 'Conjectures.NegMoments.TruncatedPerronMobiusR' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:320:0: 'Conjectures.NegMoments.ZetaGuinandWeilInequality' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:321:0: 'Conjectures.NegMoments.ZetaHadamardVerticalDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:322:0: 'Conjectures.NegMoments.ZetaSingleLineMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:323:0: 'Conjectures.NegMoments.ZetaUnweightedGoodHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (18409 jobs).
+'MertensRH.hybridFejerIdentityInputs_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hybrid_fejer_density_free_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_1_critical_endpoint_zeta_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.lemma3_2_zeta_single_line_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_2_critical_endpoint_dirichlet_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_2_single_modulus_hybrid_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_3_mertens_liouville_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.euler_divisor_weight_sq_and_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_5_ap_all_moduli_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_6_bdh_uncentered_variance_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_7_expsum_uniform_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.mobius_apCharacterPerronInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.liouville_apCharacterPerronInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.mobius_apCoarsePerronInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.liouville_apCoarsePerronInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.mobius_apTransitionInputs_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.liouville_apTransitionInputs_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_5_mobius_unit_polylog_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_5_liouville_all_classes_polylog_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_5_subpolynomial_transition_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_7_expsum_rational_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_7_expsum_rational_grh_five_fourths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_7_expsum_major_arc_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_7_expsum_major_arc_grh_seven_200' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_7_expsum_short_interval_fixed_phi_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_7_expsum_short_interval_uniform_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_7_expsum_short_interval_littleO_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.ApAllModuliGrhClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.BdhSmoothShortRegrouping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.BdhUncenteredVarianceClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.BeurlingSelbergMajorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.CriticalEndpointDirichletMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.CriticalEndpointZetaMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.DirichletGuinandWeilInequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.EulerDivisorWeightSqAndR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.EulerMaclaurinZetaDisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.ExpsumRationalAndArcClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.ExpsumShortIntervalGrhClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.ExpsumUniformGrhClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.FejerFourierHybridIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.HalvingTreeTiltedHoeffding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.ImprimitiveGaussGcdSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.MertensLiouvilleRhClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.OscillatoryMellinKernelDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.PrimitiveCharGramIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.RationalArcTwistedWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.ShortIntervalMellinKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.ShortWindowStoppingAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.SingleModulusHybridMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.SupercriticalSingleModulusMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.TruncatedPerronMobiusR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.ZetaGuinandWeilInequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.ZetaHadamardVerticalDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.ZetaSingleLineMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.ZetaUnweightedGoodHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupercriticalSingleModulus.single_modulus_supercritical_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupercriticalSingleModulus.single_modulus_subcritical_reflected_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SupercriticalSingleModulus.zeta_short_subcritical_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupercriticalSingleModulus.zeta_short_supercritical_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupercriticalSingleModulus.coarse_single_line_all_moduli_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SupercriticalSingleModulus.coarse_single_line_zeta_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortIntervalKernel.V_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortIntervalKernel.KV_four_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortIntervalKernel.short_interval_contour_shift_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpsumArc.thm1_7_expsum_rational_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpsumArc.thm1_7_expsum_rational_grh_five_fourths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpsumArc.thm1_7_expsum_major_arc_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpsumArc.thm1_7_expsum_major_arc_grh_seven_200' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpsumShortInterval.thm1_7_expsum_short_interval_fixed_phi_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExpsumShortInterval.thm1_7_expsum_short_interval_uniform_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExpsumShortInterval.thm1_7_expsum_short_interval_littleO_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (84 modules).

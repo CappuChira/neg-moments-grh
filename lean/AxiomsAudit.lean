@@ -296,7 +296,16 @@ set_option Elab.async false
 #print axioms MertensRH.thm1_5_liouville_all_classes_polylog_grh
 #print axioms MertensRH.thm1_5_subpolynomial_transition_grh
 
--- Harvested Conjectures.NegMoments.* (24 / 24)
+-- Theorem17Closures
+#print axioms MertensRH.thm1_7_expsum_rational_grh
+#print axioms MertensRH.thm1_7_expsum_rational_grh_five_fourths
+#print axioms MertensRH.thm1_7_expsum_major_arc_grh
+#print axioms MertensRH.thm1_7_expsum_major_arc_grh_seven_200
+#print axioms MertensRH.thm1_7_expsum_short_interval_fixed_phi_grh
+#print axioms MertensRH.thm1_7_expsum_short_interval_uniform_grh
+#print axioms MertensRH.thm1_7_expsum_short_interval_littleO_grh
+
+-- Harvested Conjectures.NegMoments.* (28 / 28)
 #print axioms Conjectures.NegMoments.ApAllModuliGrhClosure
 #print axioms Conjectures.NegMoments.BdhSmoothShortRegrouping
 #print axioms Conjectures.NegMoments.BdhUncenteredVarianceClosure
@@ -306,6 +315,8 @@ set_option Elab.async false
 #print axioms Conjectures.NegMoments.DirichletGuinandWeilInequality
 #print axioms Conjectures.NegMoments.EulerDivisorWeightSqAndR
 #print axioms Conjectures.NegMoments.EulerMaclaurinZetaDisk
+#print axioms Conjectures.NegMoments.ExpsumRationalAndArcClosure
+#print axioms Conjectures.NegMoments.ExpsumShortIntervalGrhClosure
 #print axioms Conjectures.NegMoments.ExpsumUniformGrhClosure
 #print axioms Conjectures.NegMoments.FejerFourierHybridIdentity
 #print axioms Conjectures.NegMoments.HalvingTreeTiltedHoeffding
@@ -314,10 +325,30 @@ set_option Elab.async false
 #print axioms Conjectures.NegMoments.OscillatoryMellinKernelDecay
 #print axioms Conjectures.NegMoments.PrimitiveCharGramIdentity
 #print axioms Conjectures.NegMoments.RationalArcTwistedWeight
+#print axioms Conjectures.NegMoments.ShortIntervalMellinKernel
 #print axioms Conjectures.NegMoments.ShortWindowStoppingAlgebra
 #print axioms Conjectures.NegMoments.SingleModulusHybridMoment
+#print axioms Conjectures.NegMoments.SupercriticalSingleModulusMoment
 #print axioms Conjectures.NegMoments.TruncatedPerronMobiusR
 #print axioms Conjectures.NegMoments.ZetaGuinandWeilInequality
 #print axioms Conjectures.NegMoments.ZetaHadamardVerticalDeriv
 #print axioms Conjectures.NegMoments.ZetaSingleLineMoment
 #print axioms Conjectures.NegMoments.ZetaUnweightedGoodHeight
+
+-- Stage 1 & Stage 2 public theorem namespace checks
+#print axioms SupercriticalSingleModulus.single_modulus_supercritical_grh
+#print axioms SupercriticalSingleModulus.single_modulus_subcritical_reflected_grh
+#print axioms SupercriticalSingleModulus.zeta_short_subcritical_rh
+#print axioms SupercriticalSingleModulus.zeta_short_supercritical_rh
+#print axioms SupercriticalSingleModulus.coarse_single_line_all_moduli_grh
+#print axioms SupercriticalSingleModulus.coarse_single_line_zeta_rh
+#print axioms ShortIntervalKernel.V_indicator
+#print axioms ShortIntervalKernel.KV_four_bounds
+#print axioms ShortIntervalKernel.short_interval_contour_shift_exact
+#print axioms ExpsumArc.thm1_7_expsum_rational_grh
+#print axioms ExpsumArc.thm1_7_expsum_rational_grh_five_fourths
+#print axioms ExpsumArc.thm1_7_expsum_major_arc_grh
+#print axioms ExpsumArc.thm1_7_expsum_major_arc_grh_seven_200
+#print axioms ExpsumShortInterval.thm1_7_expsum_short_interval_fixed_phi_grh
+#print axioms ExpsumShortInterval.thm1_7_expsum_short_interval_uniform_grh
+#print axioms ExpsumShortInterval.thm1_7_expsum_short_interval_littleO_grh
